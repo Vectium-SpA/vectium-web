@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { FAQ_SECCIONES, type Pregunta } from "./preguntas";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 /*
  * Rediseno 2026-10-08 (Andres: "texto sobredimensionado y sin encuadre").
@@ -18,6 +19,7 @@ import { FAQ_SECCIONES, type Pregunta } from "./preguntas";
  */
 
 function Item({ p, abierto, alternar }: { p: Pregunta; abierto: boolean; alternar: () => void }) {
+  const t = useTraductor();
   return (
     <div className="border-b border-site-border/70 last:border-0">
       <button
@@ -27,7 +29,7 @@ function Item({ p, abierto, alternar }: { p: Pregunta; abierto: boolean; alterna
         className="group flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-site-surface/60 sm:px-7 sm:py-5"
       >
         <span className="text-[15px] font-semibold leading-snug text-site-ink-strong sm:text-base">
-          {p.q}
+          {t(p.q)}
         </span>
         <ChevronDown
           size={18}
@@ -47,14 +49,14 @@ function Item({ p, abierto, alternar }: { p: Pregunta; abierto: boolean; alterna
           >
             <div className="px-5 pb-5 sm:px-7 sm:pb-6">
               <p className="max-w-[68ch] text-pretty text-[14.5px] leading-relaxed text-site-muted sm:text-[15px]">
-                {p.a}
+                {t(p.a)}
               </p>
               {p.link && (
                 <Link
                   href={p.link.href}
                   className="group/l mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-site-accent transition-colors hover:text-site-accent-light"
                 >
-                  {p.link.label}
+                  {t(p.link.label)}
                   <ArrowRight size={14} className="transition-transform group-hover/l:translate-x-0.5" />
                 </Link>
               )}
@@ -67,6 +69,7 @@ function Item({ p, abierto, alternar }: { p: Pregunta; abierto: boolean; alterna
 }
 
 export default function FAQPage() {
+  const t = useTraductor();
   // Una sola pregunta abierta a la vez por seccion: la pagina no se alarga sin control.
   const [abiertas, setAbiertas] = useState<Record<string, number | null>>({});
 
@@ -77,8 +80,8 @@ export default function FAQPage() {
     mainEntity: FAQ_SECCIONES.flatMap((s) =>
       s.preguntas.map((p) => ({
         "@type": "Question",
-        name: p.q,
-        acceptedAnswer: { "@type": "Answer", text: p.a },
+        name: t(p.q),
+        acceptedAnswer: { "@type": "Answer", text: t(p.a) },
       })),
     ),
   };
@@ -98,14 +101,14 @@ export default function FAQPage() {
 
         <div className="relative z-[2] mx-auto max-w-4xl px-6 py-14 sm:py-16 lg:px-8">
           {/* Indice de categorias */}
-          <nav aria-label="Categorías" className="mb-12 flex flex-wrap justify-center gap-2">
+          <nav aria-label={t("Categorías")} className="mb-12 flex flex-wrap justify-center gap-2">
             {FAQ_SECCIONES.map((s) => (
               <a
                 key={s.id}
                 href={`#${s.id}`}
                 className="rounded-full border border-site-border bg-site-bg/70 px-4 py-1.5 text-[13px] font-medium text-site-muted backdrop-blur-xl transition-colors hover:border-site-accent/50 hover:text-site-accent"
               >
-                {s.titulo}
+                {t(s.titulo)}
               </a>
             ))}
           </nav>
@@ -123,11 +126,11 @@ export default function FAQPage() {
               <div className="mb-4 flex items-center gap-3">
                 <span className="site-eyebrow text-xs font-semibold uppercase tracking-widest text-site-accent">
                   <span className="site-eyebrow__dot" />
-                  {s.titulo}
+                  {t(s.titulo)}
                 </span>
                 <span className="h-px flex-1 bg-site-border" />
               </div>
-              {s.bajada && <p className="mb-4 text-sm text-site-muted">{s.bajada}</p>}
+              {s.bajada && <p className="mb-4 text-sm text-site-muted">{t(s.bajada)}</p>}
               <div className="site-card site-tint overflow-hidden rounded-2xl border border-site-border bg-site-bg/70 backdrop-blur-xl">
                 {s.preguntas.map((p, i) => (
                   <Item
@@ -150,16 +153,16 @@ export default function FAQPage() {
           >
             <div className="site-edge-sweep absolute inset-x-0 top-0 h-1" />
             <h2 className="text-balance text-[clamp(1.2rem,3vw,1.45rem)] font-bold text-site-ink-strong">
-              ¿No encontraste lo que buscabas?
+              {t("¿No encontraste lo que buscabas?")}
             </h2>
             <p className="mx-auto mt-2 max-w-md text-pretty text-[15px] text-site-muted">
-              Cuéntanos tu caso y te respondemos personalmente.
+              {t("Cuéntanos tu caso y te respondemos personalmente.")}
             </p>
             <Link
               href="/contacto"
               className="group mt-6 inline-flex items-center gap-2 rounded-xl bg-site-accent px-7 py-3 text-sm font-semibold text-site-bg shadow-lg shadow-site-accent/20 transition-all hover:bg-site-accent-light"
             >
-              Contáctanos
+              {t("Contáctanos")}
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>

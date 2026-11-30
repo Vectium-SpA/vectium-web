@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { alternativas } from "@/lib/idioma/metadatos";
 
 export const metadata: Metadata = {
+  alternates: alternativas("/proyectos"),
   title: "Proyectos",
   description:
     "Explora nuestros proyectos de desarrollo de software, aplicaciones móviles y páginas web.",
@@ -8,7 +10,7 @@ export const metadata: Metadata = {
     title: "Proyectos | Vectium",
     description:
       "Explora nuestros proyectos de desarrollo de software, aplicaciones móviles y páginas web.",
-    url: "https://vectium.cl/proyectos",
+    url: "https://www.vectium.cl/proyectos",
   },
 };
 

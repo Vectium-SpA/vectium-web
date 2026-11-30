@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { motion, useInView } from "framer-motion";
 import {
   ArrowRight,
@@ -28,6 +28,7 @@ import {
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { useSpotlight } from "@/components/site/useSpotlight";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 /*
  * Todo lo que dice esta pagina sale de los contratos reales de Vectium (el de
@@ -170,6 +171,7 @@ function Tarjetas({
   numeradas?: boolean;
   conLey?: boolean;
 }) {
+  const t = useTraductor();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const spotlight = useSpotlight();
@@ -196,12 +198,12 @@ function Tarjetas({
             )}
             {conLey && item.ley && (
               <span className="rounded-full border border-site-border px-3 py-1 text-xs font-semibold text-site-accent">
-                {item.ley}
+                {t(item.ley)}
               </span>
             )}
           </div>
-          <h3 className="mt-5 text-lg font-semibold text-site-ink-strong">{item.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-site-muted">{item.description}</p>
+          <h3 className="mt-5 text-lg font-semibold text-site-ink-strong">{t(item.title)}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-site-muted">{t(item.description)}</p>
         </motion.div>
       ))}
     </div>
@@ -209,6 +211,7 @@ function Tarjetas({
 }
 
 export function ComoTrabajamosContent() {
+  const t = useTraductor();
   return (
     <>
       <section className="relative isolate overflow-hidden bg-site-surface py-20 sm:py-24 lg:py-28">
@@ -251,7 +254,7 @@ export function ComoTrabajamosContent() {
           />
           <Tarjetas items={normas} conLey />
           <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed text-site-muted">
-            Resumen informativo. Las condiciones exactas de cada proyecto están en su propuesta y su contrato.
+            {t("Resumen informativo. Las condiciones exactas de cada proyecto están en su propuesta y su contrato.")}
           </p>
         </div>
       </section>
@@ -260,16 +263,16 @@ export function ComoTrabajamosContent() {
         <SiteAurora variant="center" />
         <div className="relative z-[2] mx-auto max-w-3xl px-6 text-center lg:px-8">
           <h2 className="text-balance text-[clamp(1.6rem,4.5vw,2.25rem)] font-bold leading-tight text-site-ink-strong">
-            ¿Partimos por la <span className="site-text-gradient">conversación</span>?
+            {t("¿Partimos por la")}{" "}<span className="site-text-gradient">{t("conversación")}</span>?
           </h2>
           <p className="mt-4 text-pretty text-site-muted">
-            Cuéntanos cómo trabaja hoy tu negocio. Sin costo ni compromiso.
+            {t("Cuéntanos cómo trabaja hoy tu negocio. Sin costo ni compromiso.")}
           </p>
           <Link
             href="/contacto"
             className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-site-accent px-8 py-3.5 text-sm font-semibold text-site-bg shadow-lg shadow-site-accent/20 transition-all hover:bg-site-accent-light hover:shadow-xl hover:shadow-site-accent/30"
           >
-            Contáctanos
+            {t("Contáctanos")}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

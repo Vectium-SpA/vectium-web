@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { alternativas } from "@/lib/idioma/metadatos";
 import { PageHero } from "@/components/layout/PageHero";
 import { SiteAurora } from "@/components/site/SiteAurora";
 
 export const metadata: Metadata = {
+  alternates: alternativas("/privacidad"),
   title: "Política de Privacidad | Vectium SpA",
   description: "Conoce cómo Vectium SpA protege y gestiona tus datos personales según la legislación chilena.",
 };

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import {
   Code,
   Globe,
@@ -16,6 +16,7 @@ import { SiteAurora } from "@/components/site/SiteAurora";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { useSpotlight } from "@/components/site/useSpotlight";
 import { VectiumIsotipo } from "@/components/site/VectiumLogo";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 // Cada pilar tiene que corresponder a trabajo que realmente hacemos. El bloque
 // movil llego a anunciar "React Native", que no usamos en ningun proyecto: el
@@ -95,6 +96,7 @@ const featuredProjects = [
 ];
 
 export function SolutionsSection() {
+  const t = useTraductor();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const spotlight = useSpotlight();
@@ -135,19 +137,19 @@ export function SolutionsSection() {
               </div>
 
               <h3 className="mt-6 text-xl font-semibold text-site-ink-strong">
-                {service.title}
+                {t(service.title)}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-site-muted">
-                {service.description}
+                {t(service.description)}
               </p>
 
               <ul className="mt-4 flex flex-wrap gap-2">
                 {service.features.map((feature) => (
                   <li
-                    key={feature}
+                    key={t(feature)}
                     className="inline-flex rounded-full border border-site-border/50 bg-site-surface px-3 py-1 text-xs font-medium text-site-muted transition-colors group-hover:border-site-accent/40 group-hover:bg-site-accent/10 group-hover:text-site-accent"
                   >
-                    {feature}
+                    {t(feature)}
                   </li>
                 ))}
               </ul>
@@ -183,7 +185,7 @@ export function SolutionsSection() {
               {/* Pantalla real (sin datos de clientes) o, si no hay, la marca. */}
               <div className="relative -mx-2 mb-6 h-40 overflow-hidden rounded-xl border border-site-border bg-site-bg-deep">
                 {project.captura ? (
-                  <img src={project.captura} alt={`Pantalla de ${project.title}`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <img src={project.captura} alt={`${t("Pantalla de")} ${t(project.title)}`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
                 ) : (
                   <VectiumIsotipo className="absolute -right-6 -bottom-10 h-48 w-auto text-site-accent opacity-[0.14]" />
                 )}
@@ -191,25 +193,25 @@ export function SolutionsSection() {
 
               <div className="inline-flex items-center gap-2 rounded-full border border-site-accent/25 bg-site-accent/10 px-4 py-1.5 text-xs font-semibold text-site-accent">
                 <Sparkles size={14} className="site-float" />
-                Proyecto Destacado
+                {t("Proyecto Destacado")}
               </div>
 
               <h3 className="mt-4 text-2xl font-bold text-site-ink-strong">
-                {project.title}
+                {t(project.title)}
               </h3>
-              <p className="text-sm text-site-muted">{project.subtitle}</p>
+              <p className="text-sm text-site-muted">{t(project.subtitle)}</p>
 
               <p className="mt-4 leading-relaxed text-site-muted">
-                {project.description}
+                {t(project.description)}
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
-                    key={tag}
+                    key={t(tag)}
                     className="inline-flex rounded-full border border-site-border/50 bg-site-surface px-3 py-1 text-xs font-medium text-site-muted transition-colors group-hover:border-site-accent/40 group-hover:text-site-accent"
                   >
-                    {tag}
+                    {t(tag)}
                   </span>
                 ))}
               </div>
@@ -219,7 +221,7 @@ export function SolutionsSection() {
                   href={project.link}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-site-accent transition-all hover:gap-3"
                 >
-                  {project.cta}
+                  {t(project.cta)}
                   <ArrowRight size={16} />
                 </Link>
               ) : (
@@ -234,7 +236,7 @@ export function SolutionsSection() {
                 >
                   {/* El texto lo define cada proyecto. Decir "demo en vivo"
                       en todos prometia de mas en alguno. */}
-                  {project.cta}
+                  {t(project.cta)}
                   <ExternalLink size={15} />
                 </a>
               )}

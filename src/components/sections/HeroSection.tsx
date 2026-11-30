@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { useTheme } from "next-themes";
 import { ArrowRight } from "lucide-react";
 import LatticeCanvas from "@/components/site/LatticeCanvas";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 /**
  * Hero del rediseno v2.
@@ -21,6 +22,7 @@ import LatticeCanvas from "@/components/site/LatticeCanvas";
  *    la hidratacion leeria los del tema equivocado.
  */
 export function HeroSection() {
+  const t = useTraductor();
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -47,7 +49,7 @@ export function HeroSection() {
 
       <div className="relative z-[2] mx-auto max-w-[1200px] px-6 py-28 sm:py-36 lg:px-8 lg:py-44">
         <span className="font-[family-name:var(--font-site-mono)] text-[11.5px] font-medium uppercase tracking-[0.18em] text-site-accent">
-          Software a medida · Chile
+          {t("Software a medida · Chile")}
         </span>
 
         {/* El minimo del clamp era 2.5rem (40px). A 320px de ancho la palabra
@@ -55,9 +57,9 @@ export function HeroSection() {
             el documento. Baja a 2rem, que la deja entrar con holgura. */}
         <h1 className="mt-5 max-w-[16ch] text-balance font-[family-name:var(--font-site-serif)] text-[clamp(2rem,7vw,4rem)] font-normal leading-[1.06] tracking-[-0.025em] text-site-ink-strong">
           {/* Slogan de la marca (2026-11-11), el mismo de Instagram. */}
-          Software a la medida de{" "}
+          {t("Software a la medida de")}{" "}
           <span className="bg-gradient-to-r from-site-accent to-site-accent-light bg-clip-text pr-[0.12em] italic text-transparent">
-            tu negocio
+            {t("tu negocio")}
           </span>
         </h1>
 
@@ -72,8 +74,7 @@ export function HeroSection() {
           y no depende de los ~8 meses que tiene la SpA (Ley 19.496 art. 28).
         */}
         <p className="mt-7 max-w-[50ch] text-pretty font-[family-name:var(--font-site-sans)] text-[19.5px] font-light leading-[1.62] text-site-muted">
-          Empresa tecnológica chilena. Plataformas, apps y sistemas de gestión
-          hechos para cómo funciona cada negocio. Sistemas propios, no plantillas.
+          {t("Empresa tecnológica chilena. Plataformas, apps y sistemas de gestión hechos para cómo funciona cada negocio. Sistemas propios, no plantillas.")}
         </p>
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -81,7 +82,7 @@ export function HeroSection() {
             href="/proyectos"
             className="group inline-flex items-center justify-center gap-2 rounded-lg bg-site-accent px-7 py-3.5 font-[family-name:var(--font-site-sans)] text-[15px] font-semibold text-site-bg transition-colors hover:bg-site-accent-light"
           >
-            Ver nuestros proyectos
+            {t("Ver nuestros proyectos")}
             <ArrowRight
               size={17}
               className="transition-transform group-hover:translate-x-0.5"
@@ -91,7 +92,7 @@ export function HeroSection() {
             href="/contacto"
             className="inline-flex items-center justify-center rounded-lg border border-site-border px-7 py-3.5 font-[family-name:var(--font-site-sans)] text-[15px] font-semibold text-site-ink transition-colors hover:border-site-accent hover:text-site-accent"
           >
-            Conversemos
+            {t("Conversemos")}
           </Link>
         </div>
 
@@ -99,11 +100,12 @@ export function HeroSection() {
           href="/diagnostico?origen=sitio"
           className="group mt-6 inline-flex items-center gap-1.5 font-[family-name:var(--font-site-sans)] text-sm font-semibold text-site-accent transition-colors hover:text-site-accent-light"
         >
-          ¿No sabes por dónde partir? Haz el diagnóstico gratis
+          {t("¿No sabes por dónde partir? Haz el diagnóstico gratis")}
           <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
 
         <p className="mt-8 font-[family-name:var(--font-site-mono)] text-[12.5px] tracking-[0.04em] text-site-muted">
+          
           contacto@vectium.cl
         </p>
       </div>

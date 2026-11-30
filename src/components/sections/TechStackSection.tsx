@@ -6,6 +6,7 @@ import { useTheme } from "next-themes";
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { useSpotlight } from "@/components/site/useSpotlight";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 /**
  * Supabase y MercadoPago van como ARCHIVO y no como path inline, a diferencia
@@ -125,6 +126,7 @@ const technologies = [
 ];
 
 export function TechStackSection() {
+  const t = useTraductor();
   const { resolvedTheme } = useTheme();
   // next-themes devuelve undefined hasta que monta, y sin este flag el
   // componente no se vuelve a pintar: el logo de MercadoPago se quedaba en la
@@ -189,7 +191,7 @@ export function TechStackSection() {
                 {tech.name}
               </h3>
               <p className="mt-1 text-xs text-site-muted">
-                {tech.description}
+                {t(tech.description)}
               </p>
             </motion.div>
           ))}
@@ -205,7 +207,7 @@ export function TechStackSection() {
           className="mt-16 border-t border-site-ink/10 pt-10"
         >
           <p className="text-center font-[family-name:var(--font-site-mono)] text-[11px] uppercase tracking-[0.18em] text-site-muted">
-            Certificaciones de nuestro equipo
+            {t("Certificaciones de nuestro equipo")}
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             {[

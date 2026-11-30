@@ -10,6 +10,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SiteThemeProvider } from "@/components/layout/SiteThemeProvider";
+import { HtmlRaiz } from "@/components/layout/HtmlRaiz";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { Toaster } from "sonner";
 import StructuredData from "@/components/StructuredData";
@@ -130,12 +131,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // suppressHydrationWarning lo pide next-themes: escribe data-theme en el
-    // <html> antes de que React hidrate, asi que servidor y cliente difieren
-    // en ese atributo a proposito.
-    <html
-      lang="es"
-      suppressHydrationWarning
+    <HtmlRaiz
       className={`${inter.variable} ${playfair.variable} ${sourceSerif.variable} ${sourceSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-vectium-white text-vectium-gray-700 antialiased">
@@ -149,6 +145,6 @@ export default function RootLayout({
         <Toaster position="top-right" richColors />
         <StructuredData />
       </body>
-    </html>
+    </HtmlRaiz>
   );
 }

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { alternativas } from "@/lib/idioma/metadatos";
 import { PageHero } from "@/components/layout/PageHero";
 import { SiteAurora } from "@/components/site/SiteAurora";
 
 export const metadata: Metadata = {
+  alternates: alternativas("/terminos"),
   title: "Términos de Uso | Vectium SpA",
   description: "Condiciones de uso de los servicios digitales de Vectium SpA en Chile.",
 };

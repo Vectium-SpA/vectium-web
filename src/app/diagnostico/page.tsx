@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { alternativas } from "@/lib/idioma/metadatos";
 import { PageHero } from "@/components/layout/PageHero";
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { AsistenteCliente } from "@/components/diagnostico/AsistenteCliente";
 
 export const metadata: Metadata = {
+  alternates: alternativas("/diagnostico"),
   title: "Diagnóstico de tu negocio",
   description:
     "Responde unas preguntas sobre tu negocio y descubre qué podría ayudarte a vender más y ordenar tu gestión. Toma de 5 a 8 minutos y es sin costo.",
-  alternates: { canonical: "/diagnostico" },
 };
 
 export default function DiagnosticoPage() {

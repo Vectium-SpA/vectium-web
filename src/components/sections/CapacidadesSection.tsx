@@ -2,12 +2,13 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { ArrowRight, Bell, CalendarCheck, QrCode, ReceiptText, Smartphone, WifiOff } from "lucide-react";
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { useSpotlight } from "@/components/site/useSpotlight";
 import { VectiumIsotipo } from "@/components/site/VectiumLogo";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 // «Lo que ya construimos» (2026-11-11). Es la respuesta a "¿y tienen clientes?" sin exponer a
 // nadie: piezas que existen y funcionan, contadas por lo que hacen, NUNCA por quién las usa.
@@ -47,6 +48,7 @@ const piezas = [
 ];
 
 export function CapacidadesSection() {
+  const t = useTraductor();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const spotlight = useSpotlight();
@@ -77,8 +79,8 @@ export function CapacidadesSection() {
               <div className="site-icon-well flex h-12 w-12 items-center justify-center rounded-xl text-site-accent transition-colors group-hover:text-site-ink-strong">
                 <p.icon size={24} />
               </div>
-              <h3 className="mt-5 font-[family-name:var(--font-site-serif)] text-xl text-site-ink-strong">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-site-muted">{p.description}</p>
+              <h3 className="mt-5 font-[family-name:var(--font-site-serif)] text-xl text-site-ink-strong">{t(p.title)}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-site-muted">{t(p.description)}</p>
             </motion.div>
           ))}
         </div>
@@ -93,11 +95,11 @@ export function CapacidadesSection() {
             href="/diagnostico?origen=sitio"
             className="group inline-flex items-center gap-2 rounded-lg bg-site-accent px-6 py-3 text-[15px] font-semibold text-site-bg transition-colors hover:bg-site-accent-light"
           >
-            Ver qué le sirve a tu negocio
+            {t("Ver qué le sirve a tu negocio")}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
           <Link href="/como-trabajamos" className="text-sm font-semibold text-site-accent hover:text-site-accent-light">
-            Cómo trabajamos
+            {t("Cómo trabajamos")}
           </Link>
         </motion.div>
       </div>

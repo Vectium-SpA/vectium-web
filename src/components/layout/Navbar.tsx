@@ -1,19 +1,25 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
+import { useIdioma, useTraductorDe } from "@/lib/idioma/contexto";
+import { marco } from "@/lib/idioma/en/marco";
+import { ruta } from "@/lib/idioma/rutas";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { vectiumTheme } from "@/styles/theme";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { IdiomaToggle } from "@/components/layout/IdiomaToggle";
 import { VectiumIsotipo, VectiumPalabra } from "@/components/site/VectiumLogo";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const idioma = useIdioma();
+  const t = useTraductorDe(marco);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -52,7 +58,7 @@ export function Navbar() {
         {/* Logo oficial (2026-11-11): el triángulo y la palabra VECTIUM en trazos.
             El isologo con la palabra cruzando no se lee a esta altura; por eso aquí
             van lado a lado. Toman el color del texto, así sirven en los dos temas. */}
-        <Link href="/" className="flex min-w-0 items-center gap-3 text-site-ink-strong" aria-label="Vectium, inicio">
+        <Link href="/" className="flex min-w-0 items-center gap-3 text-site-ink-strong" aria-label={t("Vectium, inicio")}>
           <VectiumIsotipo className="h-7 w-auto shrink-0" />
           <VectiumPalabra className="h-[11px] w-auto shrink-0 min-[360px]:h-3" />
         </Link>
@@ -66,13 +72,13 @@ export function Navbar() {
                   href={link.href}
                   className={cn(
                     "relative font-[family-name:var(--font-site-sans)] text-[14.5px] transition-colors duration-200",
-                    pathname === link.href
+                    pathname === ruta(link.href, idioma)
                       ? "text-site-ink-strong"
                       : "text-site-muted hover:text-site-ink-strong"
                   )}
                 >
-                  {link.label}
-                  {pathname === link.href && (
+                  {t(link.label)}
+                  {pathname === ruta(link.href, idioma) && (
                     <motion.span
                       layoutId="navbar-indicator"
                       className="absolute -bottom-1 left-0 right-0 h-0.5 bg-site-accent"
@@ -83,16 +89,21 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <IdiomaToggle />
+            <ThemeToggle />
+          </div>
         </div>
 
-        {/* Mobile: selector de tema + boton de menu */}
+        {/* Mobile: idioma, selector de tema + boton de menu */}
         <div className="flex items-center gap-2 md:hidden">
+          <IdiomaToggle />
           <ThemeToggle />
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="text-site-ink-strong"
-            aria-label="Toggle menu"
+            aria-label={t("Abrir o cerrar el menú")}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -116,12 +127,12 @@ export function Navbar() {
                     href={link.href}
                     className={cn(
                       "block rounded-lg px-4 py-3 font-[family-name:var(--font-site-sans)] text-[15px] transition-colors",
-                      pathname === link.href
+                      pathname === ruta(link.href, idioma)
                         ? "bg-site-surface text-site-ink-strong"
                         : "text-site-muted hover:bg-site-surface hover:text-site-ink-strong"
                     )}
                   >
-                    {link.label}
+                    {t(link.label)}
                   </Link>
                 </li>
               ))}

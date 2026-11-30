@@ -1,81 +1,37 @@
 import type { MetadataRoute } from "next";
+import { idiomasDe } from "@/lib/idioma/metadatos";
+import { RUTAS, SITIO, type RutaEs } from "@/lib/idioma/rutas";
+
+type Entrada = MetadataRoute.Sitemap[number];
+
+// Las páginas del sitio: cada una sale dos veces (español e inglés), con su hreflang.
+const PAGINAS: [RutaEs, Entrada["changeFrequency"], number][] = [
+  ["/", "monthly", 1.0],
+  ["/sobre-nosotros", "monthly", 0.8],
+  ["/soluciones", "monthly", 0.8],
+  ["/soluciones/resto-web", "monthly", 0.8],
+  ["/como-trabajamos", "monthly", 0.8],
+  ["/diagnostico", "monthly", 0.8],
+  ["/contacto", "monthly", 0.9],
+  ["/proyectos", "weekly", 0.9],
+  ["/privacidad", "yearly", 0.3],
+  ["/terminos", "yearly", 0.3],
+  ["/faq", "monthly", 0.6],
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://vectium.cl";
-  const currentDate = new Date();
+  const lastModified = new Date();
 
   return [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/sobre-nosotros`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/soluciones`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/soluciones/resto-web`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/como-trabajamos`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/diagnostico`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contacto`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/proyectos`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/privacidad`,
-      lastModified: currentDate,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terminos`,
-      lastModified: currentDate,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/faq`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/farmateca/web`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
+    ...PAGINAS.flatMap(([es, changeFrequency, priority]): Entrada[] =>
+      [es, RUTAS[es]].map((p) => ({
+        url: p === "/" ? SITIO : SITIO + p,
+        lastModified,
+        changeFrequency,
+        priority,
+        alternates: { languages: idiomasDe(es) },
+      }))
+    ),
+    { url: "https://vectium.cl/farmateca/web", lastModified, changeFrequency: "weekly", priority: 0.8 },
   ];
 }

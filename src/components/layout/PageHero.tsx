@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import { motion } from "framer-motion";
 import { SiteAurora } from "@/components/site/SiteAurora";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 /**
  * Cabecera compartida por las 7 paginas internas.
@@ -34,7 +35,8 @@ interface PageHeroProps {
 }
 
 export function PageHero({ badge, title, description }: PageHeroProps) {
-  const palabras = title.split(" ");
+  const t = useTraductor();
+  const palabras = t(title).split(" ");
 
   return (
     <section
@@ -65,7 +67,7 @@ export function PageHero({ badge, title, description }: PageHeroProps) {
           className="site-eyebrow text-xs font-semibold uppercase tracking-widest text-site-accent sm:text-sm"
         >
           <span className="site-eyebrow__dot" />
-          {badge}
+          {t(badge)}
         </motion.span>
 
         <span className="site-eyebrow__rule mt-3 sm:mt-4" />
@@ -97,7 +99,7 @@ export function PageHero({ badge, title, description }: PageHeroProps) {
           transition={{ duration: 0.6, delay: 0.15 + palabras.length * 0.06 }}
           className="mx-auto mt-5 max-w-2xl text-pretty text-[16px] leading-relaxed text-site-muted sm:text-lg"
         >
-          {description}
+          {t(description)}
         </motion.p>
       </div>
     </section>

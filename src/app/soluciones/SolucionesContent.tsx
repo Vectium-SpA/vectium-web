@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { motion, useInView } from "framer-motion";
 import { Search, Lightbulb, Code, Rocket, ArrowRight } from "lucide-react";
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { useSpotlight } from "@/components/site/useSpotlight";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 const processSteps = [
   { icon: Search, step: "01", title: "Descubrimiento", description: "Analizamos tus necesidades, objetivos de negocio y usuarios finales para definir qué conviene construir y qué no." },
@@ -16,6 +17,7 @@ const processSteps = [
 ];
 
 export function SolucionesContent() {
+  const t = useTraductor();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const spotlight = useSpotlight();
@@ -57,8 +59,8 @@ export function SolucionesContent() {
               >
                 <item.icon size={28} />
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-site-ink-strong">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-site-muted">{item.description}</p>
+              <h3 className="mt-4 text-lg font-semibold text-site-ink-strong">{t(item.title)}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-site-muted">{t(item.description)}</p>
             </motion.div>
           ))}
         </div>
@@ -68,7 +70,7 @@ export function SolucionesContent() {
             href="/como-trabajamos"
             className="group inline-flex items-center gap-2 text-sm font-semibold text-site-accent transition-colors hover:text-site-accent-light"
           >
-            Ver las etapas, qué recibes y el cumplimiento normativo
+            {t("Ver las etapas, qué recibes y el cumplimiento normativo")}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

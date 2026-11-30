@@ -6,6 +6,7 @@ import { Target, Eye, Heart } from "lucide-react";
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { useSpotlight } from "@/components/site/useSpotlight";
+import { useIdioma, useTraductor } from "@/lib/idioma/contexto";
 
 // Cifras verificables contra nuestros propios productos. NO poner metricas que no
 // se puedan respaldar (anos de trayectoria, proyectos entregados, % de clientes
@@ -46,11 +47,14 @@ const values = [
  *  - Arranca pintando el valor FINAL, no un cero. Si el JS no corre o el
  *    contador no dispara, la cifra igual queda correcta en pantalla; nunca se
  *    publica un "0" que parezca el dato real.
- *  - Reformatea con Intl es-CL en cada frame, asi el separador de miles es el
+ *  - Reformatea con Intl en cada frame, asi el separador de miles es el
  *    punto chileno ("2.994") y no la coma. Por eso mismo el parseo empieza
  *    quitando todo lo que no sea digito.
  */
-function AnimatedCounter({ value, run }: { value: string; run: boolean }) {
+function AnimatedCounter({ value: original, run }: { value: string; run: boolean }) {
+  const formato = useIdioma() === "en" ? "en-US" : "es-CL";
+  // En inglés el separador de miles es la coma.
+  const value = formato === "en-US" ? original.replace(/\./g, ",") : original;
   const objetivo = Number(value.replace(/\D/g, ""));
   const [texto, setTexto] = useState(value);
 
@@ -64,12 +68,12 @@ function AnimatedCounter({ value, run }: { value: string; run: boolean }) {
       duration: duracion,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) =>
-        setTexto(new Intl.NumberFormat("es-CL").format(Math.round(v))),
+        setTexto(new Intl.NumberFormat(formato).format(Math.round(v))),
       onComplete: () => setTexto(value),
     });
 
     return () => control.stop();
-  }, [run, objetivo, value]);
+  }, [run, objetivo, value, formato]);
 
   return (
     <span className="site-stat-gradient text-4xl font-bold tabular-nums sm:text-5xl">
@@ -79,6 +83,8 @@ function AnimatedCounter({ value, run }: { value: string; run: boolean }) {
 }
 
 export function AboutSection() {
+  const t = useTraductor();
+  const idioma = useIdioma();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const spotlight = useSpotlight();
@@ -124,10 +130,10 @@ export function AboutSection() {
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-site-ink-strong">
-                      {item.title}
+                      {t(item.title)}
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-site-muted">
-                      {item.description}
+                      {t(item.description)}
                     </p>
                   </div>
                 </div>
@@ -158,8 +164,8 @@ export function AboutSection() {
                 <AnimatedCounter value={stat.value} run={isInView} />
                 {/* text-pretty + hyphens: en columnas angostas hay etiquetas de
                     una sola palabra larga que si no, desbordan la tarjeta. */}
-                <p className="mt-2 hyphens-auto text-pretty text-sm text-site-muted" lang="es">
-                  {stat.label}
+                <p className="mt-2 hyphens-auto text-pretty text-sm text-site-muted" lang={idioma}>
+                  {t(stat.label)}
                 </p>
               </motion.div>
             ))}
