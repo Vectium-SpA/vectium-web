@@ -1,0 +1,61 @@
+import { DocumentoLegal, type Bloque } from "@/components/site/DocumentoLegal";
+import { metadatosEn } from "@/lib/idioma/metadatos";
+
+// Traducción de /privacidad. Si cambia esa página, cambia esta.
+
+export const metadata = metadatosEn(
+  "/privacidad",
+  "Privacy policy",
+  "How Vectium SpA protects and manages your personal data under Chilean law."
+);
+
+const bloques: Bloque[] = [
+  { aviso: [{ p: "This translation is provided for convenience. If there is any difference, the [Spanish version](/privacidad) prevails." }] },
+  { h2: "1. Introduction" },
+  { p: "Vectium SpA (hereinafter, “Vectium”, “we” or “the company”), Chilean tax ID (RUT) 78.312.836-5, with its registered address at El Trovador 4280, Office 307, Las Condes, Santiago Metropolitan Region, Chile, is the controller of your personal data, respects your privacy and is committed to protecting it. This Privacy Policy explains how we collect, use, store and protect your information in accordance with Chilean Law No. 19.628 on the Protection of Private Life and, from December 1, 2026, with Law No. 21.719, which replaces it." },
+  { h2: "2. Data we collect" },
+  { h3: "2.1. Contact information" },
+  { p: "Through our contact form and web services, we collect:" },
+  { ul: ["Full name", "Email address", "Phone number (optional)", "Message or inquiry"] },
+  { h3: "2.2. Browsing data" },
+  { p: "We measure visits to the site with aggregate statistics (Vercel Web Analytics), which use no cookies and cannot identify you. They record:" },
+  { ul: ["Pages visited", "Browser type, operating system and device", "Approximate country of origin", "Source of the visit (referrer)"] },
+  { p: "When you submit the contact form we also store an identifier derived from your IP address, from which the address cannot be reconstructed, solely to prevent bulk message sending." },
+  { h3: "2.3. Data in the Farmateca app" },
+  { p: "If you use our Farmateca application, we collect:" },
+  { ul: ["Email address (for authentication)", "Profile photo (stored in Firebase Storage)", "Favorite medicines (stored in Firestore)", "Search history (local, not synced)"] },
+  { h2: "3. Use of data" },
+  { p: "We use your personal data to:" },
+  { ul: ["Answer your inquiries and contact requests", "Improve our services and user experience", "Analyze the use of our website through aggregate statistics", "Send newsletters and communications (only with your explicit consent)", "Provide personalized features in Farmateca (favorites, syncing)", "Comply with legal and regulatory obligations"] },
+  { p: "**We do not sell or share your personal data with third parties** for commercial purposes. We only share information with service providers (such as Firebase/Google Cloud) needed to run our services." },
+  { h2: "4. Storage and security" },
+  { p: "Your data is stored securely in:" },
+  { ul: ["**Firebase (Google Cloud Platform)**: São Paulo region, Brazil", "**Encryption**: All data is transmitted over HTTPS (TLS 1.3) and stored with encryption at rest", "**Domain email**: contact form inquiries also reach the contacto@vectium.cl mailbox, hosted on our mail server", "**Retention**: We keep your data while you have an active account or as required by Chilean law. Form inquiries are kept only as long as needed to answer you and follow up on your request"] },
+  { p: "We implement technical and organizational measures to protect your data against unauthorized access, loss or alteration. However, no system is 100% secure, so we recommend using strong passwords." },
+  { h2: "5. Your rights (Chilean Law No. 19.628)" },
+  { p: "Under Chilean law, you have the right to:" },
+  { ul: ["**Access**: Request a copy of the personal data we hold about you", "**Rectification**: Correct inaccurate or incomplete data", "**Erasure**: Request the deletion of your personal data", "**Objection**: Object to the processing of your data for specific purposes", "**Portability**: Receive your data in a structured, transferable format"] },
+  { p: "To exercise any of these rights, contact us at [contacto@vectium.cl](mailto:contacto@vectium.cl). We will answer your request within a maximum of 10 business days." },
+  { h2: "6. Use of cookies" },
+  { p: "We use only what is needed for the site to work:" },
+  { ul: ["**Essential cookies and storage**: Needed for the site to work (authentication in Farmateca, light or dark theme preference)", "**No analytics or advertising cookies**: the visit statistics in section 2.2 do not install cookies or track you across sites"] },
+  { p: "You can set your browser to reject cookies, although this may affect how the site works." },
+  { h2: "7. Minors" },
+  { p: "Our services are intended for people over 18. If you are a minor, you must have the consent of your parents or legal guardians to use our services. Farmateca is an educational tool that must be used under professional supervision." },
+  { h2: "8. Changes to this policy" },
+  { p: "We may update this Privacy Policy from time to time. Changes will be published on this page with the “Last updated” date at the top of the document. We recommend reviewing it periodically. Continued use of our services after the changes constitutes your acceptance of the updated policy." },
+  { h2: "9. Contact" },
+  { p: "If you have questions about this Privacy Policy or wish to exercise your rights, contact us:" },
+  { ficha: ["**Vectium SpA**", "RUT: 78.312.836-5", "Email: [contacto@vectium.cl](mailto:contacto@vectium.cl)", "Address: El Trovador 4280, Office 307, Las Condes, Santiago Metropolitan Region, Chile"] },
+];
+
+export default function Page() {
+  return (
+    <DocumentoLegal
+      badge="ÚLTIMA ACTUALIZACIÓN: FEBRERO 2026"
+      title="Política de Privacidad"
+      description="En Vectium SpA nos comprometemos a proteger tu privacidad y manejar tus datos personales de manera responsable."
+      bloques={bloques}
+    />
+  );
+}

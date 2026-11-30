@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { usePathname } from "next/navigation";
 import { Github, MessageCircle, Mail, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { vectiumTheme } from "@/styles/theme";
 import { suscribirNewsletter } from "@/lib/contacto/cliente";
 import { VectiumIsotipo, VectiumPalabra } from "@/components/site/VectiumLogo";
+import { useTraductorDe } from "@/lib/idioma/contexto";
+import { marco } from "@/lib/idioma/en/marco";
 
 const footerLinks = [
   { label: "Sobre Nosotros", href: "/sobre-nosotros" },
@@ -22,6 +24,7 @@ const footerLinks = [
 ];
 
 export function Footer() {
+  const t = useTraductorDe(marco);
   const pathname = usePathname();
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -33,15 +36,15 @@ export function Footer() {
     setSending(true);
     const res = await suscribirNewsletter(email.trim());
     if (res.success) {
-      toast.success("¡Listo! Te anotamos.", {
-        description: "Te escribiremos cuando haya novedades.",
+      toast.success(t("¡Listo! Te anotamos."), {
+        description: t("Te escribiremos cuando haya novedades."),
       });
       setEmail("");
       setConsent(false);
     } else {
-      toast.error("No pudimos registrar tu correo", {
+      toast.error(t("No pudimos registrar tu correo"), {
         description:
-          res.error ?? `Escríbenos directamente a ${vectiumTheme.company.email}`,
+          t(res.error ?? "Escríbenos directamente a contacto@vectium.cl"),
       });
     }
     setSending(false);
@@ -56,16 +59,15 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-3">
           {/* Column 1: Logo & Tagline */}
           <div>
-            <Link href="/" className="inline-flex items-center gap-3 text-site-ink-strong" aria-label="Vectium, inicio">
+            <Link href="/" className="inline-flex items-center gap-3 text-site-ink-strong" aria-label={t("Vectium, inicio")}>
               <VectiumIsotipo className="h-9 w-auto" />
               <VectiumPalabra className="h-3.5 w-auto" />
             </Link>
             <p className="mt-5 font-[family-name:var(--font-site-serif)] text-lg text-site-ink-strong">
-              Software a la medida de <em className="text-site-accent">tu negocio.</em>
+              {t("Software a la medida de")}{" "}<em className="text-site-accent">{t("tu negocio.")}</em>
             </p>
             <p className="mt-2 max-w-xs text-sm leading-relaxed">
-              Empresa tecnológica chilena especializada en software a medida: plataformas,
-              apps y sistemas de gestión hechos para cómo funciona cada negocio.
+              {t("Empresa tecnológica chilena especializada en software a medida: plataformas, apps y sistemas de gestión hechos para cómo funciona cada negocio.")}
             </p>
             {/* LinkedIn salio: no existe la pagina y el href="#" era un link
                 muerto. Vuelve cuando exista la cuenta. */}
@@ -94,7 +96,7 @@ export function Footer() {
           {/* Column 2: Links */}
           <div>
             <h3 className="text-sm font-semibold tracking-wider text-site-ink-strong uppercase">
-              Enlaces
+              {t("Enlaces")}
             </h3>
             <ul className="mt-4 space-y-3">
               {footerLinks.map((link) => (
@@ -103,7 +105,7 @@ export function Footer() {
                     href={link.href}
                     className="text-sm transition-colors hover:text-site-ink-strong"
                   >
-                    {link.label}
+                    {t(link.label)}
                   </Link>
                 </li>
               ))}
@@ -113,7 +115,7 @@ export function Footer() {
           {/* Column 3: Contact & Newsletter */}
           <div>
             <h3 className="text-sm font-semibold tracking-wider text-site-ink-strong uppercase">
-              Contacto
+              {t("Contacto")}
             </h3>
             <ul className="mt-4 space-y-3">
               <li className="flex items-center gap-2 text-sm">
@@ -127,17 +129,18 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2 text-sm">
                 <MapPin size={16} className="shrink-0" />
-                <span>{vectiumTheme.company.location}</span>
+                <span>{t(vectiumTheme.company.location)}</span>
               </li>
             </ul>
 
             {/* Newsletter */}
             <div className="mt-8">
               <h4 className="text-sm font-semibold text-site-ink-strong">
+                
                 Newsletter
               </h4>
               <p className="mt-2 text-xs">
-                Suscríbete para recibir novedades sobre nuestros productos.
+                {t("Suscríbete para recibir novedades sobre nuestros productos.")}
               </p>
               {/*
                 `min-w-0` en el input NO es decorativo: un <input> tiene un
@@ -155,8 +158,8 @@ export function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={sending}
-                  placeholder="tu@email.com"
-                  aria-label="Tu correo electrónico"
+                  placeholder={t("tu@email.com")}
+                  aria-label={t("Tu correo electrónico")}
                   className="w-full min-w-0 flex-1 rounded-lg border border-site-border bg-site-surface px-4 py-2 text-sm text-site-ink-strong placeholder:text-site-muted focus:border-site-accent focus:outline-none disabled:opacity-60 min-[380px]:w-auto"
                 />
                 <button
@@ -164,7 +167,7 @@ export function Footer() {
                   disabled={sending}
                   className="shrink-0 rounded-lg bg-site-accent px-4 py-2 text-sm font-medium text-site-bg transition-colors hover:bg-site-accent-light disabled:opacity-60"
                 >
-                  {sending ? "Enviando…" : "Suscribir"}
+                  {sending ? t("Enviando…") : t("Suscribir")}
                 </button>
                 {/* Comunicacion comercial: la casilla va sin premarcar y es
                     obligatoria (`basis-full` la baja a su propia linea). */}
@@ -178,8 +181,7 @@ export function Footer() {
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[var(--site-accent)]"
                   />
                   <span>
-                    Acepto recibir novedades de Vectium por correo. Puedes
-                    darte de baja cuando quieras escribiendo a{" "}
+                    {t("Acepto recibir novedades de Vectium por correo. Puedes darte de baja cuando quieras escribiendo a")}{" "}
                     {vectiumTheme.company.email}.
                   </span>
                 </label>
@@ -190,7 +192,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 border-t border-site-border pt-8 text-center text-xs">
-          <p>&copy; {new Date().getFullYear()} Vectium SpA. Todos los derechos reservados.</p>
+          <p>&copy; {new Date().getFullYear()} {" "}{t("Vectium SpA. Todos los derechos reservados.")}</p>
         </div>
       </div>
     </footer>

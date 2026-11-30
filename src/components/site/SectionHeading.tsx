@@ -2,6 +2,7 @@
 
 import { Fragment, useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 /**
  * Encabezado de seccion: rotulo + titular + bajada.
@@ -50,13 +51,14 @@ export function SectionHeading({
   as = "h2",
   className = "",
 }: SectionHeadingProps) {
+  const t = useTraductor();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const Titulo = as;
 
   const centrado = align === "center";
-  const palabras = title.split(" ");
-  const palabrasAcento = titleAccent ? titleAccent.split(" ") : [];
+  const palabras = t(title).split(" ");
+  const palabrasAcento = titleAccent ? t(titleAccent).split(" ") : [];
 
   // La animacion por palabra arranca despues del rotulo. Se calcula sobre el
   // indice GLOBAL (titulo + acento) para que el acento siga la misma cadencia
@@ -75,7 +77,7 @@ export function SectionHeading({
         className="site-eyebrow text-xs font-semibold uppercase tracking-widest text-site-accent sm:text-sm"
       >
         <span className="site-eyebrow__dot" />
-        {eyebrow}
+        {t(eyebrow)}
       </motion.span>
 
       <span className="site-eyebrow__rule mt-3 sm:mt-4" />
@@ -132,7 +134,7 @@ export function SectionHeading({
           }}
           className={`mt-4 max-w-2xl text-pretty text-[15px] leading-relaxed text-site-muted sm:text-base ${centrado ? "mx-auto" : ""}`}
         >
-          {subtitle}
+          {t(subtitle)}
         </motion.p>
       )}
     </div>

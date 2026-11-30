@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { useRouter } from "next/navigation";
 import { motion, useInView } from "framer-motion";
 import { useForm } from "react-hook-form";
@@ -13,9 +13,13 @@ import { contactSchema, type ContactFormData } from "@/lib/validations/contact";
 import { enviarContacto } from "@/lib/contacto/cliente";
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { useIdioma, useTraductor } from "@/lib/idioma/contexto";
+import { ruta } from "@/lib/idioma/rutas";
 
 export function ContactSection() {
+  const t = useTraductor();
   const ref = useRef(null);
+  const idioma = useIdioma();
   const router = useRouter();
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -38,23 +42,25 @@ export function ContactSection() {
       const result = await enviarContacto(data);
 
       if (result.success) {
-        toast.success("¡Mensaje enviado correctamente!", {
-          description: "Te responderemos pronto a tu email.",
+        toast.success(t("¡Mensaje enviado correctamente!"), {
+          description: t("Te responderemos pronto a tu email."),
         });
         reset();
         setTimeout(() => {
-          router.push("/contacto/gracias");
+          router.push(ruta("/contacto/gracias", idioma));
         }, 2000);
       } else {
-        toast.error("Error al enviar el mensaje", {
+        toast.error(t("Error al enviar el mensaje"), {
           description:
-            result.error ??
-            "Por favor intenta nuevamente o escríbenos directamente a contacto@vectium.cl",
+            t(
+              result.error ??
+                "Por favor intenta nuevamente o escríbenos directamente a contacto@vectium.cl"
+            ),
         });
       }
     } catch {
-      toast.error("Error inesperado", {
-        description: "Por favor intenta nuevamente más tarde.",
+      toast.error(t("Error inesperado"), {
+        description: t("Por favor intenta nuevamente más tarde."),
       });
     } finally {
       setIsSubmitting(false);
@@ -92,7 +98,7 @@ export function ContactSection() {
                   <Mail size={20} />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-site-ink-strong">Email</h3>
+                  <h3 className="font-semibold text-site-ink-strong">{t("Email")}</h3>
                   <a
                     href={`mailto:${vectiumTheme.company.email}`}
                     className="text-sm text-site-muted transition-colors hover:text-site-accent"
@@ -108,10 +114,10 @@ export function ContactSection() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-site-ink-strong">
-                    Ubicación
+                    {t("Ubicación")}
                   </h3>
                   <p className="text-sm text-site-muted">
-                    {vectiumTheme.company.location}
+                    {t(vectiumTheme.company.location)}
                   </p>
                 </div>
               </div>
@@ -149,6 +155,7 @@ export function ContactSection() {
                     rel="noopener noreferrer"
                     className="text-sm text-site-muted transition-colors hover:text-site-accent"
                   >
+                    
                     github.com/Vectium-SpA
                   </a>
                 </div>
@@ -184,18 +191,18 @@ export function ContactSection() {
                     htmlFor="name"
                     className="block text-sm font-medium text-site-ink"
                   >
-                    Nombre completo *
+                    {t("Nombre completo *")}
                   </label>
                   <input
                     id="name"
                     type="text"
                     {...register("name")}
                     className="mt-1.5 w-full rounded-xl border border-site-border bg-site-surface px-4 py-3 text-sm text-site-ink-strong placeholder:text-site-muted focus:border-site-accent focus:bg-site-bg focus:outline-none focus:ring-1 focus:ring-site-accent"
-                    placeholder="Tu nombre"
+                    placeholder={t("Tu nombre")}
                   />
                   {errors.name && (
                     <p className="mt-1 text-xs text-red-500">
-                      {errors.name.message}
+                      {t(errors.name.message)}
                     </p>
                   )}
                 </div>
@@ -206,18 +213,18 @@ export function ContactSection() {
                     htmlFor="email"
                     className="block text-sm font-medium text-site-ink"
                   >
-                    Email *
+                    {t("Email *")}
                   </label>
                   <input
                     id="email"
                     type="email"
                     {...register("email")}
                     className="mt-1.5 w-full rounded-xl border border-site-border bg-site-surface px-4 py-3 text-sm text-site-ink-strong placeholder:text-site-muted focus:border-site-accent focus:bg-site-bg focus:outline-none focus:ring-1 focus:ring-site-accent"
-                    placeholder="tu@email.com"
+                    placeholder={t("tu@email.com")}
                   />
                   {errors.email && (
                     <p className="mt-1 text-xs text-red-500">
-                      {errors.email.message}
+                      {t(errors.email.message)}
                     </p>
                   )}
                 </div>
@@ -228,19 +235,19 @@ export function ContactSection() {
                     htmlFor="company"
                     className="block text-sm font-medium text-site-ink"
                   >
-                    Empresa{" "}
-                    <span className="text-site-muted">(opcional)</span>
+                    {t("Empresa")}{" "}
+                    <span className="text-site-muted">{t("(opcional)")}</span>
                   </label>
                   <input
                     id="company"
                     type="text"
                     {...register("company")}
                     className="mt-1.5 w-full rounded-xl border border-site-border bg-site-surface px-4 py-3 text-sm text-site-ink-strong placeholder:text-site-muted focus:border-site-accent focus:bg-site-bg focus:outline-none focus:ring-1 focus:ring-site-accent"
-                    placeholder="Tu empresa o institución"
+                    placeholder={t("Tu empresa o institución")}
                   />
                   {errors.company && (
                     <p className="mt-1 text-xs text-red-500">
-                      {errors.company.message}
+                      {t(errors.company.message)}
                     </p>
                   )}
                 </div>
@@ -251,8 +258,8 @@ export function ContactSection() {
                     htmlFor="phone"
                     className="block text-sm font-medium text-site-ink"
                   >
-                    Teléfono{" "}
-                    <span className="text-site-muted">(opcional)</span>
+                    {t("Teléfono")}{" "}
+                    <span className="text-site-muted">{t("(opcional)")}</span>
                   </label>
                   <input
                     id="phone"
@@ -263,7 +270,7 @@ export function ContactSection() {
                   />
                   {errors.phone && (
                     <p className="mt-1 text-xs text-red-500">
-                      {errors.phone.message}
+                      {t(errors.phone.message)}
                     </p>
                   )}
                 </div>
@@ -274,18 +281,18 @@ export function ContactSection() {
                     htmlFor="message"
                     className="block text-sm font-medium text-site-ink"
                   >
-                    Mensaje *
+                    {t("Mensaje *")}
                   </label>
                   <textarea
                     id="message"
                     rows={5}
                     {...register("message")}
                     className="mt-1.5 w-full resize-none rounded-xl border border-site-border bg-site-surface px-4 py-3 text-sm text-site-ink-strong placeholder:text-site-muted focus:border-site-accent focus:bg-site-bg focus:outline-none focus:ring-1 focus:ring-site-accent"
-                    placeholder="Cuéntanos sobre tu proyecto o consulta..."
+                    placeholder={t("Cuéntanos sobre tu proyecto o consulta...")}
                   />
                   {errors.message && (
                     <p className="mt-1 text-xs text-red-500">
-                      {errors.message.message}
+                      {t(errors.message.message)}
                     </p>
                   )}
                 </div>
@@ -300,26 +307,24 @@ export function ContactSection() {
                   {isSubmitting ? (
                     <>
                       <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                      Enviando...
+                      {t("Enviando...")}
                     </>
                   ) : (
                     <>
                       <Send size={16} />
-                      Enviar mensaje
+                      {t("Enviar mensaje")}
                     </>
                   )}
                 </button>
                 {/* Informacion al titular antes de enviar (Ley 21.719): para
                     que se usan los datos y donde leer el detalle. */}
                 <p className="mt-3 text-xs leading-relaxed text-site-muted">
-                  Usaremos tus datos solo para responder tu consulta. Puedes
-                  pedir que los eliminemos cuando quieras. Más detalle en
-                  nuestra{" "}
+                  {t("Usaremos tus datos solo para responder tu consulta. Puedes pedir que los eliminemos cuando quieras. Más detalle en nuestra")}{" "}
                   <Link
                     href="/privacidad"
                     className="text-site-accent hover:underline"
                   >
-                    Política de Privacidad
+                    {t("Política de Privacidad")}
                   </Link>
                   .
                 </p>

@@ -51,6 +51,18 @@ vercel --prod      # deploy a producción (requiere login vercel)
 - `/farmateca/terms` — Términos Farmateca
 - `/farmateca/web` — Plataforma web Farmateca (app real)
 
+- `/en/…` — la versión en inglés de todo lo de Vectium (no de Farmateca)
+
+## Español e inglés
+- Los componentes se escriben en español con `t("Texto")` (`useTraductor`, en `src/lib/idioma/contexto.tsx`). El
+  inglés está en `src/lib/idioma/en/`: `marco.ts` (menú y pie), `sitio.ts` y `diagnostico.ts`. La clave es la frase
+  en español: **si cambia la frase, cambia la clave**. Enlaces internos: `Enlace` (`src/lib/idioma/Enlace.tsx`).
+- Después de tocar textos: `node scripts/cruce-idioma.mts` (falla si falta alguno). Para detener el build ante
+  un faltante: `I18N_ESTRICTO=1 npm run build`.
+- Página nueva: agregarla a `RUTAS` (`src/lib/idioma/rutas.ts`), crear su `page.tsx` en `src/app/en/` y sumarla a
+  `sitemap.ts`. `lang`, canonical y hreflang salen de `rutas.ts` y `metadatos.ts`.
+- `/privacidad` y `/terminos` tienen su traducción aparte (`src/app/en/privacy` y `terms`): se cambian juntas.
+
 ## Archivos clave
 - `src/app/layout.tsx` — layout raíz
 - `src/app/globals.css` — estilos globales

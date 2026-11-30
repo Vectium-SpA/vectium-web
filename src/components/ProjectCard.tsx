@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { Project } from "@/app/types/project";
 import { VectiumIsotipo } from "@/components/site/VectiumLogo";
+import { useIdioma, useTraductor } from "@/lib/idioma/contexto";
+import { ruta } from "@/lib/idioma/rutas";
 
 interface ProjectCardProps {
   project: Project;
@@ -33,6 +35,8 @@ const statusColors: Record<Project["status"], string> = {
 };
 
 export default function ProjectCard({ project }: ProjectCardProps) {
+  const t = useTraductor();
+  const idioma = useIdioma();
   return (
     <motion.div
       whileHover={{ scale: 1.02, y: -5 }}
@@ -54,7 +58,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             </div>
             <img
               src={project.captura}
-              alt={`Pantalla de ${project.title}`}
+              alt={`${t("Pantalla de")} ${t(project.title)}`}
               loading="lazy"
               className="h-[calc(100%-1.25rem)] w-full object-cover object-top"
             />
@@ -63,7 +67,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           /* object-contain: los logos son cuadrados y `cover` los recortaba. */
           <img
             src={project.image}
-            alt={project.title}
+            alt={t(project.title)}
             className="h-full w-full object-contain p-8 transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
@@ -77,7 +81,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           <span
             className={`rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur-md ${statusColors[project.status]}`}
           >
-            {project.status}
+            {t(project.status)}
           </span>
         </div>
       </div>
@@ -87,28 +91,28 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-4">
           <h3 className="text-2xl font-bold text-site-ink-strong mb-1 group-hover:text-site-accent transition-colors">
-            {project.title}
+            {t(project.title)}
           </h3>
           <p className="text-sm text-site-accent font-medium">
-            {project.subtitle}
+            {t(project.subtitle)}
           </p>
         </div>
 
         <p className="text-site-muted mb-4 line-clamp-3">
-          {project.description}
+          {t(project.description)}
         </p>
 
         <div className="mb-4">
           <span
             className={`inline-block rounded-full border px-3 py-1 text-xs font-semibold ${categoryColors[project.category]}`}
           >
-            {categoryLabels[project.category]}
+            {t(categoryLabels[project.category])}
           </span>
         </div>
 
         <div className="mb-4">
           <h4 className="text-xs font-semibold text-site-muted uppercase mb-2">
-            Stack Tecnológico
+            {t("Stack Tecnológico")}
           </h4>
           <div className="flex flex-wrap gap-2">
             {project.stack.map((tech) => (
@@ -125,14 +129,14 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <div className="mt-auto flex gap-3 pt-6">
           {project.link && (
             <a
-              href={project.link}
+              href={ruta(project.link, idioma)}
               // Los enlaces internos (empiezan con "/") se abren en la misma
               // pestana; los externos, en una nueva.
               target={project.link.startsWith("/") ? undefined : "_blank"}
               rel="noopener noreferrer"
               className="flex-1 bg-site-accent hover:bg-site-accent-light text-site-bg text-center py-2 px-4 rounded-lg font-medium transition-all"
             >
-              Ver proyecto
+              {t("Ver proyecto")}
             </a>
           )}
           {project.githubLink && (
@@ -143,7 +147,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               /* Era `text-white` fijo: en tema claro el icono de GitHub quedaba
                  blanco sobre una superficie clara, es decir invisible. */
               className="rounded-lg bg-site-surface px-4 py-2 font-medium text-site-ink transition-all hover:bg-site-bg-deep"
-              aria-label="Ver en GitHub"
+              aria-label={t("Ver en GitHub")}
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path

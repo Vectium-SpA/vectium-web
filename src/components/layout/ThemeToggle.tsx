@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
+import { useTraductorDe } from "@/lib/idioma/contexto";
+import { marco } from "@/lib/idioma/en/marco";
 
 /**
  * Selector de tema del sitio corporativo.
@@ -15,6 +17,7 @@ import { Moon, Sun } from "lucide-react";
  * salto visible al hidratar.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
+  const t = useTraductorDe(marco);
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -30,8 +33,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={() => setTheme(esOscuro ? "light" : "dark")}
-      aria-label={esOscuro ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
-      title={esOscuro ? "Tema claro" : "Tema oscuro"}
+      aria-label={t(esOscuro ? "Cambiar a tema claro" : "Cambiar a tema oscuro")}
+      title={t(esOscuro ? "Tema claro" : "Tema oscuro")}
       className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-site-border text-site-muted transition-colors hover:border-site-accent hover:text-site-accent ${className}`}
     >
       {esOscuro ? <Sun size={17} /> : <Moon size={17} />}

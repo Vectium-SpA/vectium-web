@@ -143,6 +143,9 @@ function coincide(busqueda: string, textos: string[]): boolean {
   return palabras.length > 0 && palabras.every((p) => pajar.some((w) => w.startsWith(p)));
 }
 
+/** En inglés, los buscadores encuentran también por el nombre traducido. */
+const igual = (texto: string) => texto;
+
 export interface RubroEncontrado {
   categoria: Categoria;
   rubro: Rubro;
@@ -175,30 +178,30 @@ export function rubrosDeLaZona(region: string, comuna?: string): RubroEncontrado
  * sinónimo. Los que calzan por el nombre van primero: "taller" muestra
  * "Taller mecánico" antes que una academia que tiene "taller" de sinónimo.
  */
-export function buscarRubros(busqueda: string): RubroEncontrado[] {
+export function buscarRubros(busqueda: string, traducir = igual): RubroEncontrado[] {
   if (normalizar(busqueda).length < 2) return [];
   const encontrados = CATEGORIAS.flatMap((categoria) =>
     categoria.rubros
       .filter((rubro) => !rubro.id.startsWith('otro'))
-      .filter((rubro) => coincide(busqueda, [rubro.nombre, ...(rubro.sinonimos ?? [])]))
+      .filter((rubro) => coincide(busqueda, [rubro.nombre, traducir(rubro.nombre), ...(rubro.sinonimos ?? [])]))
       .map((rubro) => ({ categoria, rubro }))
   );
-  const porNombre = (e: RubroEncontrado) => (coincide(busqueda, [e.rubro.nombre]) ? 0 : 1);
+  const porNombre = (e: RubroEncontrado) => (coincide(busqueda, [e.rubro.nombre, traducir(e.rubro.nombre)]) ? 0 : 1);
   return encontrados.sort((a, b) => porNombre(a) - porNombre(b));
 }
 
 /** Rubros de una categoría que calzan con la búsqueda; los "otro" siempre quedan. */
-export function filtrarRubros(rubros: Rubro[], busqueda: string): Rubro[] {
+export function filtrarRubros(rubros: Rubro[], busqueda: string, traducir = igual): Rubro[] {
   if (normalizar(busqueda).length < 2) return rubros;
   return rubros.filter(
-    (r) => r.id.startsWith('otro') || coincide(busqueda, [r.nombre, ...(r.sinonimos ?? [])])
+    (r) => r.id.startsWith('otro') || coincide(busqueda, [r.nombre, traducir(r.nombre), ...(r.sinonimos ?? [])])
   );
 }
 
 /** Problemas que calzan con la búsqueda, por su texto o sus palabras clave. */
-export function buscarProblemas(busqueda: string): Problema[] {
+export function buscarProblemas(busqueda: string, traducir = igual): Problema[] {
   if (normalizar(busqueda).length < 2) return [];
-  return PROBLEMAS.filter((p) => coincide(busqueda, [p.texto, ...(p.palabras ?? [])]));
+  return PROBLEMAS.filter((p) => coincide(busqueda, [p.texto, traducir(p.texto), ...(p.palabras ?? [])]));
 }
 
 /** Las opciones de una pregunta de negocio que se le muestran a esta categoría. */

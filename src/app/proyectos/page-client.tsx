@@ -5,8 +5,11 @@ import ProjectCard from "@/components/ProjectCard";
 import { allProjects } from "@/app/data/projects";
 import { PageHero } from "@/components/layout/PageHero";
 import { SiteAurora } from "@/components/site/SiteAurora";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 export default function ProyectosPage() {
+  const t = useTraductor();
   return (
     <div className="min-h-screen bg-site-bg">
       {/* Antes esta pagina traia su propia cabecera duplicada, con tipografia
@@ -47,7 +50,7 @@ export default function ProyectosPage() {
           {allProjects.length === 0 && (
             <div className="py-12 text-center">
               <p className="text-lg text-site-muted">
-                Próximamente agregaremos más proyectos...
+                {t("Próximamente agregaremos más proyectos...")}
               </p>
             </div>
           )}
@@ -66,17 +69,17 @@ export default function ProyectosPage() {
           className="relative z-[2] mx-auto max-w-4xl overflow-hidden rounded-2xl bg-gradient-to-r from-site-accent to-site-accent-light p-8 text-center text-site-bg shadow-2xl sm:p-12"
         >
           <h2 className="text-balance text-[clamp(1.5rem,4.5vw,2rem)] font-bold leading-tight">
-            ¿Tienes un proyecto en mente?
+            {t("¿Tienes un proyecto en mente?")}
           </h2>
           <p className="mb-8 mt-4 text-pretty text-[clamp(1rem,2.5vw,1.25rem)] opacity-90">
-            Conversemos y transformemos tu idea en realidad
+            {t("Conversemos y transformemos tu idea en realidad")}
           </p>
-          <a
+          <Link
             href="/contacto"
             className="inline-block rounded-lg bg-site-bg px-8 py-3 font-semibold text-site-accent transition-all hover:bg-site-surface hover:shadow-lg"
           >
-            Contáctanos
-          </a>
+            {t("Contáctanos")}
+          </Link>
         </motion.div>
       </section>
     </div>

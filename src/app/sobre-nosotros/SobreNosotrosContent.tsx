@@ -2,11 +2,12 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { ArrowRight } from "lucide-react";
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { BrandMoment } from "@/components/site/BrandMoment";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 // Solo hitos verificables. Vectium SpA se constituyo el 09-12-2025 (Carpeta
 // Tributaria del SII): no inventar anos anteriores, clientes ni tamano de equipo.
@@ -18,6 +19,7 @@ const timeline = [
 ];
 
 export function SobreNosotrosContent() {
+  const t = useTraductor();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -58,7 +60,7 @@ export function SobreNosotrosContent() {
                 {/* Burbuja del hito, con halo que late */}
                 <div className="absolute left-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-site-accent text-xs font-bold text-site-bg md:left-1/2 md:-translate-x-1/2">
                   <span className="site-eyebrow__dot !h-2.5 !w-2.5 !bg-site-bg" />
-                  <span className="sr-only">{item.year}</span>
+                  <span className="sr-only">{t(item.year)}</span>
                 </div>
 
                 <div
@@ -66,9 +68,9 @@ export function SobreNosotrosContent() {
                     index % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12 md:text-left"
                   }`}
                 >
-                  <span className="text-sm font-bold text-site-accent">{item.year}</span>
-                  <h3 className="mt-1 text-lg font-semibold text-site-ink-strong">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-site-muted">{item.description}</p>
+                  <span className="text-sm font-bold text-site-accent">{t(item.year)}</span>
+                  <h3 className="mt-1 text-lg font-semibold text-site-ink-strong">{t(item.title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-site-muted">{t(item.description)}</p>
                 </div>
               </motion.div>
             ))}
@@ -86,16 +88,16 @@ export function SobreNosotrosContent() {
 
         <div className="relative z-[2] mx-auto max-w-3xl px-6 text-center lg:px-8">
           <h2 className="text-balance text-[clamp(1.6rem,4.5vw,2.25rem)] font-bold leading-tight text-site-ink-strong">
-            ¿Listo para <span className="site-text-gradient">trabajar juntos</span>?
+            {t("¿Listo para")}{" "}<span className="site-text-gradient">{t("trabajar juntos")}</span>?
           </h2>
           <p className="mt-4 text-pretty text-site-muted">
-            Conversemos sobre cómo podemos impulsar tu próximo proyecto digital.
+            {t("Conversemos sobre cómo podemos impulsar tu próximo proyecto digital.")}
           </p>
           <Link
             href="/contacto"
             className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-site-accent px-8 py-3.5 text-sm font-semibold text-site-bg shadow-lg shadow-site-accent/20 transition-all hover:bg-site-accent-light hover:shadow-xl hover:shadow-site-accent/30"
           >
-            Contáctanos
+            {t("Contáctanos")}
             <ArrowRight
               size={16}
               className="transition-transform group-hover:translate-x-1"

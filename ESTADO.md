@@ -25,8 +25,9 @@
 | 11-11 | Marca oficial: logo, slogan «Software a la medida de tu negocio», proyectos con pantallas reales, sección «Lo que ya construimos», sin frases sin respaldo | PR #21 |
 
 ### Pendientes (en orden)
-1. **Botón español/inglés del sitio: no está hecho.** Es parte del sello de todos los productos (el de
-   día/noche sí existe).
+1. **Botón español/inglés: hecho (PR #23, 29-11).** Cada página vive también en `/en/…`; cómo se
+   agrega o cambia un texto está en `CLAUDE.md`. Los correos automáticos (contacto,
+   diagnóstico y boletín) siguen solo en español (decisión de Andrés, 29-11: no por ahora).
 2. **F5 de la marca: casos con nombre de cliente, solo con permiso escrito.** Huerto y Jardín: casilla 4.6
    del contrato. Kiuw: pedir permiso.
 3. **Decisión de Andrés: volver privado el repo.** Antes no se podía porque el equipo de Vercel era Hobby.

@@ -1,5 +1,8 @@
-import Link from "next/link";
+"use client";
+
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { ArrowRight, ClipboardCheck } from "lucide-react";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 /**
  * Invitación al diagnóstico (vectium.cl/diagnostico). Lleva `?origen=sitio`
@@ -12,6 +15,7 @@ export function DiagnosticoCTA({
   titulo?: string;
   texto?: string;
 }) {
+  const t = useTraductor();
   return (
     <section className="px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-4xl flex-col items-start gap-6 rounded-2xl border border-site-border bg-site-surface p-6 sm:flex-row sm:items-center sm:p-8">
@@ -19,14 +23,14 @@ export function DiagnosticoCTA({
           <ClipboardCheck size={24} />
         </div>
         <div className="flex-1">
-          <h2 className="font-site-serif text-xl font-semibold text-site-ink-strong">{titulo}</h2>
-          <p className="mt-1 text-sm leading-relaxed text-site-muted">{texto}</p>
+          <h2 className="font-site-serif text-xl font-semibold text-site-ink-strong">{t(titulo)}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-site-muted">{t(texto)}</p>
         </div>
         <Link
           href="/diagnostico?origen=sitio"
           className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-site-accent px-6 py-3 text-sm font-semibold text-site-bg transition-colors hover:bg-site-accent-light"
         >
-          Hacer el diagnóstico
+          {t("Hacer el diagnóstico")}
           <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>

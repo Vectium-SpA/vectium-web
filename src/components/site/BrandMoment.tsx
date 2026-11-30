@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { SiteAurora } from "@/components/site/SiteAurora";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 /**
  * Bloque de marca a pantalla ancha: el isologo grande sobre la aurora.
@@ -68,6 +69,7 @@ const PALETA_OSCURA: React.CSSProperties = {
 };
 
 export function BrandMoment() {
+  const t = useTraductor();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -105,8 +107,7 @@ export function BrandMoment() {
           transition={{ duration: 0.7, delay: 0.35 }}
           className="mt-10 max-w-xl text-pretty font-[family-name:var(--font-site-sans)] text-[17px] font-light leading-relaxed text-site-muted"
         >
-          Arquitectura de software, plataformas web y aplicaciones móviles.
-          Construimos sistemas propios, no plantillas.
+          {t("Arquitectura de software, plataformas web y aplicaciones móviles. Construimos sistemas propios, no plantillas.")}
         </motion.p>
 
         <motion.span

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { alternativas } from "@/lib/idioma/metadatos";
 import { PageHero } from "@/components/layout/PageHero";
 import { ComoTrabajamosContent } from "./ComoTrabajamosContent";
 
 export const metadata: Metadata = {
+  alternates: alternativas("/como-trabajamos"),
   title: "Cómo trabajamos",
   description:
     "Las etapas de un proyecto con Vectium, qué recibes al terminar y las normas chilenas bajo las que se construye: datos personales, propiedad intelectual, pagos y facturación.",

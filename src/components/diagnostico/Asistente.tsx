@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { ArrowLeft, ArrowRight, Check, MapPin, MessageCircle, Search, Send } from "lucide-react";
 import {
   CATEGORIAS,
@@ -40,6 +40,7 @@ import {
   type Respuestas,
 } from "@/lib/diagnostico/motor";
 import { FUERA_DE_CHILE, REGIONES } from "@/lib/diagnostico/territorio";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 /**
  * Asistente de vectium.cl/diagnostico.
@@ -92,6 +93,9 @@ const CONTACTO_VACIO: Contacto = { nombre: "", email: "", telefono: "", consenti
 
 const campo =
   "mt-1.5 w-full rounded-xl border border-site-border bg-site-surface px-4 py-3 text-sm text-site-ink-strong placeholder:text-site-muted focus:border-site-accent focus:bg-site-bg focus:outline-none focus:ring-1 focus:ring-site-accent";
+
+/** Para seguir una frase. El «I» del inglés va siempre en mayúscula. */
+const enMinuscula = (s: string) => (/^I\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
 // ─── Piezas de interfaz ──────────────────────────────────────────────────────
 
@@ -147,11 +151,12 @@ function OpcionBoton({
 }
 
 function Unica({ opciones, valor, onChange }: { opciones: Opcion[]; valor: string; onChange: (v: string) => void }) {
+  const t = useTraductor();
   return (
     <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
       {opciones.map((o) => (
         <OpcionBoton key={o.id} activa={valor === o.id} onClick={() => onChange(o.id)}>
-          {o.texto}
+          {t(o.texto)}
         </OpcionBoton>
       ))}
     </div>
@@ -191,9 +196,10 @@ function Buscador({
 }
 
 function SinResultados({ busqueda, children }: { busqueda: string; children: React.ReactNode }) {
+  const t = useTraductor();
   return (
     <p className="rounded-xl border border-dashed border-site-border p-4 text-sm text-site-muted" aria-live="polite">
-      No encontramos «{busqueda.trim()}». {children}
+      {t("No encontramos «")}{busqueda.trim()}». {children}
     </p>
   );
 }
@@ -219,6 +225,7 @@ function leerGuardado(): { r: Respuestas; paso: number } {
 }
 
 export function Asistente() {
+  const t = useTraductor();
   const [inicial] = useState(leerGuardado);
   const [r, setR] = useState<Respuestas>(inicial.r);
   const [paso, setPaso] = useState(inicial.paso);
@@ -380,10 +387,10 @@ export function Asistente() {
     if (normalizar(busqueda).length < 3) return false;
     if (actual === "ubicacion" && region)
       return !region.comunas.some((c) => normalizar(c.texto).includes(normalizar(busqueda)));
-    if (actual === "categoria") return buscarRubros(busqueda).length === 0;
+    if (actual === "categoria") return buscarRubros(busqueda, t).length === 0;
     if (actual === "rubro" && categoria)
-      return filtrarRubros(categoria.rubros, busqueda).every((x) => x.id.startsWith("otro"));
-    if (actual === "problemas") return buscarProblemas(busqueda).length === 0;
+      return filtrarRubros(categoria.rubros, busqueda, t).every((x) => x.id.startsWith("otro"));
+    if (actual === "problemas") return buscarProblemas(busqueda, t).length === 0;
     return false;
   };
 
@@ -434,11 +441,11 @@ export function Asistente() {
   const enviar = async () => {
     setError(null);
     if (contacto.nombre.trim().length < 2 || !/^\S+@\S+\.\S+$/.test(contacto.email.trim())) {
-      setError("Escribe tu nombre y un correo válido.");
+      setError(t("Escribe tu nombre y un correo válido."));
       return;
     }
     if (!contacto.consentimiento) {
-      setError("Para enviarlo, marca la casilla de autorización.");
+      setError(t("Para enviarlo, marca la casilla de autorización."));
       return;
     }
     setEnviando(true);
@@ -485,10 +492,10 @@ export function Asistente() {
           /* nada */
         }
       } else {
-        setError(json?.error ?? "No pudimos enviarlo. Escríbenos a contacto@vectium.cl o por WhatsApp.");
+        setError(t(json?.error ?? "No pudimos enviarlo. Escríbenos a contacto@vectium.cl o por WhatsApp."));
       }
     } catch {
-      setError("No pudimos enviarlo. Revisa tu conexión o escríbenos por WhatsApp.");
+      setError(t("No pudimos enviarlo. Revisa tu conexión o escríbenos por WhatsApp."));
     } finally {
       setEnviando(false);
     }
@@ -502,10 +509,9 @@ export function Asistente() {
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-site-accent/10 text-site-accent">
           <Check size={28} />
         </div>
-        <h2 className="mt-4 font-site-serif text-2xl font-semibold text-site-ink-strong">¡Recibimos tu diagnóstico!</h2>
+        <h2 className="mt-4 font-site-serif text-2xl font-semibold text-site-ink-strong">{t("¡Recibimos tu diagnóstico!")}</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-site-muted">
-          Lo revisamos y te escribimos para coordinar una conversación de 15 minutos, sin costo. Si prefieres
-          adelantarte, escríbenos por WhatsApp.
+          {t("Lo revisamos y te escribimos para coordinar una conversación de 15 minutos, sin costo. Si prefieres adelantarte, escríbenos por WhatsApp.")}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a
@@ -514,13 +520,13 @@ export function Asistente() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl bg-site-accent px-6 py-3 text-sm font-semibold text-site-bg transition-colors hover:bg-site-accent-light"
           >
-            <MessageCircle size={16} /> Escribir por WhatsApp
+            <MessageCircle size={16} /> {" "}{t("Escribir por WhatsApp")}
           </a>
           <Link
             href="/"
             className="inline-flex items-center rounded-xl border border-site-border px-6 py-3 text-sm font-semibold text-site-ink transition-colors hover:border-site-accent"
           >
-            Volver al inicio
+            {t("Volver al inicio")}
           </Link>
         </div>
       </div>
@@ -530,21 +536,21 @@ export function Asistente() {
   const pantalla = () => {
     if (actual === "negocio") {
       return (
-        <Pregunta titulo="¿Cómo se llama tu negocio?" ayuda="Así sabemos de quién se trata cuando te escribamos.">
+        <Pregunta titulo={t("¿Cómo se llama tu negocio?")} ayuda={t("Así sabemos de quién se trata cuando te escribamos.")}>
           <label className="block text-sm font-medium text-site-ink">
-            Nombre del negocio
+            {t("Nombre del negocio")}
             <input
               type="text"
               value={r.negocio}
               maxLength={100}
               onChange={(e) => set("negocio", e.target.value)}
               className={campo}
-              placeholder="Por ejemplo: Ferretería El Cerro"
+              placeholder={t("Por ejemplo: Ferretería El Cerro")}
             />
           </label>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm font-medium text-site-ink">
-              Razón social <span className="text-site-muted">(opcional)</span>
+              {t("Razón social")}{" "}<span className="text-site-muted">{t("(opcional)")}</span>
               <input
                 type="text"
                 value={r.razonSocial ?? ""}
@@ -552,11 +558,11 @@ export function Asistente() {
                 autoComplete="organization"
                 onChange={(e) => set("razonSocial", e.target.value)}
                 className={campo}
-                placeholder="Por ejemplo: Comercial El Cerro SpA"
+                placeholder={t("Por ejemplo: Comercial El Cerro SpA")}
               />
             </label>
             <label className="block text-sm font-medium text-site-ink">
-              RUT de la empresa <span className="text-site-muted">(opcional)</span>
+              {t("RUT de la empresa")}{" "}<span className="text-site-muted">{t("(opcional)")}</span>
               <input
                 type="text"
                 inputMode="text"
@@ -576,11 +582,11 @@ export function Asistente() {
           </div>
           {rutTocado && !rutValido ? (
             <p role="alert" className="text-xs text-red-500">
-              Ese RUT no es válido. Revísalo o déjalo en blanco.
+              {t("Ese RUT no es válido. Revísalo o déjalo en blanco.")}
             </p>
           ) : (
             <p className="text-xs text-site-muted">
-              Si tu negocio está a tu nombre, el RUT es un dato personal: puedes dejarlo en blanco.
+              {t("Si tu negocio está a tu nombre, el RUT es un dato personal: puedes dejarlo en blanco.")}
             </p>
           )}
         </Pregunta>
@@ -594,9 +600,9 @@ export function Asistente() {
         (c) => filtro.length < 2 || normalizar(c.texto).includes(filtro)
       );
       return (
-        <Pregunta titulo="¿Dónde está tu negocio?" ayuda="Así te mostramos primero lo que más se ve en tu zona.">
+        <Pregunta titulo={t("¿Dónde está tu negocio?")} ayuda={t("Así te mostramos primero lo que más se ve en tu zona.")}>
           <label className="block text-sm font-medium text-site-ink">
-            Región
+            {t("Región")}
             <select
               value={r.region}
               onChange={(e) => {
@@ -607,35 +613,35 @@ export function Asistente() {
               className={campo}
             >
               <option value="" disabled>
-                Elige tu región
+                {t("Elige tu región")}
               </option>
               {REGIONES.map((x) => (
                 <option key={x.id} value={x.id}>
-                  {x.nombre}
+                  {t(x.nombre)}
                 </option>
               ))}
-              <option value={FUERA_DE_CHILE}>Fuera de Chile</option>
+              <option value={FUERA_DE_CHILE}>{t("Fuera de Chile")}</option>
             </select>
           </label>
           {sugerida && sugerida === r.region && (
             <p className="flex items-start gap-2 text-xs text-site-muted">
               <MapPin size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-site-accent" />
-              La marcamos según tu conexión. Si no es la de tu negocio, cámbiala.
+              {t("La marcamos según tu conexión. Si no es la de tu negocio, cámbiala.")}
             </p>
           )}
           {region && (
             <>
-              <p className="pt-2 text-sm font-medium text-site-ink">¿En qué comuna?</p>
+              <p className="pt-2 text-sm font-medium text-site-ink">{t("¿En qué comuna?")}</p>
               {larga && (
                 <Buscador
                   valor={busqueda}
                   onChange={setBusqueda}
-                  etiqueta={`Buscar comuna en ${region.nombre}`}
-                  placeholder="Escribe para filtrar las comunas"
+                  etiqueta={`${t("Buscar comuna en")} ${t(region.nombre)}`}
+                  placeholder={t("Escribe para filtrar las comunas")}
                 />
               )}
               {sinResultado() && (
-                <SinResultados busqueda={busqueda}>Revisa que la región sea la correcta.</SinResultados>
+                <SinResultados busqueda={busqueda}>{t("Revisa que la región sea la correcta.")}</SinResultados>
               )}
               <Unica opciones={comunas} valor={r.comuna} onChange={(v) => set("comuna", v)} />
             </>
@@ -645,7 +651,7 @@ export function Asistente() {
     }
 
     if (actual === "categoria") {
-      const encontrados = buscarRubros(busqueda);
+      const encontrados = buscarRubros(busqueda, t);
       const buscando = normalizar(busqueda).length >= 2;
       const deLaZona = rubrosDeLaZona(r.region, r.comuna);
       // El título nombra la comuna solo si la lista es propia de ella.
@@ -653,60 +659,60 @@ export function Asistente() {
         ? region?.comunas.find((c) => c.id === r.comuna)
         : undefined;
       return (
-        <Pregunta titulo="¿Qué tipo de negocio es?" ayuda="Búscalo por su nombre o elige la categoría más parecida.">
+        <Pregunta titulo={t("¿Qué tipo de negocio es?")} ayuda={t("Búscalo por su nombre o elige la categoría más parecida.")}>
           <Buscador
             valor={busqueda}
             onChange={setBusqueda}
-            etiqueta="Buscar tu tipo de negocio"
-            placeholder="Por ejemplo: ferretería, taller, cabañas, kine"
+            etiqueta={t("Buscar tu tipo de negocio")}
+            placeholder={t("Por ejemplo: ferretería, taller, cabañas, kine")}
           />
           {buscando && encontrados.length > 0 && (
-            <div role="radiogroup" aria-label="Resultados de la búsqueda" className="grid gap-2">
+            <div role="radiogroup" aria-label={t("Resultados de la búsqueda")} className="grid gap-2">
               {encontrados.slice(0, 8).map(({ categoria: c, rubro: x }) => (
                 <OpcionBoton
                   key={x.id}
                   activa={r.rubro === x.id}
-                  descripcion={c.nombre}
+                  descripcion={t(c.nombre)}
                   onClick={() => elegirDesdeBuscador(c.id, x.id)}
                 >
-                  {x.nombre}
+                  {t(x.nombre)}
                 </OpcionBoton>
               ))}
             </div>
           )}
           {buscando && encontrados.length === 0 && (
             <SinResultados busqueda={busqueda}>
-              Elige abajo la categoría más parecida; dentro de cada una hay una opción «Otro» para contarnos qué haces.
+              {t("Elige abajo la categoría más parecida; dentro de cada una hay una opción «Otro» para contarnos qué haces.")}
             </SinResultados>
           )}
           {!buscando && deLaZona.length > 0 && (
             <>
               <p className="pt-2 text-sm font-medium text-site-ink">
-                Frecuentes en {comunaZona?.texto ?? region?.nombre}
+                {t("Frecuentes en")}{" "}{t(comunaZona?.texto) ?? t(region?.nombre)}
               </p>
-              <div role="radiogroup" aria-label="Frecuentes en tu zona" className="grid gap-2 sm:grid-cols-2">
+              <div role="radiogroup" aria-label={t("Frecuentes en tu zona")} className="grid gap-2 sm:grid-cols-2">
                 {deLaZona.map(({ categoria: c, rubro: x }) => (
                   <OpcionBoton
                     key={x.id}
                     activa={r.rubro === x.id}
-                    descripcion={c.nombre}
+                    descripcion={t(c.nombre)}
                     onClick={() => elegirDesdeBuscador(c.id, x.id)}
                   >
-                    {x.nombre}
+                    {t(x.nombre)}
                   </OpcionBoton>
                 ))}
               </div>
             </>
           )}
           {(buscando || deLaZona.length > 0) && (
-            <p className="pt-2 text-sm font-medium text-site-ink">O elige una categoría</p>
+            <p className="pt-2 text-sm font-medium text-site-ink">{t("O elige una categoría")}</p>
           )}
           <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
             {CATEGORIAS.map((c) => (
               <OpcionBoton
                 key={c.id}
                 activa={r.categoria === c.id}
-                descripcion={c.descripcion}
+                descripcion={t(c.descripcion)}
                 onClick={() =>
                   setR((prev) => ({
                     ...prev,
@@ -716,7 +722,7 @@ export function Asistente() {
                   }))
                 }
               >
-                {c.nombre}
+                {t(c.nombre)}
               </OpcionBoton>
             ))}
           </div>
@@ -728,30 +734,30 @@ export function Asistente() {
       const elegido = categoria.rubros.find((x) => x.id === r.rubro);
       const esOtro = elegido?.id.startsWith("otro");
       const larga = categoria.rubros.length > LISTA_LARGA;
-      const visibles = filtrarRubros(categoria.rubros, busqueda);
+      const visibles = filtrarRubros(categoria.rubros, busqueda, t);
       return (
-        <Pregunta titulo="¿Cuál de estos se parece más a tu negocio?">
+        <Pregunta titulo={t("¿Cuál de estos se parece más a tu negocio?")}>
           {larga && (
             <Buscador
               valor={busqueda}
               onChange={setBusqueda}
-              etiqueta={`Buscar en ${categoria.nombre}`}
-              placeholder="Escribe para filtrar la lista"
+              etiqueta={`${t("Buscar en")} ${t(categoria.nombre)}`}
+              placeholder={t("Escribe para filtrar la lista")}
             />
           )}
           {sinResultado() && (
-            <SinResultados busqueda={busqueda}>Marca «Otro» y cuéntanos qué haces.</SinResultados>
+            <SinResultados busqueda={busqueda}>{t("Marca «Otro» y cuéntanos qué haces.")}</SinResultados>
           )}
           <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
             {visibles.map((x) => (
               <OpcionBoton key={x.id} activa={r.rubro === x.id} onClick={() => set("rubro", x.id)}>
-                {x.nombre}
+                {t(x.nombre)}
               </OpcionBoton>
             ))}
           </div>
           {esOtro && (
             <label className="block text-sm font-medium text-site-ink">
-              ¿Qué hace tu negocio? <span className="text-site-muted">(opcional)</span>
+              {t("¿Qué hace tu negocio?")}{" "}<span className="text-site-muted">{t("(opcional)")}</span>
               <input
                 type="text"
                 value={r.rubroOtro ?? ""}
@@ -763,8 +769,7 @@ export function Asistente() {
           )}
           {r.categoria === "salud" && (
             <p className="rounded-xl bg-site-accent/10 p-3 text-xs text-site-ink">
-              Este diagnóstico pregunta por la gestión de tu consulta, nunca por tus pacientes. No escribas datos de
-              pacientes en ningún campo.
+              {t("Este diagnóstico pregunta por la gestión de tu consulta, nunca por tus pacientes. No escribas datos de pacientes en ningún campo.")}
             </p>
           )}
         </Pregunta>
@@ -773,12 +778,12 @@ export function Asistente() {
 
     if (actual === "tamano") {
       return (
-        <Pregunta titulo="Cuéntanos el tamaño de tu negocio">
-          <p className="text-sm font-medium text-site-ink">¿Cuántas personas trabajan, contándote?</p>
+        <Pregunta titulo={t("Cuéntanos el tamaño de tu negocio")}>
+          <p className="text-sm font-medium text-site-ink">{t("¿Cuántas personas trabajan, contándote?")}</p>
           <Unica opciones={TRABAJADORES} valor={r.trabajadores} onChange={(v) => set("trabajadores", v)} />
-          <p className="pt-2 text-sm font-medium text-site-ink">¿Cuántos locales tienes?</p>
+          <p className="pt-2 text-sm font-medium text-site-ink">{t("¿Cuántos locales tienes?")}</p>
           <Unica opciones={LOCALES} valor={r.locales} onChange={(v) => set("locales", v)} />
-          <p className="pt-2 text-sm font-medium text-site-ink">¿Le vendes a empresas o contratistas?</p>
+          <p className="pt-2 text-sm font-medium text-site-ink">{t("¿Le vendes a empresas o contratistas?")}</p>
           <Unica opciones={VENDE_EMPRESAS} valor={r.vendeEmpresas} onChange={(v) => set("vendeEmpresas", v)} />
         </Pregunta>
       );
@@ -786,7 +791,7 @@ export function Asistente() {
 
     if (actual === "herramientas") {
       return (
-        <Pregunta titulo="¿Con qué llevas hoy tu negocio?" ayuda="Marca todo lo que uses.">
+        <Pregunta titulo={t("¿Con qué llevas hoy tu negocio?")} ayuda={t("Marca todo lo que uses.")}>
           <div className="grid gap-2 sm:grid-cols-2">
             {HERRAMIENTAS.map((h) => (
               <OpcionBoton
@@ -795,13 +800,13 @@ export function Asistente() {
                 activa={r.herramientas.includes(h.id)}
                 onClick={() => toggle("herramientas", h.id)}
               >
-                {h.texto}
+                {t(h.texto)}
               </OpcionBoton>
             ))}
           </div>
           {r.herramientas.some((h) => HERRAMIENTAS_CON_NOMBRE.includes(h)) && (
             <label className="block text-sm font-medium text-site-ink">
-              ¿Cuáles usas? <span className="text-site-muted">(opcional)</span>
+              {t("¿Cuáles usas?")}{" "}<span className="text-site-muted">{t("(opcional)")}</span>
               <input
                 type="text"
                 list="diagnostico-sistemas"
@@ -809,7 +814,7 @@ export function Asistente() {
                 maxLength={100}
                 onChange={(e) => set("sistemaCual", e.target.value)}
                 className={campo}
-                placeholder="Escribe y elige: Bsale, Getnet, AgendaPro…"
+                placeholder={t("Escribe y elige: Bsale, Getnet, AgendaPro…")}
                 autoComplete="off"
               />
               <datalist id="diagnostico-sistemas">
@@ -819,7 +824,7 @@ export function Asistente() {
               </datalist>
             </label>
           )}
-          <p className="pt-2 text-sm font-medium text-site-ink">¿Publicas en las redes o en el sitio de tu negocio?</p>
+          <p className="pt-2 text-sm font-medium text-site-ink">{t("¿Publicas en las redes o en el sitio de tu negocio?")}</p>
           <Unica opciones={PRESENCIA_ACTIVA} valor={r.presenciaActiva} onChange={(v) => set("presenciaActiva", v)} />
         </Pregunta>
       );
@@ -829,14 +834,14 @@ export function Asistente() {
       const pantalla = PANTALLAS_NEGOCIO.find((p) => p.id === actual.slice(8));
       if (!pantalla) return null;
       return (
-        <Pregunta titulo={pantalla.titulo} ayuda={pantalla.ayuda}>
+        <Pregunta titulo={t(pantalla.titulo)} ayuda={t(pantalla.ayuda)}>
           {pantalla.preguntas.map((p, i) => (
             <div key={p.id} className={i > 0 ? "space-y-4 pt-2" : "space-y-4"}>
               <p className="text-sm font-medium text-site-ink">
-                {p.texto}
-                {p.multiple && <span className="text-site-muted"> (puedes marcar varias)</span>}
+                {t(p.texto)}
+                {p.multiple && <span className="text-site-muted"> {" "}{t("(puedes marcar varias)")}</span>}
               </p>
-              <div role={p.multiple ? "group" : "radiogroup"} aria-label={p.texto} className="grid gap-2 sm:grid-cols-2">
+              <div role={p.multiple ? "group" : "radiogroup"} aria-label={t(p.texto)} className="grid gap-2 sm:grid-cols-2">
                 {opcionesVisibles(p, r.categoria).map((o) => (
                   <OpcionBoton
                     key={o.id}
@@ -844,7 +849,7 @@ export function Asistente() {
                     activa={(r.sobreNegocio[p.id] ?? []).includes(o.id)}
                     onClick={() => marcarNegocio(p.id, o.id)}
                   >
-                    {o.texto}
+                    {t(o.texto)}
                   </OpcionBoton>
                 ))}
               </div>
@@ -859,7 +864,7 @@ export function Asistente() {
       const { tipicos, otros } = problemasOrdenados(r.categoria, r.rubro, sugeridos);
       const lleno = r.problemas.length >= MAX_PROBLEMAS;
       const buscando = normalizar(busqueda).length >= 2;
-      const encontrados = buscarProblemas(busqueda);
+      const encontrados = buscarProblemas(busqueda, t);
       const casilla = (p: (typeof tipicos)[number]) => {
         const activa = r.problemas.includes(p.id);
         return (
@@ -867,10 +872,10 @@ export function Asistente() {
             key={p.id}
             multiple
             activa={activa}
-            descripcion={sugeridos.includes(p.id) ? "Por lo que nos contaste" : undefined}
+            descripcion={sugeridos.includes(p.id) ? t("Por lo que nos contaste") : undefined}
             onClick={() => toggle("problemas", p.id, MAX_PROBLEMAS)}
           >
-            <span className={!activa && lleno ? "opacity-50" : undefined}>{p.texto}</span>
+            <span className={!activa && lleno ? "opacity-50" : undefined}>{t(p.texto)}</span>
           </OpcionBoton>
         );
       };
@@ -878,21 +883,21 @@ export function Asistente() {
       const marcadosFuera = otros.filter((p) => r.problemas.includes(p.id));
       return (
         <Pregunta
-          titulo="¿Qué te gustaría resolver?"
-          ayuda={`Marca hasta ${MAX_PROBLEMAS}, lo que más te pesa primero. Arriba están los más comunes en tu rubro.`}
+          titulo={t("¿Qué te gustaría resolver?")}
+          ayuda={`${t("Marca hasta")} ${MAX_PROBLEMAS}${t(", lo que más te pesa primero. Arriba están los más comunes en tu rubro.")}`}
         >
           <Buscador
             valor={busqueda}
             onChange={setBusqueda}
-            etiqueta="Buscar un problema"
-            placeholder="Busca: facturas, turnos, Booking, WhatsApp, n8n…"
+            etiqueta={t("Buscar un problema")}
+            placeholder={t("Busca: facturas, turnos, Booking, WhatsApp, n8n…")}
           />
           {buscando ? (
             encontrados.length > 0 ? (
               <div className="grid gap-2">{encontrados.map(casilla)}</div>
             ) : (
               <SinResultados busqueda={busqueda}>
-                Marca lo más parecido o «No sé por dónde partir»: lo vemos en la conversación.
+                {t("Marca lo más parecido o «No sé por dónde partir»: lo vemos en la conversación.")}
               </SinResultados>
             )
           ) : (
@@ -907,7 +912,7 @@ export function Asistente() {
                   if (!delGrupo.length) return null;
                   return (
                     <div key={g.id} className="space-y-2 pt-2">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-site-muted">{g.nombre}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-site-muted">{t(g.nombre)}</p>
                       <div className="grid gap-2">{delGrupo.map(casilla)}</div>
                     </div>
                   );
@@ -918,13 +923,13 @@ export function Asistente() {
                   onClick={() => setVerMas(true)}
                   className="text-sm font-semibold text-site-accent hover:underline"
                 >
-                  Ver todas las opciones ({otros.length} más)
+                  {t("Ver todas las opciones (")}{otros.length} {" "}{t("más)")}
                 </button>
               )}
             </>
           )}
           <p className="text-xs text-site-muted" aria-live="polite">
-            {r.problemas.length} de {MAX_PROBLEMAS} marcados
+            {r.problemas.length} {" "}{t("de")}{" "}{MAX_PROBLEMAS} {" "}{t("marcados")}
           </p>
         </Pregunta>
       );
@@ -934,7 +939,7 @@ export function Asistente() {
       const d = detalles.find((x) => x.id === actual.slice(8));
       if (!d) return null;
       return (
-        <Pregunta titulo={d.texto}>
+        <Pregunta titulo={t(d.texto)}>
           <Unica
             opciones={d.opciones}
             valor={r.detalles[d.id] ?? ""}
@@ -947,8 +952,8 @@ export function Asistente() {
     if (actual === "incorporar") {
       return (
         <Pregunta
-          titulo="¿Qué te gustaría incorporar?"
-          ayuda="Según lo que contaste, esto podría ayudarte. Desmarca lo que no te interese."
+          titulo={t("¿Qué te gustaría incorporar?")}
+          ayuda={t("Según lo que contaste, esto podría ayudarte. Desmarca lo que no te interese.")}
         >
           <div className="grid gap-2">
             {sugeridos.map(({ modulo }) => (
@@ -956,27 +961,27 @@ export function Asistente() {
                 key={modulo.id}
                 multiple
                 activa={seleccionados.includes(modulo.id)}
-                descripcion={modulo.queResuelve}
+                descripcion={t(modulo.queResuelve)}
                 onClick={() => alternarModulo(modulo.id)}
               >
-                {modulo.nombre}
+                {t(modulo.nombre)}
               </OpcionBoton>
             ))}
           </div>
           <label className="block pt-2 text-sm font-medium text-site-ink">
-            ¿Algo más que quieras contarnos? <span className="text-site-muted">(opcional)</span>
+            {t("¿Algo más que quieras contarnos?")}{" "}<span className="text-site-muted">{t("(opcional)")}</span>
             <textarea
               value={r.comentario ?? ""}
               maxLength={500}
               rows={3}
               onChange={(e) => set("comentario", e.target.value)}
               className={campo}
-              placeholder="Por ejemplo: quiero partir por el stock y después ver la tienda en línea."
+              placeholder={t("Por ejemplo: quiero partir por el stock y después ver la tienda en línea.")}
             />
           </label>
           {/* Texto libre: se pide expresamente no escribir datos sensibles (Ley 21.719). */}
           <p className="text-xs text-site-muted">
-            Cuéntanos de tu negocio. No escribas datos de salud ni datos de tus clientes o de otras personas.
+            {t("Cuéntanos de tu negocio. No escribas datos de salud ni datos de tus clientes o de otras personas.")}
           </p>
         </Pregunta>
       );
@@ -984,7 +989,7 @@ export function Asistente() {
 
     if (actual === "plazo") {
       return (
-        <Pregunta titulo="¿Para cuándo te gustaría tenerlo resuelto?">
+        <Pregunta titulo={t("¿Para cuándo te gustaría tenerlo resuelto?")}>
           <Unica opciones={PLAZOS} valor={r.plazo} onChange={(v) => set("plazo", v)} />
         </Pregunta>
       );
@@ -997,29 +1002,29 @@ export function Asistente() {
     return (
       <div className="space-y-8">
         <div>
-          <h2 className="font-site-serif text-2xl font-semibold text-site-ink-strong">Tu resultado</h2>
+          <h2 className="font-site-serif text-2xl font-semibold text-site-ink-strong">{t("Tu resultado")}</h2>
           <p className="mt-1 text-sm text-site-muted">
             {elegidos.length
-              ? "Esto es lo que te interesa incorporar, según lo que marcaste."
-              : "No marcaste ninguna opción: esto es lo que podría ayudarte, según lo que contaste."}{" "}
-            Lo afinamos juntos en una conversación de 15 minutos, sin costo.
+              ? t("Esto es lo que te interesa incorporar, según lo que marcaste.")
+              : t("No marcaste ninguna opción: esto es lo que podría ayudarte, según lo que contaste.")}{" "}
+            {t("Lo afinamos juntos en una conversación de 15 minutos, sin costo.")}
           </p>
         </div>
 
         <ul className="space-y-3">
           {modulos.map(({ modulo, problemas }) => (
             <li key={modulo.id} className="rounded-xl border border-site-border bg-site-bg p-4">
-              <p className="font-semibold text-site-ink-strong">{modulo.nombre}</p>
-              <p className="mt-1 text-sm text-site-ink">{modulo.queResuelve}</p>
+              <p className="font-semibold text-site-ink-strong">{t(modulo.nombre)}</p>
+              <p className="mt-1 text-sm text-site-ink">{t(modulo.queResuelve)}</p>
               <p className="mt-2 text-xs text-site-muted">
-                Para: {problemas.map((p) => p.texto.charAt(0).toLowerCase() + p.texto.slice(1)).join(" · ")}
+                {t("Para:")}{" "}{problemas.map((p) => enMinuscula(t(p.texto))).join(" · ")}
               </p>
             </li>
           ))}
         </ul>
 
         <div className="rounded-2xl border border-site-border bg-site-bg p-6 shadow-sm">
-          <h3 className="font-site-serif text-lg font-semibold text-site-ink-strong">¿Dónde te escribimos?</h3>
+          <h3 className="font-site-serif text-lg font-semibold text-site-ink-strong">{t("¿Dónde te escribimos?")}</h3>
           {/* Honeypot: invisible para las personas. */}
           <input
             type="text"
@@ -1032,7 +1037,7 @@ export function Asistente() {
           />
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <label className="block text-sm font-medium text-site-ink">
-              Tu nombre *
+              {t("Tu nombre *")}
               <input
                 type="text"
                 value={contacto.nombre}
@@ -1043,7 +1048,7 @@ export function Asistente() {
               />
             </label>
             <label className="block text-sm font-medium text-site-ink">
-              Email *
+              {t("Email *")}
               <input
                 type="email"
                 value={contacto.email}
@@ -1051,11 +1056,11 @@ export function Asistente() {
                 autoComplete="email"
                 onChange={(e) => setContacto({ ...contacto, email: e.target.value })}
                 className={campo}
-                placeholder="tu@email.com"
+                placeholder={t("tu@email.com")}
               />
             </label>
             <label className="block text-sm font-medium text-site-ink sm:col-span-2">
-              WhatsApp o teléfono <span className="text-site-muted">(opcional)</span>
+              {t("WhatsApp o teléfono")}{" "}<span className="text-site-muted">{t("(opcional)")}</span>
               <input
                 type="tel"
                 value={contacto.telefono}
@@ -1077,10 +1082,9 @@ export function Asistente() {
               className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--site-accent)]"
             />
             <span>
-              Acepto que Vectium me contacte por este diagnóstico. Mis datos se usan solo para eso y puedo pedir que
-              los eliminen cuando quiera (
+              {t("Acepto que Vectium me contacte por este diagnóstico. Mis datos se usan solo para eso y puedo pedir que los eliminen cuando quiera (")}
               <Link href="/privacidad" className="text-site-accent hover:underline">
-                Política de Privacidad
+                {t("Política de Privacidad")}
               </Link>
               ).
             </span>
@@ -1101,11 +1105,11 @@ export function Asistente() {
             {enviando ? (
               <>
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                Enviando...
+                {t("Enviando...")}
               </>
             ) : (
               <>
-                <Send size={16} /> Enviar mi diagnóstico
+                <Send size={16} /> {" "}{t("Enviar mi diagnóstico")}
               </>
             )}
           </button>
@@ -1120,9 +1124,9 @@ export function Asistente() {
     <div ref={arriba} className="scroll-mt-24">
       <div className="mb-6">
         <div className="flex items-center justify-between text-xs text-site-muted">
-          <span>{enResultado ? "Último paso" : `Paso ${Math.min(paso, pasos.length - 1) + 1} de ${pasos.length}`}</span>
+          <span>{enResultado ? t("Último paso") : `${t("Paso")} ${Math.min(paso, pasos.length - 1) + 1} ${t("de")} ${pasos.length}`}</span>
           <button type="button" onClick={reiniciar} className="hover:text-site-accent hover:underline">
-            Empezar de nuevo
+            {t("Empezar de nuevo")}
           </button>
         </div>
         <div
@@ -1147,7 +1151,7 @@ export function Asistente() {
             onClick={anterior}
             className="inline-flex items-center gap-2 rounded-xl border border-site-border px-5 py-2.5 text-sm font-semibold text-site-ink transition-colors hover:border-site-accent"
           >
-            <ArrowLeft size={16} /> Atrás
+            <ArrowLeft size={16} /> {" "}{t("Atrás")}
           </button>
         ) : (
           <span />
@@ -1159,7 +1163,7 @@ export function Asistente() {
             disabled={!completo(actual)}
             className="inline-flex items-center gap-2 rounded-xl bg-site-accent px-6 py-2.5 text-sm font-semibold text-site-bg transition-colors hover:bg-site-accent-light disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {pasos[paso + 1] === "resultado" ? "Ver mi resultado" : "Siguiente"} <ArrowRight size={16} />
+            {pasos[paso + 1] === "resultado" ? t("Ver mi resultado") : t("Siguiente")} <ArrowRight size={16} />
           </button>
         )}
       </div>

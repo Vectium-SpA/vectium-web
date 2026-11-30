@@ -2,12 +2,13 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Check, ExternalLink, MessageCircle, Minus } from "lucide-react";
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { useSpotlight } from "@/components/site/useSpotlight";
+import { useTraductor } from "@/lib/idioma/contexto";
 
 /*
  * Pagina de producto de resto-web (2026-10-08).
@@ -28,7 +29,7 @@ import { useSpotlight } from "@/components/site/useSpotlight";
  */
 
 const DEMO_URL = "https://resto-web-sage.vercel.app";
-const WHATSAPP = "https://wa.me/56992841001?text=" + encodeURIComponent("Hola, me interesa resto-web para mi restaurante.");
+const whatsapp = (texto: string) => "https://wa.me/56992841001?text=" + encodeURIComponent(texto);
 
 const galeria = {
   sitio: [
@@ -117,6 +118,7 @@ const preguntas = [
 ];
 
 function Galeria() {
+  const t = useTraductor();
   const [tab, setTab] = useState<"sitio" | "panel">("sitio");
   const [i, setI] = useState(0);
   const imgs = galeria[tab];
@@ -133,7 +135,7 @@ function Galeria() {
               tab === k ? "border-site-accent bg-site-accent text-site-bg" : "border-site-border text-site-muted hover:border-site-accent/50 hover:text-site-accent"
             }`}
           >
-            {k === "sitio" ? "El sitio del restaurante" : "El panel del equipo"}
+            {k === "sitio" ? t("El sitio del restaurante") : t("El panel del equipo")}
           </button>
         ))}
       </div>
@@ -148,9 +150,9 @@ function Galeria() {
           <span className="h-2.5 w-2.5 rounded-full bg-site-ink/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-site-ink/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-site-ink/20" />
-          <span className="ml-3 truncate text-[11px] text-site-muted">{tab === "sitio" ? "marea · sitio público" : "marea · panel de reservas"}</span>
+          <span className="ml-3 truncate text-[11px] text-site-muted">{tab === "sitio" ? t("marea · sitio público") : t("marea · panel de reservas")}</span>
         </div>
-        <Image src={actual.src} alt={actual.alt} width={1600} height={900} className="h-auto w-full" priority={i === 0 && tab === "sitio"} />
+        <Image src={actual.src} alt={t(actual.alt)} width={1600} height={900} className="h-auto w-full" priority={i === 0 && tab === "sitio"} />
       </motion.div>
       <div className="mt-4 grid grid-cols-3 gap-3">
         {imgs.map((im, k) => (
@@ -162,7 +164,7 @@ function Galeria() {
               k === i ? "border-site-accent/60 bg-site-accent/10 text-site-ink-strong" : "border-site-border text-site-muted hover:text-site-ink"
             }`}
           >
-            {im.cap}
+            {t(im.cap)}
           </button>
         ))}
       </div>
@@ -171,6 +173,7 @@ function Galeria() {
 }
 
 function Ciclo() {
+  const t = useTraductor();
   const ref = useRef(null);
   const visto = useInView(ref, { once: true, margin: "-120px" });
   return (
@@ -206,8 +209,8 @@ function Ciclo() {
               />
             </motion.div>
             <div>
-              <h3 className="text-[15px] font-semibold text-site-ink-strong md:mt-4">{c.t}</h3>
-              <p className="mt-1 text-[13.5px] leading-relaxed text-site-muted">{c.d}</p>
+              <h3 className="text-[15px] font-semibold text-site-ink-strong md:mt-4">{t(c.t)}</h3>
+              <p className="mt-1 text-[13.5px] leading-relaxed text-site-muted">{t(c.d)}</p>
             </div>
           </motion.div>
         ))}
@@ -217,15 +220,17 @@ function Ciclo() {
 }
 
 function Celda({ c }: { c: Celda }) {
+  const t = useTraductor();
   return (
     <span className="flex items-start gap-2">
       {c.si ? <Check size={16} className="mt-0.5 shrink-0 text-site-accent" /> : <Minus size={16} className="mt-0.5 shrink-0 text-site-muted/60" />}
-      <span>{c.txt}</span>
+      <span>{t(c.txt)}</span>
     </span>
   );
 }
 
 export function RestoWebContent() {
+  const t = useTraductor();
   const spotlight = useSpotlight();
 
   return (
@@ -241,19 +246,19 @@ export function RestoWebContent() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-xl bg-site-accent px-6 py-3 text-sm font-semibold text-site-bg shadow-lg shadow-site-accent/20 transition-all hover:bg-site-accent-light"
             >
-              Ver la demo en vivo
+              {t("Ver la demo en vivo")}
               <ExternalLink size={15} />
             </a>
             <a
               href="#paquetes"
               className="inline-flex items-center gap-2 rounded-xl border border-site-border px-6 py-3 text-sm font-semibold text-site-ink transition-colors hover:border-site-accent/60 hover:text-site-accent"
             >
-              Ver paquetes y precios
+              {t("Ver paquetes y precios")}
             </a>
           </div>
           <Galeria />
           <p className="mt-6 text-center text-xs text-site-muted">
-            MAREA es un restaurante ficticio, creado para la demostración.
+            {t("MAREA es un restaurante ficticio, creado para la demostración.")}
           </p>
         </div>
       </section>
@@ -273,10 +278,10 @@ export function RestoWebContent() {
         <div className="relative z-[2] mx-auto max-w-5xl px-6 lg:px-8">
           <SectionHeading eyebrow="Qué incluye" title="Todo lo que necesita" titleAccent="un restaurante" className="mb-12" />
           <ul className="grid gap-3 sm:grid-cols-2">
-            {incluye.map((t) => (
-              <li key={t} className="flex gap-3 rounded-xl border border-site-border bg-site-bg/70 px-5 py-4 text-[14.5px] leading-relaxed text-site-ink backdrop-blur-xl">
+            {incluye.map((x) => (
+              <li key={x} className="flex gap-3 rounded-xl border border-site-border bg-site-bg/70 px-5 py-4 text-[14.5px] leading-relaxed text-site-ink backdrop-blur-xl">
                 <Check size={18} className="mt-0.5 shrink-0 text-site-accent" />
-                {t}
+                {t(x)}
               </li>
             ))}
           </ul>
@@ -298,29 +303,29 @@ export function RestoWebContent() {
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-site-accent">{p.t}</p>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-site-accent">{t(p.t)}</p>
                   {p.destacado && (
                     <span className="rounded-full bg-site-accent px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-site-bg">
-                      El recomendado
+                      {t("El recomendado")}
                     </span>
                   )}
                 </div>
-                <h3 className="mt-1 text-2xl font-bold text-site-ink-strong">{p.n}</h3>
+                <h3 className="mt-1 text-2xl font-bold text-site-ink-strong">{t(p.n)}</h3>
                 <div className="mt-5">
                   <p className="text-3xl font-bold tabular-nums text-site-ink-strong">
-                    {p.precio}
-                    <span className="ml-1 text-sm font-medium text-site-muted">+ IVA</span>
+                    {t(p.precio)}
+                    <span className="ml-1 text-sm font-medium text-site-muted">{t("+ IVA")}</span>
                   </p>
-                  <p className="text-[13px] text-site-muted">implementación, en {p.plazo}</p>
+                  <p className="text-[13px] text-site-muted">{t("implementación, en")}{" "}{t(p.plazo)}</p>
                   <p className="mt-3 text-[15px] font-semibold text-site-ink">
-                    {p.plan} <span className="text-[13px] font-normal text-site-muted">+ IVA al mes, desde el mes 13</span>
+                    {t(p.plan)} <span className="text-[13px] font-normal text-site-muted">{t("+ IVA al mes, desde el mes 13")}</span>
                   </p>
                 </div>
                 <ul className="mt-6 flex-1 space-y-2.5 border-t border-site-border pt-6">
                   {p.items.map((it) => (
                     <li key={it} className="flex gap-2.5 text-[14px] leading-snug text-site-ink">
                       <Check size={16} className="mt-0.5 shrink-0 text-site-accent" />
-                      {it}
+                      {t(it)}
                     </li>
                   ))}
                 </ul>
@@ -330,7 +335,7 @@ export function RestoWebContent() {
                     p.destacado ? "bg-site-accent text-site-bg hover:bg-site-accent-light" : "border border-site-border text-site-ink hover:border-site-accent/60 hover:text-site-accent"
                   }`}
                 >
-                  Quiero {p.n}
+                  {t("Quiero")}{" "}{t(p.n)}
                   <ArrowRight size={15} />
                 </Link>
               </div>
@@ -340,35 +345,32 @@ export function RestoWebContent() {
           <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-site-border bg-site-border sm:grid-cols-2 lg:grid-cols-4">
             {condiciones.map((c) => (
               <div key={c.l} className="bg-site-bg/90 px-5 py-4">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-site-muted">{c.l}</p>
-                <p className="mt-1 text-[14px] font-medium text-site-ink-strong">{c.v}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-site-muted">{t(c.l)}</p>
+                <p className="mt-1 text-[14px] font-medium text-site-ink-strong">{t(c.v)}</p>
               </div>
             ))}
           </div>
           <p className="mt-4 text-center text-xs leading-relaxed text-site-muted">
-            La bonificación de los primeros 12 meses del plan es un beneficio comercial independiente de la implementación.
-            Las condiciones exactas quedan en la propuesta y el contrato de cada restaurante.
+            {t("La bonificación de los primeros 12 meses del plan es un beneficio comercial independiente de la implementación. Las condiciones exactas quedan en la propuesta y el contrato de cada restaurante.")}
           </p>
 
           <div className="mt-12 rounded-2xl border border-site-border bg-site-bg/70 p-7 backdrop-blur-xl sm:p-8">
             <div className="flex flex-wrap items-center gap-3">
-              <p className="text-xs font-semibold uppercase tracking-widest text-site-accent">Agregado para Reservas y Completo</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-site-accent">{t("Agregado para Reservas y Completo")}</p>
               <span className="rounded-full border border-site-accent/50 px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-site-accent">
-                Desde febrero de 2027
+                {t("Desde febrero de 2027")}
               </span>
             </div>
-            <h3 className="mt-2 text-2xl font-bold text-site-ink-strong">CRM: tus clientes y tu gestión</h3>
+            <h3 className="mt-2 text-2xl font-bold text-site-ink-strong">{t("CRM: tus clientes y tu gestión")}</h3>
             <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-site-ink">
-              La ficha de cada cliente (cuántas veces vino, si faltó a una reserva, notas como “cumpleaños” o “empresa”
-              que tu equipo ve cuando llega la reserva) más inventario, compras, gastos, caja y la planilla de turnos,
-              en el mismo panel de resto-web.
+              {t("La ficha de cada cliente (cuántas veces vino, si faltó a una reserva, notas como “cumpleaños” o “empresa” que tu equipo ve cuando llega la reserva) más inventario, compras, gastos, caja y la planilla de turnos, en el mismo panel de resto-web.")}
             </p>
             <p className="mt-4 text-[15px] font-semibold text-site-ink">
-              $290.000 <span className="text-[13px] font-normal text-site-muted">+ IVA de implementación</span> · $70.000{" "}
-              <span className="text-[13px] font-normal text-site-muted">+ IVA al mes</span>
+              {t("$290.000")} <span className="text-[13px] font-normal text-site-muted">{t("+ IVA de implementación")}</span> · {t("$70.000")}{" "}
+              <span className="text-[13px] font-normal text-site-muted">{t("+ IVA al mes")}</span>
             </p>
             <p className="mt-2 text-xs leading-relaxed text-site-muted">
-              Se suma a un paquete Reservas o Completo. No incluye control de asistencia ni remuneraciones.
+              {t("Se suma a un paquete Reservas o Completo. No incluye control de asistencia ni remuneraciones.")}
             </p>
           </div>
 
@@ -379,7 +381,7 @@ export function RestoWebContent() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-semibold text-site-accent transition-all hover:gap-3"
             >
-              Descargar la presentación en PDF (16 láminas)
+              {t("Descargar la presentación en PDF (16 láminas)")}
               <ExternalLink size={15} />
             </a>
           </p>
@@ -394,21 +396,21 @@ export function RestoWebContent() {
           <div className="overflow-hidden rounded-2xl border border-site-border bg-site-bg/80 backdrop-blur-xl">
             <div className="hidden grid-cols-[1.1fr_1.4fr_1.4fr] border-b border-site-border bg-site-surface/70 text-[12px] font-semibold uppercase tracking-widest text-site-muted sm:grid">
               <span className="px-5 py-3" />
-              <span className="px-5 py-3">Plataforma de suscripción</span>
+              <span className="px-5 py-3">{t("Plataforma de suscripción")}</span>
               <span className="px-5 py-3 text-site-accent">resto-web</span>
             </div>
             {comparacion.map((r) => (
               <div key={r.l} className="grid gap-2 border-b border-site-border/70 px-5 py-4 text-[14px] last:border-0 sm:grid-cols-[1.1fr_1.4fr_1.4fr] sm:gap-0 sm:px-0 sm:py-0">
-                <span className="font-semibold text-site-ink-strong sm:px-5 sm:py-4">{r.l}</span>
-                <span className="text-site-muted sm:px-5 sm:py-4"><span className="mr-1 text-[11px] font-semibold uppercase text-site-muted/80 sm:hidden">Plataforma: </span><Celda c={r.plataforma} /></span>
-                <span className="text-site-ink sm:px-5 sm:py-4"><span className="mr-1 text-[11px] font-semibold uppercase text-site-accent sm:hidden">resto-web: </span><Celda c={r.propio} /></span>
+                <span className="font-semibold text-site-ink-strong sm:px-5 sm:py-4">{t(r.l)}</span>
+                <span className="text-site-muted sm:px-5 sm:py-4"><span className="mr-1 text-[11px] font-semibold uppercase text-site-muted/80 sm:hidden">{t("Plataforma:")}{" "}</span><Celda c={r.plataforma} /></span>
+                <span className="text-site-ink sm:px-5 sm:py-4"><span className="mr-1 text-[11px] font-semibold uppercase text-site-accent sm:hidden">{t("resto-web:")}{" "}</span><Celda c={r.propio} /></span>
               </div>
             ))}
           </div>
           <p className="mt-4 text-center text-xs leading-relaxed text-site-muted">
-            Precios públicos de referencia de plataformas en Chile, consultados el 8 de octubre de 2026:{" "}
+            {t("Precios públicos de referencia de plataformas en Chile, consultados el 8 de octubre de 2026:")}{" "}
             <a className="underline underline-offset-2 hover:text-site-accent" href="https://simplereserva.com" target="_blank" rel="nofollow noopener noreferrer">SimpleReserva</a>,{" "}
-            <a className="underline underline-offset-2 hover:text-site-accent" href="https://reserbar.cl" target="_blank" rel="nofollow noopener noreferrer">ReserBar</a> y{" "}
+            <a className="underline underline-offset-2 hover:text-site-accent" href="https://reserbar.cl" target="_blank" rel="nofollow noopener noreferrer">ReserBar</a> {t("y")}{" "}
             <a className="underline underline-offset-2 hover:text-site-accent" href="https://reservatumesa.cl" target="_blank" rel="nofollow noopener noreferrer">Reserva Tu Mesa</a>.
           </p>
         </div>
@@ -422,33 +424,34 @@ export function RestoWebContent() {
           <div className="grid gap-4 sm:grid-cols-2">
             {preguntas.map((p) => (
               <div key={p.q} className="rounded-2xl border border-site-border bg-site-bg/70 p-6 backdrop-blur-xl">
-                <h3 className="text-[15px] font-semibold text-site-ink-strong">{p.q}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-site-muted">{p.a}</p>
+                <h3 className="text-[15px] font-semibold text-site-ink-strong">{t(p.q)}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-site-muted">{t(p.a)}</p>
               </div>
             ))}
           </div>
           <div className="mt-14 text-center">
             <h2 className="text-balance text-[clamp(1.5rem,4vw,2.1rem)] font-bold text-site-ink-strong">
-              ¿Lo vemos para <span className="site-text-gradient">tu restaurante</span>?
+              {t("¿Lo vemos para")}{" "}<span className="site-text-gradient">{t("tu restaurante")}</span>?
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-pretty text-[15px] text-site-muted">
-              Te mostramos la demo con tu carta y conversamos qué paquete te conviene. Sin costo ni compromiso.
+              {t("Te mostramos la demo con tu carta y conversamos qué paquete te conviene. Sin costo ni compromiso.")}
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link
                 href="/contacto?asunto=resto-web"
                 className="group inline-flex items-center gap-2 rounded-xl bg-site-accent px-7 py-3 text-sm font-semibold text-site-bg shadow-lg shadow-site-accent/20 transition-all hover:bg-site-accent-light"
               >
-                Contáctanos
+                {t("Contáctanos")}
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </Link>
               <a
-                href={WHATSAPP}
+                href={whatsapp(t("Hola, me interesa resto-web para mi restaurante."))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border border-site-border px-7 py-3 text-sm font-semibold text-site-ink transition-colors hover:border-site-accent/60 hover:text-site-accent"
               >
                 <MessageCircle size={16} />
+                
                 WhatsApp
               </a>
             </div>

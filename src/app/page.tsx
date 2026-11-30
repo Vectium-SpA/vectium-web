@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { alternativas } from "@/lib/idioma/metadatos";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { SolutionsSection } from "@/components/sections/SolutionsSection";
@@ -5,6 +7,8 @@ import { CapacidadesSection } from "@/components/sections/CapacidadesSection";
 import { TechStackSection } from "@/components/sections/TechStackSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { BrandMoment } from "@/components/site/BrandMoment";
+
+export const metadata: Metadata = { alternates: alternativas("/") };
 
 export default function HomePage() {
   return (
