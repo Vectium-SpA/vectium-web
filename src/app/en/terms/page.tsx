@@ -29,7 +29,7 @@ const bloques: Bloque[] = [
   { h2: "4. Intellectual property" },
   { p: "All content available in our services, including but not limited to:" },
   { ul: ["Source code and software architecture", "Visual design, logos, trademarks and graphic elements", "Databases (including the Farmateca database)", "Texts, documentation and educational materials", "User interfaces and user experience (UI/UX)"] },
-  { p: "Is the exclusive property of **Vectium SpA © 2021-2026**. All rights reserved. Any unauthorized use is subject to legal action under Chilean intellectual property law (Law No. 17.336)." },
+  { p: "Is the exclusive property of **Vectium SpA © 2025-2026**. All rights reserved. Any unauthorized use is subject to legal action under Chilean intellectual property law (Law No. 17.336)." },
   { h2: "5. Limitation of liability" },
   { h3: "5.1. Services “as is”" },
   { p: "Our services are provided “as is” and “as available”. We do not guarantee:" },

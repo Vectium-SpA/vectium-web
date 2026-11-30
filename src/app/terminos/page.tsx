@@ -121,7 +121,7 @@ export default function TerminosPage() {
               <li>Interfaces de usuario y experiencia de usuario (UI/UX)</li>
             </ul>
             <p className="text-lg text-site-ink leading-relaxed mt-4">
-              Es propiedad exclusiva de <strong>Vectium SpA © 2021-2026</strong>. Todos los derechos
+              Es propiedad exclusiva de <strong>Vectium SpA © 2025-2026</strong>. Todos los derechos
               reservados. Cualquier uso no autorizado está sujeto a acciones legales conforme a la
               legislación chilena sobre propiedad intelectual (Ley N° 17.336).
             </p>
