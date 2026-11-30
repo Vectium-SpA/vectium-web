@@ -961,7 +961,7 @@ export function Asistente() {
                 key={modulo.id}
                 multiple
                 activa={seleccionados.includes(modulo.id)}
-                descripcion={modulo.queResuelve}
+                descripcion={t(modulo.queResuelve)}
                 onClick={() => alternarModulo(modulo.id)}
               >
                 {t(modulo.nombre)}
@@ -1015,7 +1015,7 @@ export function Asistente() {
           {modulos.map(({ modulo, problemas }) => (
             <li key={modulo.id} className="rounded-xl border border-site-border bg-site-bg p-4">
               <p className="font-semibold text-site-ink-strong">{t(modulo.nombre)}</p>
-              <p className="mt-1 text-sm text-site-ink">{modulo.queResuelve}</p>
+              <p className="mt-1 text-sm text-site-ink">{t(modulo.queResuelve)}</p>
               <p className="mt-2 text-xs text-site-muted">
                 {t("Para:")}{" "}{problemas.map((p) => enMinuscula(t(p.texto))).join(" · ")}
               </p>

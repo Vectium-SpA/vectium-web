@@ -64,7 +64,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-8 lg:flex">
           <ul className="flex items-center gap-8">
             {vectiumTheme.navLinks.map((link) => (
               <li key={link.href}>
@@ -96,7 +96,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile: idioma, selector de tema + boton de menu */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <IdiomaToggle />
           <ThemeToggle />
           <button
@@ -118,7 +118,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden border-b border-site-border bg-site-bg/98 backdrop-blur-lg md:hidden"
+            className="overflow-hidden border-b border-site-border bg-site-bg/98 backdrop-blur-lg lg:hidden"
           >
             <ul className="flex flex-col gap-1 px-6 pb-6">
               {vectiumTheme.navLinks.map((link) => (
