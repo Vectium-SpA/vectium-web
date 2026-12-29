@@ -87,7 +87,7 @@ los descarga. `(sitio)` no aparece en la dirección.
 - `.vercel/` — config Vercel local
 
 ## Variables de entorno necesarias (`.env.local`)
-Ver `.env.example` para la lista completa y `ESTADO.md` §2 para qué hay en Vercel y en `.env.local`.
+Ver `.env.example` para la lista completa y `traspasos/historial-estado.md` §2 para qué hay en Vercel y en `.env.local`.
 Las críticas son la config de Firebase, `FIREBASE_ADMIN_SERVICE_ACCOUNT`, `REVENUECAT_SECRET_KEY`, las de Flow y `SMTP_PASS`.
 
 ## Notas importantes
