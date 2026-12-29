@@ -34,7 +34,7 @@ y entrar a cada cliente tocando su pantalla); no pidió más cambios.
 
 ## Falta para publicar (parte 9)
 1. **Con su OK:** una solicitud real de punta a punta desde la vista previa (guarda en Firestore y manda correo) y borrarla después.
-2. **Probar el ingreso a Farmateca** con una cuenta, en la vista previa y después de publicar. Avisar a Joaquín (repo compartido).
+2. **Probar el ingreso a Farmateca** con una cuenta, en la vista previa y después de publicar.
 3. **OK escrito de Andrés** para el merge a `main`. Si algo falla: volver al despliegue anterior en Vercel y revertir el merge.
 
 ## Después de publicar
