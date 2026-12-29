@@ -3,7 +3,7 @@
  * Farmateca no se traduce: sus rutas no están en esta tabla y `ruta()` las deja igual.
  *
  * Para sumar una página: agregarla acá, crear su `page.tsx` en `src/app/en/` y escribir
- * sus textos en `en/sitio.ts`.
+ * sus textos en `en/sitio.ts`. Las cuatro páginas animadas traen los dos idiomas en `src/sitio/textos/`.
  */
 
 export type Idioma = "es" | "en";
@@ -13,14 +13,12 @@ export const SITIO = "https://www.vectium.cl";
 
 export const RUTAS = {
   "/": "/en",
-  "/sobre-nosotros": "/en/about",
   "/soluciones": "/en/solutions",
+  "/clientes": "/en/clients",
+  "/cotizar": "/en/quote",
   "/soluciones/resto-web": "/en/solutions/resto-web",
   "/como-trabajamos": "/en/how-we-work",
   "/diagnostico": "/en/assessment",
-  "/proyectos": "/en/projects",
-  "/contacto": "/en/contact",
-  "/contacto/gracias": "/en/contact/thanks",
   "/faq": "/en/faq",
   "/privacidad": "/en/privacy",
   "/terminos": "/en/terms",

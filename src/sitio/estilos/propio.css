@@ -1,0 +1,491 @@
+/* Lo que el sitio suma al borrador. Igual que el resto, todo cuelga de `.vx`: Farmateca nunca
+   tiene ese ancestro, y esta hoja solo se carga en las páginas del sitio. */
+/* Reemplazos mientras llegan las letras: Arial o Roboto llevadas al ancho de Anybody (132 %) y de
+   Archivo (108 %), para que los títulos corten en el mismo lugar y nada salte. */
+@font-face {
+  font-family: 'Vx Titulo';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 400 900;
+  size-adjust: 150%;
+  ascent-override: 62%;
+  descent-override: 16%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Vx Texto';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 900;
+  size-adjust: 108%;
+  ascent-override: 81%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+.vx {
+  --ac: #8fbcff;
+  --peso: 660;
+  --c0: #07090d;
+  --c1: #16264a;
+  --c2: #5f6f8c;
+  --c3: #c9d6ea;
+  min-height: 100svh;
+}
+[data-theme='light'] .vx {
+  --ac: #0b4fc4;
+  --c0: #d3deef;
+  --c1: #8fb0ea;
+  --c2: #ffffff;
+  --c3: #6f95d8;
+}
+
+/* barra */
+.vx .cab .tema .vi:nth-child(2),
+[data-theme='light'] .vx .cab .tema .vi:nth-child(1) {
+  display: none;
+}
+[data-theme='light'] .vx .cab .tema .vi:nth-child(2) {
+  display: block;
+}
+.vx .cab a.mini {
+  text-decoration: none;
+}
+.vx .cab .salta {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  background: var(--sol);
+  color: var(--solt);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+}
+.vx .cab .salta:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.vx .pieg .pd a {
+  text-decoration: none;
+  justify-self: start;
+}
+.vx .pieg .pd a:hover {
+  color: var(--ac);
+}
+
+/* la primera tarjeta ya está a la vista antes de que cargue el motor */
+.vx .carta.entra {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vx .entra .pal > span {
+    transform: none;
+    animation: vx-sube 0.95s var(--ease) calc(var(--i) * 45ms) both;
+  }
+}
+@keyframes vx-sube {
+  from {
+    transform: translateY(118%);
+  }
+}
+.vx .pieg:not(.quieto) {
+  visibility: hidden;
+}
+/* el hueco del dibujo tiene su alto desde el principio: nada salta cuando llega */
+.vx .fuerte:empty {
+  aspect-ratio: 360 / 220;
+  max-width: 440px;
+}
+.vx .dib:empty {
+  aspect-ratio: 360 / 220;
+}
+@media (max-width: 760px) {
+  .vx .fuerte:empty {
+    max-width: 300px;
+    margin-inline: auto;
+  }
+}
+
+/* imagen fija si el equipo no tiene WebGL2 */
+.vx .fondo-fijo {
+  display: none;
+}
+.vx[data-fijo] .fondo-fijo {
+  display: block;
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  background: center / cover no-repeat;
+}
+.vx[data-fijo] .lienzo,
+.vx[data-fijo] .carga {
+  display: none;
+}
+
+/* paso entre páginas */
+.vx .filo {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 60;
+  width: 200px;
+  height: 200px;
+  margin: -100px;
+  overflow: visible;
+  pointer-events: none;
+  visibility: hidden;
+}
+.vx .filo path {
+  transform: scale(0);
+}
+.vx .filo.ve {
+  visibility: visible;
+  view-transition-name: vx-filo;
+}
+.vx-paso::view-transition {
+  background: #05070c;
+}
+.vx-paso::view-transition-group(*),
+.vx-paso::view-transition-old(root),
+.vx-paso::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.vx-paso::view-transition-new(vx-filo),
+.vx-paso::view-transition-old(vx-filo) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.vx-paso::view-transition-old(vx-filo) {
+  display: none;
+}
+
+/* ---- lectura: sin JavaScript, o si la persona lo pide, el mismo texto de corrido ---- */
+.vx[data-lectura] .escenario {
+  position: static;
+  height: auto;
+  pointer-events: auto;
+  padding: 116px 0 10px;
+}
+.vx[data-lectura] .escenario .carta {
+  position: static !important;
+  translate: none !important;
+  visibility: visible;
+  opacity: 1;
+  width: min(820px, calc(100% - 40px)) !important;
+  max-height: none !important;
+  overflow: visible;
+  margin: 0 auto 56px;
+  text-align: left !important;
+  display: block;
+}
+.vx[data-lectura] {
+  padding-bottom: 14px;
+}
+.vx[data-lectura] .pal > span,
+.vx[data-lectura] .cols i {
+  transform: none;
+}
+.vx[data-lectura] .escenario .p {
+  margin-inline: 0 !important;
+}
+.vx[data-lectura] .fila {
+  justify-content: flex-start !important;
+}
+.vx[data-lectura] .mods span {
+  opacity: 1;
+  transform: none;
+}
+.vx[data-lectura] .marc h2 {
+  margin-top: 26px;
+}
+.vx[data-lectura] .re {
+  grid-template-rows: 1fr;
+}
+.vx[data-lectura] .re p {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.vx[data-lectura] :is(.espacios, .lienzo, .carga, .mesa, .fuerte, .dib, .baja, .marq, .mini3, .esf, .camb, .salta, .mm, .lam .vid, .aire, .fondo-fijo) {
+  display: none !important;
+}
+.vx[data-lectura] .lam,
+.vx[data-lectura] .marc,
+.vx[data-lectura] .globo,
+.vx[data-lectura] .pu2,
+.vx[data-lectura] .rr {
+  display: block !important;
+}
+.vx[data-lectura] .pieg {
+  position: relative;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  inset: 0;
+  margin: 0 14px;
+}
+
+/* ---- páginas de apoyo: barra y pie nuevos; el contenido conserva su armado y toma estos colores ---- */
+.vx .pieg.quieto {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+  inset: 0;
+  margin: 40px 14px 0;
+}
+.vx:where([data-pag='apoyo']) {
+  padding-bottom: 14px;
+}
+.vx:where([data-pag='apoyo']) {
+  --site-bg: #070a10;
+  --site-bg-deep: #070a10;
+  --site-surface: #0d1320;
+  --site-border: rgba(205, 222, 255, 0.16);
+  --site-ink: #e6ebf5;
+  --site-ink-strong: #f7f9fd;
+  --site-muted: #bcc6d9;
+  --site-muted-dim: #8390a8;
+  --site-accent: #8fbcff;
+  --site-accent-light: #bcd6ff;
+  --site-accent-pale: #e6f0ff;
+  --font-site-serif: var(--letra), system-ui, sans-serif;
+  --font-site-sans: var(--letra), system-ui, sans-serif;
+  --font-site-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  background: var(--site-bg);
+}
+[data-theme='light'] .vx:where([data-pag='apoyo']) {
+  --site-bg: #f6f9fd;
+  --site-bg-deep: #f6f9fd;
+  --site-surface: #eaf0f9;
+  --site-border: rgba(38, 82, 170, 0.2);
+  --site-ink: #1a2540;
+  --site-ink-strong: #081022;
+  --site-muted: #3b4967;
+  --site-muted-dim: #5d6c8a;
+  --site-accent: #0b4fc4;
+  --site-accent-light: #1b5fe8;
+  --site-accent-pale: #e6eefb;
+  background: var(--site-bg);
+}
+.vx .apoyo h1 {
+  font-family: var(--letrat), var(--letra), sans-serif;
+  font-stretch: var(--anchot);
+  font-weight: var(--peso);
+  letter-spacing: -0.022em;
+}
+.vx .apoyo h2 {
+  font-family: var(--letrat), var(--letra), sans-serif;
+  font-stretch: 122%;
+  font-weight: 640;
+  letter-spacing: -0.018em;
+  line-height: 1.14;
+}
+.vx .apoyo h3 {
+  font-stretch: 112%;
+}
+.vx .apoyo .entrada {
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 460;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+/* índice de la FAQ: el mismo recuadro con ícono de las páginas nuevas */
+.vx .apoyo .temas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 60px;
+}
+.vx .apoyo .temas a {
+  flex: 0 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 9px 14px 9px 9px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  text-wrap: balance;
+  color: var(--ink);
+  background: linear-gradient(155deg, rgba(214, 228, 255, 0.13), rgba(120, 150, 215, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px var(--lin);
+  transition: background 0.3s, transform 0.4s var(--ease);
+}
+[data-theme='light'] .vx .apoyo .temas a {
+  background: rgba(255, 255, 255, 0.85);
+}
+@media (hover: hover) {
+  .vx .apoyo .temas a:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1.5px var(--ac);
+  }
+}
+.vx .apoyo .ico {
+  --m: 42px;
+}
+@media (max-width: 760px) {
+  .vx .apoyo .temas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 46px;
+  }
+  .vx .apoyo .temas a {
+    gap: 9px;
+    min-height: 58px;
+    padding: 7px 9px 7px 7px;
+    border-radius: 17px;
+    font-size: 14px;
+  }
+  .vx .apoyo .temas a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .vx .apoyo .temas .ico {
+    --m: 38px;
+  }
+}
+
+/* enlaces dentro de un texto: el reinicio de Tailwind les quita el subrayado */
+.vx .propio a,
+.vx .aviso-pri p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* las fotos fijas solo se descargan si hacen falta */
+.vx[data-fijo][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/logo-noche.webp');
+}
+.vx[data-fijo='computador'][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/computador-noche.webp');
+}
+.vx[data-fijo='equipos'][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/equipos-noche.webp');
+}
+.vx[data-fijo][data-pag='cotizar'] .fondo-fijo {
+  background-image: url('/sitio/fijo/cotizar-noche.webp');
+}
+[data-theme='light'] .vx[data-fijo][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/logo-dia.webp');
+}
+[data-theme='light'] .vx[data-fijo='computador'][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/computador-dia.webp');
+}
+[data-theme='light'] .vx[data-fijo='equipos'][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/equipos-dia.webp');
+}
+[data-theme='light'] .vx[data-fijo][data-pag='cotizar'] .fondo-fijo {
+  background-image: url('/sitio/fijo/cotizar-dia.webp');
+}
+@media (max-width: 760px) {
+  .vx[data-fijo] .fondo-fijo {
+    background-size: auto 52%;
+    background-position: 90% 0;
+    -webkit-mask-image: linear-gradient(#000 38%, transparent 52%);
+    mask-image: linear-gradient(#000 38%, transparent 52%);
+  }
+  .vx[data-fijo='equipos'] .fondo-fijo {
+    background-position: 53% 0;
+  }
+}
+
+/* La única regla sobre <body>: Safari pinta con su color la zona de la hora y el rebote del scroll.
+   Exige que `.vx` esté adentro, así que en Farmateca no calza nunca. */
+body:has(> .vx) {
+  background: #07090d;
+}
+[data-theme='light'] body:has(> .vx) {
+  background: #d3deef;
+}
+body:has(> .vx[data-pag='inicio']),
+body:has(> .vx[data-pag='cotizar']) {
+  background: #05070c;
+}
+[data-theme='light'] body:has(> .vx[data-pag='inicio']) {
+  background: #b3c3dd;
+}
+[data-theme='light'] body:has(> .vx[data-pag='cotizar']) {
+  background: #c3d2ea;
+}
+body:has(> .vx[data-pag='apoyo']) {
+  background: #070a10;
+}
+[data-theme='light'] body:has(> .vx[data-pag='apoyo']) {
+  background: #f6f9fd;
+}
+/* en los teléfonos el degradado termina en ese mismo color, arriba y abajo: no se ve dónde parte la barra */
+@media (hover: none) and (pointer: coarse) {
+  .vx .aire::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    height: 100dvh;
+    background: linear-gradient(var(--c0), transparent 76px, transparent calc(100% - 190px), var(--c0) calc(100% - 3px));
+  }
+}
+
+/* pie: letra con más cuerpo, sombra suave y el logo apenas visible de fondo. Ocupa lo mismo. */
+.vx .pieg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(200deg, var(--ink), transparent 88%);
+  opacity: 0.085;
+  -webkit-mask: url('/sitio/isotipo.svg') right 5% center / auto 150% no-repeat;
+  mask: url('/sitio/isotipo.svg') right 5% center / auto 150% no-repeat;
+}
+.vx .pieg {
+  --sombra: 0 1px 2px rgba(0, 4, 18, 0.75), 0 0 16px rgba(0, 4, 18, 0.55);
+  text-shadow: var(--sombra);
+}
+[data-theme='light'] .vx .pieg {
+  --sombra: 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 14px rgba(255, 255, 255, 0.6);
+}
+[data-theme='light'] .vx .pieg::after {
+  opacity: 0.1;
+}
+.vx .pieg nav a {
+  font-weight: 620;
+  opacity: 0.94;
+}
+.vx .pieg p,
+.vx .pieg .pd span {
+  font-weight: 480;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.vx .pieg .pd b {
+  font-size: 21px;
+  font-weight: 720;
+  font-stretch: 122%;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+}
+.vx .pieg .pd > a {
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .vx .pieg::after {
+    -webkit-mask-position: right -34px center;
+    mask-position: right -34px center;
+    -webkit-mask-size: auto 108%;
+    mask-size: auto 108%;
+  }
+  .vx .pieg .pd b {
+    font-size: 17px;
+    line-height: 24px;
+  }
+}
+
+/* el espacio de scroll no tapa lo que se puede tocar en la escena */
+.vx .espacios {
+  pointer-events: none;
+}

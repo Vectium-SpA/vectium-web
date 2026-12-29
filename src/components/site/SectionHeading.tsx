@@ -87,7 +87,7 @@ export function SectionHeading({
             el titular se leeria "Solucionesdigitales". */}
         {palabras.map((palabra, i) => (
           <Fragment key={`t-${i}`}>
-            <span className="inline-block overflow-hidden align-bottom">
+            <span className="-mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-bottom">
               <motion.span
                 initial={{ opacity: 0, y: "0.6em" }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -106,7 +106,7 @@ export function SectionHeading({
 
         {palabrasAcento.map((palabra, i) => (
           <Fragment key={`a-${i}`}>
-            <span className="inline-block overflow-hidden align-bottom">
+            <span className="-mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-bottom">
               <motion.span
                 initial={{ opacity: 0, y: "0.6em" }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}

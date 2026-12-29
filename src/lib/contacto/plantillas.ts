@@ -413,6 +413,80 @@ export function htmlConsulta(c: FichaConsulta): string {
   return marco(`Consulta de ${c.nombre}${c.empresa ? ` (${c.empresa})` : ''}`, cuerpo, pie);
 }
 
+// ─── Formulario de /cotizar ──────────────────────────────────────────────────
+
+/** Llega un WhatsApp o un correo, no los dos. El mensaje es opcional. */
+export interface FichaCotizacion {
+  nombre: string;
+  email?: string;
+  telefono?: string;
+  necesita: string[];
+  mensaje?: string;
+  /** Idioma en que estaba la página: en ese se responde. */
+  idioma: string;
+}
+
+export function asuntoCotizacion(c: FichaCotizacion): string {
+  return `Nueva solicitud web: ${c.nombre}${c.necesita.length ? ` (${c.necesita.join(', ')})` : ''}`
+    .replace(/[\r\n]+/g, ' ')
+    .trim();
+}
+
+const comoResponder = (c: FichaCotizacion) =>
+  c.email
+    ? 'Para contestar, responde este correo: va directo a la persona.'
+    : 'No dejó correo: hay que escribirle a su teléfono. Responder este correo no le llega.';
+
+export function textoCotizacion(c: FichaCotizacion): string {
+  return [
+    'Nueva solicitud desde vectium.cl/cotizar',
+    '',
+    `Nombre:    ${c.nombre}`,
+    c.email ? `Correo:    ${c.email}` : `WhatsApp:  ${c.telefono}`,
+    `Necesita:  ${c.necesita.join(', ') || 'No marcó nada'}`,
+    `Idioma:    ${c.idioma}`,
+    ...(c.mensaje ? ['', 'Mensaje:', c.mensaje] : []),
+    '',
+    comoResponder(c),
+  ].join('\n');
+}
+
+export function htmlCotizacion(c: FichaCotizacion): string {
+  const wa = enlaceWhatsApp(c.telefono);
+  const contacto = c.email
+    ? `<a href="mailto:${escapar(c.email)}" style="color:${C.acento};">${escapar(c.email)}</a>`
+    : escapar(c.telefono ?? '');
+  const cuerpo = [
+    `<tr><td style="padding:24px 32px 6px;">
+      ${etiqueta('Nueva solicitud')}
+      <h1 style="color:${C.tinta};font-size:24px;line-height:1.25;font-weight:700;margin:0 0 6px;">${escapar(c.nombre)}</h1>
+      <p style="color:${C.suave};font-size:14px;margin:0;">${contacto}</p>
+    </td></tr>`,
+    c.email || wa
+      ? `<tr><td style="padding:16px 32px 8px;">
+      ${c.email ? boton(`mailto:${c.email}?subject=${encodeURIComponent('Tu solicitud a Vectium')}`, 'Responder por correo') : ''}
+      ${wa ? boton(wa, 'Escribir por WhatsApp') : ''}
+    </td></tr>`
+      : '',
+    bloque(
+      'Necesita',
+      c.necesita.length
+        ? lista(c.necesita, '✓')
+        : `<div style="color:${C.suave};font-size:14px;">No marcó nada: hay que preguntarle.</div>`
+    ),
+    c.mensaje
+      ? bloque(
+          'Mensaje',
+          `<div style="color:${C.texto};font-size:15px;line-height:1.6;border-left:3px solid ${C.acento};padding:4px 0 4px 12px;">${escapar(c.mensaje).replace(/\r?\n/g, '<br>')}</div>`
+        )
+      : '',
+    bloque('Datos', filas([['Escribió en', c.idioma]])),
+    '<tr><td style="padding:10px 0 0;"></td></tr>',
+  ].join('');
+  const pie = `<p style="color:${C.suave};font-size:12px;line-height:1.5;margin:0;">Llegó desde <a href="${SITIO}/cotizar" style="color:${C.acento};">vectium.cl/cotizar</a>. ${comoResponder(c)}</p>`;
+  return marco(`Solicitud de ${c.nombre}`, cuerpo, pie);
+}
+
 export const ASUNTO_RESPUESTA_CONSULTA = 'Recibimos tu mensaje | Vectium';
 const MOTIVO_CONSULTA = 'Recibes este correo porque escribiste en el formulario de contacto de vectium.cl.';
 

@@ -1,4 +1,4 @@
-import type { ContactFormData } from '@/lib/validations/contact';
+import type { ContactFormData, CotizacionData } from '@/lib/validations/contact';
 
 /**
  * Llamadas del navegador a /api/contacto.
@@ -11,6 +11,7 @@ interface Resultado {
   success: boolean;
   /** Mensaje para mostrarle a la persona cuando success es false. */
   error?: string;
+  status?: number;
 }
 
 async function enviar(cuerpo: Record<string, unknown>): Promise<Resultado> {
@@ -22,7 +23,7 @@ async function enviar(cuerpo: Record<string, unknown>): Promise<Resultado> {
     });
     const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
     if (res.ok && json?.ok) return { success: true };
-    return { success: false, error: json?.error };
+    return { success: false, error: json?.error, status: res.status };
   } catch {
     return { success: false };
   }
@@ -34,4 +35,9 @@ export function enviarContacto(data: ContactFormData): Promise<Resultado> {
 
 export function suscribirNewsletter(email: string): Promise<Resultado> {
   return enviar({ tipo: 'newsletter', email, consent: true });
+}
+
+/** El formulario de /cotizar: basta un WhatsApp o un correo. */
+export function enviarCotizacion(data: Omit<CotizacionData, 'tipo'>): Promise<Resultado> {
+  return enviar({ tipo: 'cotizacion', ...data });
 }

@@ -1,0 +1,1191 @@
+[
+ {
+  "id": "inicio",
+  "archivo": "01-inicio.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Inicio",
+   "p": "Cómo va el día apenas entras: lo que está en curso, la venta por hora y lo que hay que atender.",
+   "v": [
+    "Pedidos en curso, en cocina y por confirmar",
+    "Venta de hoy contra la semana pasada",
+    "Propinas y alertas urgentes"
+   ]
+  },
+  "en": {
+   "t": "Home",
+   "p": "How the day is going as soon as you step in: what is in progress, sales by hour and what needs attention.",
+   "v": [
+    "Orders in progress, in the kitchen and to confirm",
+    "Today's sales against last week",
+    "Tips and urgent alerts"
+   ]
+  }
+ },
+ {
+  "id": "caja",
+  "archivo": "02-caja.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Caja",
+   "p": "Todos los pedidos en un tablero, de «pidiendo» a «en camino». Cada tarjeta trae el paso que sigue.",
+   "v": [
+    "Mesas, retiro y reparto juntos",
+    "Qué está pagado y qué falta cobrar",
+    "Plano de mesas con su estado"
+   ]
+  },
+  "en": {
+   "t": "Register",
+   "p": "Every order on one board, from «ordering» to «on the way». Each card shows the next step.",
+   "v": [
+    "Tables, pickup and delivery together",
+    "What is paid and what is still due",
+    "Table map with live status"
+   ]
+  }
+ },
+ {
+  "id": "cuenta",
+  "archivo": "03-cuenta.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Cuenta de mesa",
+   "p": "Se agregan platos con sus opciones y notas. Lo que ya se envió a cocina queda con candado.",
+   "v": [
+    "Carta por categorías con buscador",
+    "Propina e IVA a la vista",
+    "Enviar, precuenta y cobrar"
+   ]
+  },
+  "en": {
+   "t": "Table bill",
+   "p": "Add dishes with their options and notes. What already went to the kitchen stays locked.",
+   "v": [
+    "Menu by category, with search",
+    "Tip and tax in view",
+    "Send, print the bill and charge"
+   ]
+  }
+ },
+ {
+  "id": "cobrar",
+  "archivo": "04-cobrar.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Cobrar",
+   "p": "Elige la propina, el medio de pago y con cuánto paga. El vuelto se calcula solo.",
+   "v": [
+    "Propina de 10, 15 o 20 %, u otro monto",
+    "Pago en partes con distintos medios",
+    "Vuelto en grande"
+   ]
+  },
+  "en": {
+   "t": "Charge",
+   "p": "Pick the tip, the payment method and how much they hand over. Change is worked out for you.",
+   "v": [
+    "Tip of 10, 15 or 20%, or any amount",
+    "Split across payment methods",
+    "Change in large type"
+   ]
+  }
+ },
+ {
+  "id": "areas",
+  "archivo": "05-areas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Cocina y barras",
+   "p": "Cada área ve solo lo suyo. El color de la comanda avisa cuando un pedido se atrasa.",
+   "v": [
+    "Minutos contra la meta del plato",
+    "Notas del cliente destacadas",
+    "Botones «Listo» y «Entregado»"
+   ]
+  },
+  "en": {
+   "t": "Kitchen and bars",
+   "p": "Each area sees only its own tickets. The color warns when an order is running late.",
+   "v": [
+    "Minutes against the dish target",
+    "Customer notes stand out",
+    "«Ready» and «Delivered» buttons"
+   ]
+  }
+ },
+ {
+  "id": "turno",
+  "archivo": "06-turno.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Turno de caja",
+   "p": "Ingresos, retiros y propinas del turno en una sola pantalla, con la hora y la persona.",
+   "v": [
+    "Ingresos y retiros con su motivo",
+    "Corte parcial cuando quieras",
+    "Propinas entregadas y por repartir"
+   ]
+  },
+  "en": {
+   "t": "Register shift",
+   "p": "Cash in, cash out and tips for the shift on one screen, with the time and the person.",
+   "v": [
+    "Cash in and out, with a reason",
+    "Partial report whenever you want",
+    "Tips handed out and still to share"
+   ]
+  }
+ },
+ {
+  "id": "reparto",
+  "archivo": "07-reparto.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Reparto",
+   "p": "Quién está libre, quién va en camino y cuánto debe rendir cada repartidor al final del día.",
+   "v": [
+    "Avance de cada entrega",
+    "Efectivo que debe devolver",
+    "Pago por viaje"
+   ]
+  },
+  "en": {
+   "t": "Delivery",
+   "p": "Who is free, who is on the way and how much each driver hands in at the end of the day.",
+   "v": [
+    "Progress of every delivery",
+    "Cash to be returned",
+    "Pay per trip"
+   ]
+  }
+ },
+ {
+  "id": "asignar",
+  "archivo": "08-asignar.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Asignar repartidor",
+   "p": "Los pedidos sin repartidor quedan arriba. Se asignan con un toque, con el cobro ya definido.",
+   "v": [
+    "Dirección y monto de cada pedido",
+    "Cómo paga el cliente",
+    "Quién está en ruta"
+   ]
+  },
+  "en": {
+   "t": "Assign a driver",
+   "p": "Orders without a driver stay on top. Assign them with one tap, with the payment already set.",
+   "v": [
+    "Address and amount of each order",
+    "How the customer pays",
+    "Who is on the road"
+   ]
+  }
+ },
+ {
+  "id": "transacciones",
+  "archivo": "09-transacciones.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Transacciones",
+   "p": "Cada venta con su historia: quién la ingresó, cuándo se envió y cómo se pagó.",
+   "v": [
+    "Corregir el pedido o el medio de pago",
+    "Devolver plata o cancelar la venta",
+    "Historial con hora y persona"
+   ]
+  },
+  "en": {
+   "t": "Transactions",
+   "p": "Every sale with its history: who entered it, when it was sent and how it was paid.",
+   "v": [
+    "Fix the order or the payment method",
+    "Refund or cancel the sale",
+    "History with time and person"
+   ]
+  }
+ },
+ {
+  "id": "propinas",
+  "archivo": "10-propinas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Propinas",
+   "p": "El pozo del turno, lo que ya se entregó y lo que falta repartir.",
+   "v": [
+    "Saldo anterior y juntado en el turno",
+    "Propinas por hora",
+    "Monto por repartir"
+   ]
+  },
+  "en": {
+   "t": "Tips",
+   "p": "The shift's pool, what has been handed out and what is still to share.",
+   "v": [
+    "Previous balance and shift total",
+    "Tips by hour",
+    "Amount left to share"
+   ]
+  }
+ },
+ {
+  "id": "carta",
+  "archivo": "11-carta.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y stock",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Carta",
+   "p": "Lo que se cambia aquí cambia en la caja, en el menú con QR y en la página.",
+   "v": [
+    "Productos por categoría",
+    "Agotados a la vista",
+    "Grupos de opciones y agregados"
+   ]
+  },
+  "en": {
+   "t": "Menu",
+   "p": "Whatever changes here changes at the register, on the QR menu and on the website.",
+   "v": [
+    "Products by category",
+    "Sold-out items in view",
+    "Option groups and extras"
+   ]
+  }
+ },
+ {
+  "id": "revisar",
+  "archivo": "12-revisar.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y stock",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Revisar la carta",
+   "p": "El equipo repasa la carta plato por plato y la dueña aprueba los cambios de una vez.",
+   "v": [
+    "Avance de la revisión",
+    "Filtro por área",
+    "Aprobar todo junto"
+   ]
+  },
+  "en": {
+   "t": "Menu review",
+   "p": "The team goes over the menu dish by dish and the owner approves the changes in one go.",
+   "v": [
+    "Review progress",
+    "Filter by area",
+    "Approve all at once"
+   ]
+  }
+ },
+ {
+  "id": "recetas",
+  "archivo": "13-recetas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y stock",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Recetas e insumos",
+   "p": "Con la receta de cada plato, el stock se descuenta al vender y avisa antes de que falte.",
+   "v": [
+    "Nivel de cada insumo",
+    "Bajo el mínimo y críticos",
+    "Valor del stock"
+   ]
+  },
+  "en": {
+   "t": "Recipes and supplies",
+   "p": "With each dish's recipe, stock goes down as you sell and warns you before you run out.",
+   "v": [
+    "Level of every supply",
+    "Below minimum and critical",
+    "Stock value"
+   ]
+  }
+ },
+ {
+  "id": "produccion",
+  "archivo": "14-produccion.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y stock",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Producción",
+   "p": "Lo que se prepara antes de abrir: cuánto entra, cuánto sale y cuánto se pierde.",
+   "v": [
+    "Porcionar y elaborar por tandas",
+    "Rendimiento de cada lote",
+    "Aviso de merma alta"
+   ]
+  },
+  "en": {
+   "t": "Prep",
+   "p": "What gets prepared before opening: how much goes in, how much comes out and how much is lost.",
+   "v": [
+    "Portioning and batch prep",
+    "Yield of every batch",
+    "High-waste warning"
+   ]
+  }
+ },
+ {
+  "id": "cupones",
+  "archivo": "15-cupones.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y stock",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Cupones",
+   "p": "Códigos de descuento y precios por horario que parten y terminan solos.",
+   "v": [
+    "Usos de cada cupón",
+    "Precio por día y horario",
+    "Encender o pausar con un toque"
+   ]
+  },
+  "en": {
+   "t": "Coupons",
+   "p": "Discount codes and time-based prices that start and end on their own.",
+   "v": [
+    "Uses of every coupon",
+    "Price by day and time",
+    "Turn on or pause with one tap"
+   ]
+  }
+ },
+ {
+  "id": "clientes",
+  "archivo": "16-clientes.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Clientes",
+   "en": "Customers"
+  },
+  "es": {
+   "t": "Clientes",
+   "p": "Quién compra más, quién es nuevo y quién dejó de venir. Los mensajes van solo a quien dio permiso.",
+   "v": [
+    "Frecuentes, nuevos y dormidos",
+    "Campaña por WhatsApp",
+    "Borrar los datos de quien lo pida"
+   ]
+  },
+  "en": {
+   "t": "Customers",
+   "p": "Who buys most, who is new and who stopped coming. Messages go only to those who gave permission.",
+   "v": [
+    "Regular, new and dormant",
+    "WhatsApp campaign",
+    "Delete someone's data on request"
+   ]
+  }
+ },
+ {
+  "id": "reservas",
+  "archivo": "17-reservas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Clientes",
+   "en": "Customers"
+  },
+  "es": {
+   "t": "Reservas",
+   "p": "Las reservas del día por hora, vengan de la página, del teléfono o de WhatsApp.",
+   "v": [
+    "Próximos siete días",
+    "Confirmar, anular o «no vino»",
+    "Al llegar, se abre su mesa"
+   ]
+  },
+  "en": {
+   "t": "Bookings",
+   "p": "The day's bookings by time, whether they come from the website, the phone or WhatsApp.",
+   "v": [
+    "Next seven days",
+    "Confirm, cancel or «no show»",
+    "On arrival, their table opens"
+   ]
+  }
+ },
+ {
+  "id": "cotizaciones",
+  "archivo": "18-cotizaciones.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Clientes",
+   "en": "Customers"
+  },
+  "es": {
+   "t": "Cotizaciones",
+   "p": "Pedidos grandes y eventos, con la respuesta casi lista para enviar.",
+   "v": [
+    "Nuevas, respondidas y confirmadas",
+    "Fecha, personas y pedido",
+    "Respuesta por WhatsApp"
+   ]
+  },
+  "en": {
+   "t": "Quotes",
+   "p": "Large orders and events, with the reply almost ready to send.",
+   "v": [
+    "New, answered and confirmed",
+    "Date, guests and order",
+    "Reply on WhatsApp"
+   ]
+  }
+ },
+ {
+  "id": "reportes",
+  "archivo": "19-reportes.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Números",
+   "en": "Numbers"
+  },
+  "es": {
+   "t": "Reportes",
+   "p": "El día en números y comparado con el mismo día de la semana pasada. Se descarga en Excel.",
+   "v": [
+    "Venta, pedidos y ticket promedio",
+    "Medios de pago y tipo de venta",
+    "Horas más fuertes"
+   ]
+  },
+  "en": {
+   "t": "Reports",
+   "p": "The day in numbers, compared with the same day last week. Downloads to Excel.",
+   "v": [
+    "Sales, orders and average ticket",
+    "Payment methods and sale type",
+    "Busiest hours"
+   ]
+  }
+ },
+ {
+  "id": "compras",
+  "archivo": "20-compras.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Números",
+   "en": "Numbers"
+  },
+  "es": {
+   "t": "Compras y gastos",
+   "p": "Lo comprado en el mes, lo que está por pagar y cuándo vence.",
+   "v": [
+    "Total por pagar",
+    "Vencimiento de cada factura",
+    "Gastos del mes"
+   ]
+  },
+  "en": {
+   "t": "Purchases",
+   "p": "What was bought this month, what is still owed and when it is due.",
+   "v": [
+    "Total owed",
+    "Due date of every invoice",
+    "Expenses this month"
+   ]
+  }
+ },
+ {
+  "id": "factura",
+  "archivo": "21-factura.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Números",
+   "en": "Numbers"
+  },
+  "es": {
+   "t": "Leer una factura",
+   "p": "La IA lee la foto o el PDF y el sistema revisa que las cuentas cuadren. Nada entra sin que una persona confirme.",
+   "v": [
+    "Cada línea con su insumo",
+    "Conversión de paquetes a unidades",
+    "Aviso «Cuadra» antes de registrar"
+   ]
+  },
+  "en": {
+   "t": "Read an invoice",
+   "p": "AI reads the photo or PDF and the system checks that the numbers add up. Nothing goes in until a person confirms.",
+   "v": [
+    "Every line matched to a supply",
+    "Packs converted to units",
+    "Totals checked before saving"
+   ]
+  }
+ },
+ {
+  "id": "costos",
+  "archivo": "22-costos.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Números",
+   "en": "Numbers"
+  },
+  "es": {
+   "t": "Costos y márgenes",
+   "p": "Cuánto deja cada plato según lo que cuestan hoy sus insumos.",
+   "v": [
+    "Precio, costo y margen",
+    "Margen mínimo por plato",
+    "Aviso «bajo el mínimo»"
+   ]
+  },
+  "en": {
+   "t": "Costs and margins",
+   "p": "What each dish leaves, based on what its supplies cost today.",
+   "v": [
+    "Price, cost and margin",
+    "Minimum margin per dish",
+    "«Below minimum» warning"
+   ]
+  }
+ },
+ {
+  "id": "alza",
+  "archivo": "23-alza.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Números",
+   "en": "Numbers"
+  },
+  "es": {
+   "t": "Alzas de costo",
+   "p": "Cuando sube un insumo, muestra qué platos toca y qué precio mantendría el margen.",
+   "v": [
+    "Margen antes y después",
+    "Precio sugerido por plato",
+    "Subir los precios o absorber el alza"
+   ]
+  },
+  "en": {
+   "t": "Cost increases",
+   "p": "When a supply goes up, it shows which dishes are affected and what price would keep the margin.",
+   "v": [
+    "Margin before and after",
+    "Suggested price per dish",
+    "Raise prices or absorb it"
+   ]
+  }
+ },
+ {
+  "id": "bitacora",
+  "archivo": "24-bitacora.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Números",
+   "en": "Numbers"
+  },
+  "es": {
+   "t": "Bitácora",
+   "p": "Todo cambio queda anotado: quién lo hizo, qué cambió y a qué hora.",
+   "v": [
+    "Valor anterior y nuevo",
+    "Filtro por categoría y fecha",
+    "Registro que no se puede alterar"
+   ]
+  },
+  "en": {
+   "t": "Activity log",
+   "p": "Every change is recorded: who made it, what changed and when.",
+   "v": [
+    "Old and new value",
+    "Filter by category and date",
+    "A record that cannot be altered"
+   ]
+  }
+ },
+ {
+  "id": "equipo",
+  "archivo": "25-equipo.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Equipo y ajustes",
+   "en": "Team and settings"
+  },
+  "es": {
+   "t": "Permisos",
+   "p": "Cada persona ve solo lo que necesita. La dueña decide qué puede hacer cada una.",
+   "v": [
+    "Permisos por pantalla y función",
+    "Partida según el puesto",
+    "Resumen de lo que verá"
+   ]
+  },
+  "en": {
+   "t": "Permissions",
+   "p": "Each person sees only what they need. The owner decides what everyone can do.",
+   "v": [
+    "Permissions by screen and function",
+    "Starts from the person's role",
+    "Summary of what they will see"
+   ]
+  }
+ },
+ {
+  "id": "turnos",
+  "archivo": "26-turnos.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Equipo y ajustes",
+   "en": "Team and settings"
+  },
+  "es": {
+   "t": "Turnos",
+   "p": "La semana de todo el equipo, por día y por puesto.",
+   "v": [
+    "Turnos por día y puesto",
+    "Copiar la semana anterior",
+    "Agregar varios días a la vez"
+   ]
+  },
+  "en": {
+   "t": "Shifts",
+   "p": "The whole team's week, by day and by role.",
+   "v": [
+    "Shifts by day and role",
+    "Copy the previous week",
+    "Add several days at once"
+   ]
+  }
+ },
+ {
+  "id": "mesas",
+  "archivo": "27-mesas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Equipo y ajustes",
+   "en": "Team and settings"
+  },
+  "es": {
+   "t": "Mesas y QR",
+   "p": "Cada mesa tiene su código: el cliente lo escanea, ve la carta y pide desde su celular.",
+   "v": [
+    "Un QR por mesa",
+    "Hoja lista para imprimir",
+    "Mesas con pedido en curso"
+   ]
+  },
+  "en": {
+   "t": "Tables and QR",
+   "p": "Every table has its own code: customers scan it, see the menu and order from their phone.",
+   "v": [
+    "One QR per table",
+    "Sheet ready to print",
+    "Tables with an open order"
+   ]
+  }
+ },
+ {
+  "id": "alertas",
+  "archivo": "28-alertas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Equipo y ajustes",
+   "en": "Team and settings"
+  },
+  "es": {
+   "t": "Alertas",
+   "p": "Lo que necesita a alguien ahora: un pedido nuevo, un atraso o algo que se agotó.",
+   "v": [
+    "Filtro por área",
+    "Ir directo al pedido",
+    "Marcar como visto o resuelto"
+   ]
+  },
+  "en": {
+   "t": "Alerts",
+   "p": "What needs someone right now: a new order, a delay or something that ran out.",
+   "v": [
+    "Filter by area",
+    "Go straight to the order",
+    "Mark as seen or resolved"
+   ]
+  }
+ },
+ {
+  "id": "configuracion",
+  "archivo": "29-configuracion.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Equipo y ajustes",
+   "en": "Team and settings"
+  },
+  "es": {
+   "t": "Configuración",
+   "p": "Todo lo que se ajusta del local, ordenado por tema.",
+   "v": [
+    "Horarios y página",
+    "Impresora, áreas y cajas",
+    "Medios de pago, mesas y zonas"
+   ]
+  },
+  "en": {
+   "t": "Settings",
+   "p": "Everything you can adjust, sorted by topic.",
+   "v": [
+    "Hours and website",
+    "Printer, areas and registers",
+    "Payments, tables and zones"
+   ]
+  }
+ },
+ {
+  "id": "garzon",
+  "archivo": "30-garzon.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Garzón",
+   "p": "El garzón elige la mesa y toma el pedido ahí mismo. El color le dice cuál está lista.",
+   "v": [
+    "Mesas libres y ocupadas",
+    "Platos listos de cada mesa",
+    "Pedidos para llevar y reparto"
+   ]
+  },
+  "en": {
+   "t": "Server",
+   "p": "The server picks the table and takes the order on the spot. The color shows which one is ready.",
+   "v": [
+    "Free and busy tables",
+    "Dishes ready per table",
+    "Takeaway and delivery orders"
+   ]
+  }
+ },
+ {
+  "id": "pedido",
+  "archivo": "31-pedido.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Pedido",
+   "p": "El detalle de la mesa: qué se pidió, en qué va y cuánto suma.",
+   "v": [
+    "Estado en cada área",
+    "Platos con sus notas",
+    "Agregar más desde la carta"
+   ]
+  },
+  "en": {
+   "t": "Order",
+   "p": "The table's detail: what was ordered, how it is going and the total.",
+   "v": [
+    "Status in each area",
+    "Dishes with their notes",
+    "Add more from the menu"
+   ]
+  }
+ },
+ {
+  "id": "cocina",
+  "archivo": "32-cocina.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Cocina",
+   "p": "Las mismas comandas en el celular o en una tablet de la cocina.",
+   "v": [
+    "Nuevas, preparando y atrasadas",
+    "Tiempo de cada comanda",
+    "Marcar «Listo» con un toque"
+   ]
+  },
+  "en": {
+   "t": "Kitchen",
+   "p": "The same tickets on a phone or a kitchen tablet.",
+   "v": [
+    "New, in progress and late",
+    "Time on every ticket",
+    "Mark «Ready» with one tap"
+   ]
+  }
+ },
+ {
+  "id": "entregas",
+  "archivo": "33-entregas.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Repartidor",
+   "p": "El repartidor ve solo sus entregas, con la dirección y si falta cobrar.",
+   "v": [
+    "Llamar al cliente",
+    "Cómo llegar en el mapa",
+    "«Entregado» o «No se pudo»"
+   ]
+  },
+  "en": {
+   "t": "Driver",
+   "p": "Drivers see only their own deliveries, with the address and whether payment is due.",
+   "v": [
+    "Call the customer",
+    "Directions on the map",
+    "«Delivered» or «Couldn't deliver»"
+   ]
+  }
+ },
+ {
+  "id": "cobro",
+  "archivo": "34-cobro.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Cobrar",
+   "p": "La caja completa también cabe en el celular.",
+   "v": [
+    "Todos los medios de pago",
+    "Propina, descuento y cupón",
+    "Con o sin factura"
+   ]
+  },
+  "en": {
+   "t": "Charge",
+   "p": "The whole register fits on a phone too.",
+   "v": [
+    "Every payment method",
+    "Tip, discount and coupon",
+    "With or without an invoice"
+   ]
+  }
+ },
+ {
+  "id": "comanda",
+  "archivo": "35-comanda.webp",
+  "forma": "papel",
+  "ancho": 776,
+  "alto": 1294,
+  "grupo": {
+   "es": "Lo que imprime",
+   "en": "What it prints"
+  },
+  "es": {
+   "t": "Comanda de cocina",
+   "p": "Diseño de la comanda: letra grande, para leerla de lejos con las manos ocupadas.",
+   "v": [
+    "Número y hora en grande",
+    "Ingredientes de cada plato",
+    "Notas en negro, que no se pasan"
+   ]
+  },
+  "en": {
+   "t": "Kitchen ticket",
+   "p": "Ticket design: large type, easy to read from afar with busy hands.",
+   "v": [
+    "Number and time in large type",
+    "Ingredients of every dish",
+    "Notes in black, hard to miss"
+   ]
+  }
+ },
+ {
+  "id": "barra",
+  "archivo": "36-barra.webp",
+  "forma": "papel",
+  "ancho": 1070,
+  "alto": 1363,
+  "grupo": {
+   "es": "Lo que imprime",
+   "en": "What it prints"
+  },
+  "es": {
+   "t": "Comanda de barra",
+   "p": "Cada barra recibe solo lo suyo, con la mesa y sus avisos importantes.",
+   "v": [
+    "Mesa y cuántas personas son",
+    "Aviso de alergias en un recuadro",
+    "Total de productos de la barra"
+   ]
+  },
+  "en": {
+   "t": "Bar ticket",
+   "p": "Each bar gets only its own items, with the table and its important notes.",
+   "v": [
+    "Table and number of guests",
+    "Allergy notice in a box",
+    "Item count for that bar"
+   ]
+  }
+ },
+ {
+  "id": "guia-celular",
+  "archivo": "37-guia-celular.webp",
+  "forma": "guia",
+  "ancho": 1061,
+  "alto": 1500,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "Guía del celular",
+   "p": "Una guía para todo el equipo, ordenada por puesto y con el diseño del local.",
+   "v": [
+    "Instalar la app paso a paso",
+    "Una parte para cada puesto",
+    "Qué hacer si algo falla"
+   ]
+  },
+  "en": {
+   "t": "Phone guide",
+   "p": "One guide for the whole team, sorted by role and in the restaurant's own style.",
+   "v": [
+    "Installing the app step by step",
+    "A section for each role",
+    "What to do if something fails"
+   ]
+  }
+ },
+ {
+  "id": "guia-garzon",
+  "archivo": "38-guia-garzon.webp",
+  "forma": "guia",
+  "ancho": 1061,
+  "alto": 1500,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "Tomar un pedido",
+   "p": "Las pantallas del propio sistema, con el número del paso donde hay que tocar.",
+   "v": [
+    "Buscar y elegir el plato",
+    "Opciones y agregados",
+    "Enviar a cocina"
+   ]
+  },
+  "en": {
+   "t": "Taking an order",
+   "p": "Screens from their own system, with the step number right where you tap.",
+   "v": [
+    "Find and pick the dish",
+    "Options and extras",
+    "Send to the kitchen"
+   ]
+  }
+ },
+ {
+  "id": "guia-cocina",
+  "archivo": "39-guia-cocina.webp",
+  "forma": "guia",
+  "ancho": 1061,
+  "alto": 1500,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "Cocina y barras",
+   "p": "Qué hacer con cada comanda, en cinco pasos cortos.",
+   "v": [
+    "Filtrar y tachar lo que haces",
+    "Marcar «Listo» y «Entregado»",
+    "Avisar que algo se agotó"
+   ]
+  },
+  "en": {
+   "t": "Kitchen and bars",
+   "p": "What to do with each ticket, in five short steps.",
+   "v": [
+    "Filter and cross off as you go",
+    "Mark «Ready» and «Delivered»",
+    "Flag a sold-out product"
+   ]
+  }
+ },
+ {
+  "id": "guia-reparto",
+  "archivo": "40-guia-reparto.webp",
+  "forma": "guia",
+  "ancho": 1061,
+  "alto": 1500,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "Reparto",
+   "p": "Del local a la puerta del cliente, sin llamar para preguntar.",
+   "v": [
+    "Qué llevas y si hay que cobrar",
+    "Llamar y cómo llegar",
+    "Qué hacer si no se pudo"
+   ]
+  },
+  "en": {
+   "t": "Delivery",
+   "p": "From the restaurant to the customer's door, without calling to ask.",
+   "v": [
+    "What you carry and what to charge",
+    "Calling and directions",
+    "What to do if it fails"
+   ]
+  }
+ },
+ {
+  "id": "guia-cobrar",
+  "archivo": "41-guia-cobrar.webp",
+  "forma": "guia",
+  "ancho": 1500,
+  "alto": 1061,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "Cobrar en la caja",
+   "p": "Cada botón del cobro explicado, con los casos que confunden.",
+   "v": [
+    "Propina y descuento",
+    "Pagar en partes",
+    "Efectivo justo y vuelto"
+   ]
+  },
+  "en": {
+   "t": "Charging at the register",
+   "p": "Every payment button explained, including the confusing cases.",
+   "v": [
+    "Tip and discount",
+    "Paying in parts",
+    "Exact cash and change"
+   ]
+  }
+ }
+]

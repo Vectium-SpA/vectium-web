@@ -1,0 +1,788 @@
+.vx:where([data-pag='clientes']) .aire {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--c0);
+}
+.vx:where([data-pag='clientes']) .aire i {
+  position: absolute;
+  inset: -12%;
+  will-change: transform;
+}
+.vx:where([data-pag='clientes']) .aire i:nth-child(1) {
+  background:
+    radial-gradient(46% 50% at 78% 26%, color-mix(in srgb, var(--c1) 88%, transparent), transparent 72%),
+    radial-gradient(46% 48% at 12% 86%, color-mix(in srgb, var(--c2) 62%, transparent), transparent 72%);
+}
+.vx:where([data-pag='clientes']) .aire i:nth-child(2) {
+  background: linear-gradient(116deg, transparent 38%, color-mix(in srgb, var(--c3) 26%, transparent) 50%, transparent 62%);
+}
+.vx:where([data-pag='clientes']) .mesa {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  perspective: 1900px;
+  pointer-events: none;
+}
+.vx:where([data-pag='clientes']) .eqw {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform, opacity;
+}
+.vx:where([data-pag='clientes']) .brillo {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ac) 34%, transparent), transparent);
+  z-index: -1;
+}
+
+/* tres puertas: la que miras se ensancha */
+@media (min-width: 761px) {
+  .vx:where([data-pag='clientes']) .carta.elige,
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.elige {
+    left: 50%;
+    top: max(92px, 11svh);
+    bottom: auto;
+    translate: -50% 0;
+    width: min(1240px, calc(100vw - 56px));
+    text-align: center;
+  }
+}
+.vx:where([data-pag='clientes']) .elige h1 {
+  font-size: calc(clamp(31px, 4.3vw, 64px) * var(--ajt));
+}
+.vx:where([data-pag='clientes']) .elige .p {
+  margin: 12px auto 0;
+  font-size: 19px;
+}
+.vx:where([data-pag='clientes']) .trio {
+  display: flex;
+  gap: 16px;
+  margin-top: 30px;
+  height: min(500px, 54svh);
+}
+.vx:where([data-pag='clientes']) .port {
+  position: relative;
+  flex: 1 1 0;
+  border-radius: 32px;
+  overflow: hidden;
+  text-align: left;
+  color: #fff;
+  transition:
+    flex-grow 0.9s var(--ease),
+    box-shadow 0.5s;
+  box-shadow:
+    0 0 0 1.5px rgba(214, 228, 255, 0.36),
+    0 40px 70px -40px #000;
+  isolation: isolate;
+}
+.vx:where([data-pag='clientes']) .port video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition:
+    scale 1.4s var(--ease),
+    filter 0.6s;
+  filter: saturate(0.72) brightness(0.66);
+}
+.vx:where([data-pag='clientes']) .port::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 34%, rgba(4, 6, 14, 0.86) 88%);
+  z-index: 1;
+}
+.vx:where([data-pag='clientes']) .port > div {
+  position: absolute;
+  z-index: 2;
+  left: 26px;
+  right: 26px;
+  bottom: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 14px;
+  align-items: end;
+}
+.vx:where([data-pag='clientes']) .port img {
+  position: absolute;
+  z-index: 2;
+  left: 24px;
+  top: 22px;
+  height: 78px;
+  width: auto;
+  border-radius: 18px;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+}
+.vx:where([data-pag='clientes']) .port b {
+  font: var(--peso) calc(25px * var(--ajt))/1.1 var(--letrat);
+  font-stretch: var(--anchot);
+  letter-spacing: -0.02em;
+}
+.vx:where([data-pag='clientes']) .port span {
+  font-size: 15px;
+  opacity: 0.86;
+  grid-column: 1;
+}
+.vx:where([data-pag='clientes']) .port .fl {
+  grid-column: 2;
+  grid-row: 1/3;
+  width: 54px;
+  height: 54px;
+  border-radius: 27px;
+  display: grid;
+  place-items: center;
+  background: var(--k);
+  color: #120d02;
+}
+.vx:where([data-pag='clientes']) .port .fl .vi {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.2;
+}
+@media (hover: hover) {
+  .vx:where([data-pag='clientes']) .trio:hover .port {
+    flex-grow: 0.8;
+  }
+  .vx:where([data-pag='clientes']) .trio .port:hover {
+    flex-grow: 1.9;
+    box-shadow:
+      0 0 0 2px var(--k),
+      0 40px 80px -36px var(--k);
+  }
+  .vx:where([data-pag='clientes']) .port:hover video {
+    filter: none;
+    scale: 1.03;
+  }
+}
+
+/* ficha del cliente */
+.vx:where([data-pag='clientes']) .ficha .cl {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+.vx:where([data-pag='clientes']) .ficha .cl img {
+  height: 66px;
+  width: auto;
+  border-radius: 16px;
+}
+.vx:where([data-pag='clientes']) .ficha .cl b {
+  display: block;
+  font-size: 19px;
+  font-weight: 680;
+  line-height: 1.2;
+}
+.vx:where([data-pag='clientes']) .ficha .cl span {
+  font-size: 15px;
+  color: var(--sua);
+}
+.vx:where([data-pag='clientes']) .estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 18px;
+  background: var(--cam);
+  box-shadow: inset 0 0 0 1px var(--lin);
+}
+.vx:where([data-pag='clientes']) .estado::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--ac);
+}
+.vx:where([data-pag='clientes']) .ficha h2 {
+  font-size: calc(clamp(26px, 2.6vw, 40px) * var(--ajt));
+}
+.vx:where([data-pag='clientes']) .mods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 20px;
+}
+.vx:where([data-pag='clientes']) .mods span {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 16px;
+  font-weight: 580;
+  padding: 8px 12px 8px 8px;
+  border-radius: 19px;
+  background: var(--cam);
+  box-shadow: inset 0 0 0 1px var(--lin);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s,
+    transform 0.7s var(--ease);
+  transition-delay: calc(var(--i) * 70ms + 0.2s);
+}
+.vx:where([data-pag='clientes']) .viva .mods span {
+  opacity: 1;
+  transform: none;
+}
+.vx:where([data-pag='clientes']) .mods .ico {
+  --m: 40px;
+  color: var(--ac);
+}
+[data-theme='light'] .vx:where([data-pag='clientes']) .mods .ico {
+  color: var(--ac);
+}
+.vx:where([data-pag='clientes']) .nota {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--sua);
+}
+@media (min-width: 761px) {
+  .vx:where([data-pag='clientes']) .carta.ficha,
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.ficha {
+    left: max(4.5vw, 28px);
+    top: 52%;
+    bottom: auto;
+    translate: 0 -50%;
+    text-align: left;
+    width: min(450px, 34vw);
+  }
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.ficha .p {
+    margin-inline: 0;
+  }
+  .vx:where([data-pag='clientes']) .carta.dere,
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.dere {
+    left: auto;
+    right: max(4.5vw, 28px);
+  }
+}
+
+/* la marca: logo grande, colores e ícono en tres tamaños */
+.vx:where([data-pag='clientes']) .marc {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 34px;
+  align-items: center;
+  text-align: left;
+}
+.vx:where([data-pag='clientes']) .lam2 {
+  height: min(400px, 44svh);
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--lb);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.22),
+    0 30px 60px -34px #000;
+  overflow: hidden;
+  position: relative;
+}
+.vx:where([data-pag='clientes']) .lam2 img {
+  max-width: 62%;
+  max-height: min(300px, 33svh);
+  position: relative;
+  transition: transform 0.9s var(--ease);
+}
+.vx:where([data-pag='clientes']) .lam2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, var(--gl) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(var(--gl) 0 1px, transparent 1px 44px);
+  opacity: 0.5;
+}
+.vx:where([data-pag='clientes']) .cols {
+  display: flex;
+  gap: 0;
+  margin-top: 22px;
+  height: 84px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--lin);
+}
+.vx:where([data-pag='clientes']) .cols i {
+  flex: 1;
+  transition: flex-grow 0.6s var(--ease);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  animation: none;
+}
+.vx:where([data-pag='clientes']) .viva .cols i {
+  transform: none;
+  transition:
+    transform 0.8s var(--ease),
+    flex-grow 0.6s var(--ease);
+  transition-delay: calc(var(--i) * 80ms), 0s;
+}
+.vx:where([data-pag='clientes']) .cols i:hover {
+  flex-grow: 2.2;
+}
+.vx:where([data-pag='clientes']) .isos {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  margin-top: 22px;
+}
+.vx:where([data-pag='clientes']) .isos img {
+  width: var(--w);
+  height: var(--w);
+  object-fit: contain;
+  border-radius: calc(var(--w) * 0.24);
+  background: var(--lb);
+  padding: calc(var(--w) * 0.09);
+}
+.vx:where([data-pag='clientes']) .isos span {
+  font-size: 14px;
+  color: var(--sua);
+  line-height: 1.4;
+}
+
+/* cambiar de cliente sin volver arriba */
+.vx:where([data-pag='clientes']) .camb {
+  position: fixed;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: max-content;
+  max-width: calc(100vw - 20px);
+  bottom: 22px;
+  display: flex;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 34px;
+  opacity: 0;
+  transform: translateY(40px);
+  pointer-events: none;
+  transition:
+    opacity 0.4s,
+    transform 0.6s var(--ease);
+}
+.vx:where([data-pag='clientes']) .camb.ve {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.vx:where([data-pag='clientes']) .camb button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 56px;
+  padding: 0 20px 0 6px;
+  border-radius: 28px;
+  font-size: 15px;
+  font-weight: 620;
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+.vx:where([data-pag='clientes']) .camb img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  object-fit: contain;
+  background: #fff;
+  padding: 3px;
+}
+.vx:where([data-pag='clientes']) .camb span {
+  white-space: nowrap;
+}
+.vx:where([data-pag='clientes']) .camb [aria-pressed='true'] {
+  background: var(--ac);
+  color: #140d02;
+}
+[data-theme='light'] .vx:where([data-pag='clientes']) .camb [aria-pressed='true'] {
+  color: #fff;
+}
+.vx:where([data-pag='clientes']) .camb.v {
+  background: linear-gradient(155deg, rgba(205, 222, 255, 0.2), rgba(120, 150, 210, 0.08) 40%, rgba(160, 185, 235, 0.14));
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(210, 225, 255, 0.2),
+    0 26px 50px -22px rgba(0, 2, 10, 0.9);
+}
+[data-theme='light'] .vx:where([data-pag='clientes']) .camb.v {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(38, 82, 170, 0.2),
+    0 26px 50px -24px rgba(20, 52, 130, 0.8);
+}
+.vx:where([data-pag='clientes']) .propio {
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--sua);
+}
+@media (min-width: 761px) {
+  .vx:where([data-pag='clientes']) .carta.solo,
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.solo {
+    left: 50%;
+    top: max(120px, 19svh);
+    bottom: auto;
+    translate: -50% 0;
+    text-align: center;
+    width: min(1000px, calc(100vw - 60px));
+  }
+  .vx:where([data-pag='clientes']) .solo h2 {
+    font-size: calc(clamp(30px, 4vw, 62px) * var(--ajt));
+  }
+  .vx:where([data-pag='clientes']) .solo .p {
+    margin-inline: auto;
+    font-size: 19px;
+  }
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.ancha.marca2,
+  .vx:where([data-pag='clientes']) .carta.ancha.marca2 {
+    bottom: auto;
+    top: calc(50% - 6px);
+    translate: -50% -50%;
+    left: 50%;
+    padding: 36px 40px;
+  }
+  .vx:where([data-pag='clientes']) .marca2 .p,
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.marca2 .p {
+    margin-inline: 0;
+    text-align: left;
+  }
+  .vx:where([data-pag='clientes']) .marca2 h2 {
+    font-size: calc(clamp(28px, 3.1vw, 48px) * var(--ajt));
+  }
+  .vx:where([data-pag='clientes']) .marc {
+    gap: 40px;
+  }
+  .vx:where([data-pag='clientes']) .lam2 {
+    height: min(430px, 48svh);
+  }
+}
+@media (max-width: 760px) {
+  .vx:where([data-pag='clientes']) .carta.elige,
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.elige {
+    left: 14px;
+    right: 14px;
+    top: 86px;
+    bottom: 14px !important;
+    width: auto;
+    translate: none;
+    max-height: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+  }
+  .vx:where([data-pag='clientes']) .elige .p {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .vx:where([data-pag='clientes']) .trio {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+    flex: 1;
+    height: auto;
+  }
+  .vx:where([data-pag='clientes']) .port {
+    border-radius: 24px;
+  }
+  .vx:where([data-pag='clientes']) .port img {
+    height: 46px;
+    left: 14px;
+    top: 13px;
+    border-radius: 12px;
+  }
+  .vx:where([data-pag='clientes']) .port > div {
+    left: 16px;
+    right: 14px;
+    bottom: 12px;
+  }
+  .vx:where([data-pag='clientes']) .port b {
+    font-size: calc(18px * var(--ajt));
+  }
+  .vx:where([data-pag='clientes']) .port span {
+    font-size: 13px;
+  }
+  .vx:where([data-pag='clientes']) .port .fl {
+    width: 42px;
+    height: 42px;
+  }
+  .vx:where([data-pag='clientes']) .port video {
+    filter: saturate(0.95) brightness(0.86);
+  }
+  .vx:where([data-pag='clientes']) .carta.ficha,
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.ficha {
+    bottom: 88px;
+    text-align: left;
+    max-height: 52svh;
+  }
+  .vx:where([data-pag='clientes']) .ficha .cl {
+    margin-bottom: 10px;
+    gap: 11px;
+  }
+  .vx:where([data-pag='clientes']) .ficha .cl img {
+    height: 42px;
+    border-radius: 11px;
+  }
+  .vx:where([data-pag='clientes']) .ficha .cl b {
+    font-size: 16px;
+  }
+  .vx:where([data-pag='clientes']) .ficha .cl span {
+    font-size: 13px;
+  }
+  .vx:where([data-pag='clientes']) .ficha h2 {
+    font-size: calc(22px * var(--ajt));
+  }
+  .vx:where([data-pag='clientes']) .ficha .p {
+    font-size: 15px;
+    margin-top: 7px;
+  }
+  .vx:where([data-pag='clientes']) .estado {
+    margin-top: 10px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .vx:where([data-pag='clientes']) .mods {
+    gap: 6px;
+    margin-top: 11px;
+  }
+  .vx:where([data-pag='clientes']) .mods span {
+    font-size: 13.5px;
+    padding: 5px 7px 5px 5px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+  .vx:where([data-pag='clientes']) .mods .ico {
+    --m: 31px;
+  }
+  .vx:where([data-pag='clientes']) .nota {
+    display: none;
+  }
+  .vx:where([data-pag='clientes']) .camb {
+    bottom: 12px;
+  }
+  .vx:where([data-pag='clientes']) .camb button {
+    padding: 0;
+    width: 56px;
+    justify-content: center;
+  }
+  .vx:where([data-pag='clientes']) .camb button span {
+    display: none;
+  }
+  .vx:where([data-pag='clientes']) .camb button[aria-pressed='true'] {
+    width: auto;
+    padding: 0 16px 0 6px;
+  }
+  .vx:where([data-pag='clientes']) .camb button[aria-pressed='true'] span {
+    display: inline;
+    line-height: 1.15;
+    font-size: 14px;
+    text-align: left;
+    white-space: normal;
+    max-width: 118px;
+  }
+  .vx:where([data-pag='clientes']) .carta.marca2,
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.ancha.marca2 {
+    bottom: 88px;
+  }
+  .vx:where([data-pag='clientes']) .marc {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .vx:where([data-pag='clientes']) .lam2 {
+    height: 170px;
+  }
+  .vx:where([data-pag='clientes']) .lam2 img {
+    max-height: 128px;
+  }
+  .vx:where([data-pag='clientes']) .cols {
+    height: 50px;
+    margin-top: 12px;
+    border-radius: 15px;
+  }
+  .vx:where([data-pag='clientes']) .isos {
+    margin-top: 12px;
+    gap: 12px;
+  }
+  .vx:where([data-pag='clientes']) .isos span {
+    display: none;
+  }
+  .vx:where([data-pag='clientes']) .isos img:nth-child(1) {
+    --w: 76px !important;
+  }
+  .vx:where([data-pag='clientes']) .carta.solo,
+  .vx:where([data-pag='clientes'])[data-comp='centro'] .carta.solo {
+    left: 22px;
+    right: 22px;
+    width: auto;
+    translate: none;
+    text-align: center;
+  }
+  .vx:where([data-pag='clientes']) .solo h2 {
+    font-size: calc(28px * var(--ajt));
+  }
+  .vx:where([data-pag='clientes']) .propio {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .vx:where([data-pag='clientes']) .ficha .p {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .vx:where([data-pag='clientes']) .ficha h2 {
+    font-size: calc(19px * var(--ajt));
+  }
+  .vx:where([data-pag='clientes']) .ficha .cl img {
+    height: 36px;
+  }
+  .vx:where([data-pag='clientes']) .lam2 {
+    height: 132px;
+  }
+  .vx:where([data-pag='clientes']) .lam2 img {
+    max-height: 100px;
+  }
+  .vx:where([data-pag='clientes']) .isos {
+    display: none;
+  }
+  .vx:where([data-pag='clientes']) .marca2 .p {
+    font-size: 14px;
+  }
+  .vx:where([data-pag='clientes']) .solo h2 {
+    font-size: calc(24px * var(--ajt));
+  }
+}
+
+/* los tres clientes van escritos en la página; con la animación se ve el elegido */
+.vx .fila.centrada {
+  justify-content: center;
+}
+.vx .mundo:not(.act) {
+  display: none;
+}
+.vx[data-lectura] .mundo {
+  display: block;
+  margin-bottom: 40px;
+}
+.vx .port {
+  text-decoration: none;
+}
+/* celulares bajos: el ícono no pisa el nombre */
+@media (max-width: 760px) and (max-height: 720px) {
+  .vx .port img {
+    height: 28px;
+    top: 9px;
+    border-radius: 8px;
+  }
+  .vx .port b {
+    font-size: 15px;
+  }
+  .vx .port > div {
+    bottom: 9px;
+  }
+}
+/* pestañas del panel: tocar una la muestra en la tablet */
+.vx .mods.tabs button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 56px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 19px;
+  font-size: 16px;
+  font-weight: 580;
+  line-height: 1.15;
+  text-align: left;
+  background: var(--cam);
+  box-shadow: inset 0 0 0 1px var(--lin);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s, transform 0.7s var(--ease), background 0.3s, box-shadow 0.3s;
+  transition-delay: calc(var(--i) * 60ms + 0.15s), calc(var(--i) * 60ms + 0.15s), 0s, 0s;
+}
+.vx .viva .mods.tabs button {
+  opacity: 1;
+  transform: none;
+}
+.vx .mods.tabs [aria-pressed='true'] {
+  background: color-mix(in srgb, var(--ac) 24%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--ac);
+}
+.vx[data-comp] .carta.ficha .fila {
+  margin-top: 18px;
+  justify-content: flex-start;
+}
+.vx .ficha .fila .bt {
+  height: 50px;
+  padding-left: 20px;
+  font-size: 15.5px;
+}
+.vx .ficha .fila .fl {
+  width: 36px;
+  height: 36px;
+}
+.vx:where([data-pag='clientes']) .eq-pad .marco {
+  aspect-ratio: 1.56;
+}
+.vx .eqw.toca,
+.vx .abanico {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.vx .abanico {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  transform-style: preserve-3d;
+  visibility: hidden;
+}
+.vx .abanico img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.8);
+}
+@media (max-width: 760px) {
+  .vx .mods.tabs button {
+    min-height: 40px;
+    padding: 4px 7px 4px 4px;
+    border-radius: 14px;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+  .vx[data-comp] .carta.ficha .fila {
+    margin-top: 11px;
+    gap: 8px;
+  }
+  .vx .ficha .fila .bt {
+    height: 44px;
+    padding: 0 6px 0 16px;
+    font-size: 14.5px;
+  }
+  .vx .ficha .fila .fl {
+    width: 32px;
+    height: 32px;
+  }
+}
+.vx[data-lectura] .mods.tabs button {
+  opacity: 1;
+  transform: none;
+}
+/* en el teléfono, la tablet y sus ocho pestañas necesitan todo el alto */
+@media (max-width: 760px) and (max-height: 830px) {
+  .vx:where([data-pag='clientes']) .carta.ficha.dere .p {
+    display: none;
+  }
+}

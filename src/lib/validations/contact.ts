@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { leerDato } from '@/lib/contacto/dato';
 
 export const contactSchema = z.object({
   name: z.string()
@@ -41,8 +42,42 @@ const newsletterRequestSchema = z.object({
   website: z.string().max(200).optional(),
 });
 
+/** Lo que se puede marcar en /cotizar. Son los `id` de `src/sitio/paginas/cotizar/opciones.ts`. */
+export const NECESIDADES = {
+  caja: 'Caja y ventas',
+  pedidos: 'Pedidos',
+  stock: 'Stock',
+  facturas: 'Facturas',
+  web: 'Página web',
+  whatsapp: 'WhatsApp',
+  reportes: 'Reportes',
+  otra: 'Otra cosa',
+} as const;
+
+/** El formulario de /cotizar: un solo dato de contacto (WhatsApp o correo) y mensaje opcional. */
+const cotizacionRequestSchema = z.object({
+  tipo: z.literal('cotizacion'),
+  name: z.string().trim().min(2).max(100),
+  dato: z.string().max(254).refine((d) => leerDato(d) !== null),
+  necesita: z.array(z.enum(Object.keys(NECESIDADES) as [keyof typeof NECESIDADES])).max(8),
+  message: z.string().max(1000).optional(),
+  idioma: z.enum(['es', 'en']).optional(),
+  website: z.string().max(200).optional(),
+});
+
+export interface CotizacionData {
+  tipo: 'cotizacion';
+  name: string;
+  dato: string;
+  necesita: string[];
+  message?: string;
+  idioma?: 'es' | 'en';
+  website?: string;
+}
+
 export const contactoApiSchema = z.discriminatedUnion('tipo', [
   contactoRequestSchema,
+  cotizacionRequestSchema,
   newsletterRequestSchema,
 ]);
 

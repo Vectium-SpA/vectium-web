@@ -1,0 +1,364 @@
+.vx:where([data-pag='inicio']) .carta.titular {
+  left: 50%;
+  top: max(108px, 13svh);
+  translate: -50% 0;
+  text-align: center;
+  width: min(940px, calc(100vw - 60px));
+}
+.vx:where([data-pag='inicio']) .titular h2 {
+  font-size: calc(clamp(28px, 3.9vw, 58px) * var(--ajt));
+}
+.vx:where([data-pag='inicio']) .titular .p {
+  margin-inline: auto;
+  font-size: 19px;
+}
+.vx:where([data-pag='inicio'])[data-comp='centro'] .carta.titular {
+  top: max(108px, 13svh);
+  bottom: auto;
+}
+.vx:where([data-pag='inicio']) .carta.baja-c {
+  left: 50%;
+  top: auto;
+  bottom: var(--pie);
+  translate: -50% 0;
+  width: min(1180px, calc(100vw - 40px));
+  padding: 24px 34px;
+}
+.vx:where([data-pag='inicio']) .ga {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.5fr) repeat(4, 1fr);
+  gap: 22px;
+  align-items: center;
+  text-align: left;
+}
+.vx:where([data-pag='inicio']) .ga h2 {
+  font-size: calc(clamp(22px, 2vw, 30px) * var(--ajt));
+}
+.vx:where([data-pag='inicio']) .ga > a {
+  text-align: left;
+  opacity: 0.74;
+  transition: opacity 0.4s;
+  padding: 10px 0 10px 16px;
+  border-left: 2px solid var(--lin);
+}
+.vx:where([data-pag='inicio']) .ga > .on {
+  opacity: 1;
+  border-color: var(--ac);
+}
+.vx:where([data-pag='inicio']) .ga > a b {
+  display: block;
+  font-weight: 680;
+  font-size: 17px;
+  line-height: 1.25;
+}
+.vx:where([data-pag='inicio']) .ga > a span {
+  font-size: 14px;
+  color: var(--sua);
+  display: block;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+.vx:where([data-pag='inicio']) .marq {
+  overflow: hidden;
+  margin: 20px -34px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.vx:where([data-pag='inicio']) .marq div {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+}
+.vx:where([data-pag='inicio']) .marq span {
+  height: 38px;
+  padding: 0 17px;
+  border-radius: 19px;
+  background: var(--cam);
+  box-shadow: inset 0 0 0 1px var(--lin);
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .vx:where([data-pag='inicio']) .carta.titular,
+  .vx:where([data-pag='inicio'])[data-comp='centro'] .carta.titular {
+    top: 92px;
+    bottom: auto;
+    left: 20px;
+    right: 20px;
+    width: auto;
+    translate: none;
+  }
+  .vx:where([data-pag='inicio']) .titular .p {
+    font-size: 16px;
+  }
+  .vx:where([data-pag='inicio']) .titular h2 {
+    font-size: calc(27px * var(--ajt));
+  }
+  .vx:where([data-pag='inicio']) .ga {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .vx:where([data-pag='inicio']) .ga > :first-child {
+    grid-column: 1/-1;
+  }
+  .vx:where([data-pag='inicio']) .ga > a span {
+    display: none;
+  }
+  .vx:where([data-pag='inicio']) .ga > a {
+    padding: 6px 0 6px 12px;
+  }
+  .vx:where([data-pag='inicio']) .ga > a b {
+    font-size: 15px;
+  }
+  .vx:where([data-pag='inicio']) .carta.baja-c {
+    padding: 20px 22px;
+  }
+}
+.vx:where([data-pag='inicio']) .lienzo {
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.vx:where([data-pag='inicio']).encendida .lienzo {
+  opacity: 1;
+}
+.vx:where([data-pag='inicio']) {
+  background: radial-gradient(90% 60% at 60% 48%, #14213a, #070b13 70%) #070b13;
+}
+[data-theme='light'] .vx:where([data-pag='inicio']) {
+  background: radial-gradient(90% 60% at 60% 48%, #f6f9fd, #d3dbe7 80%) #d3dbe7;
+}
+.vx:where([data-pag='inicio']) .carga {
+  position: fixed;
+  left: 71%;
+  top: 51%;
+  width: min(300px, 24vw);
+  translate: -50% -50%;
+  fill: none;
+  stroke: var(--ac);
+  transition: opacity 0.7s;
+}
+.vx:where([data-pag='inicio']) .carga path {
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  animation: vx-traza 1.9s ease-in-out infinite;
+}
+.vx:where([data-pag='inicio']).encendida .carga {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.7s,
+    visibility 0s 0.7s;
+}
+@keyframes vx-traza {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  55%,
+  75% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@media (max-width: 760px) {
+  .vx:where([data-pag='inicio']) .carga {
+    left: 50%;
+    top: 32%;
+    width: 56vw;
+  }
+}
+.vx:where([data-pag='inicio']) .ga > a {
+  position: relative;
+  text-decoration: none;
+  padding-right: 34px !important;
+  border-radius: 0 16px 16px 0;
+  min-height: 64px;
+}
+.vx:where([data-pag='inicio']) .ga > a .vi {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  margin-top: -11px;
+  opacity: 0.5;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.3s;
+}
+.vx:where([data-pag='inicio']) .ga > a:hover {
+  opacity: 1;
+  background: var(--cam);
+}
+.vx:where([data-pag='inicio']) .ga > a:hover .vi,
+.vx:where([data-pag='inicio']) .ga > .on .vi {
+  opacity: 1;
+  transform: translateX(4px);
+}
+.vx:where([data-pag='inicio']) .ga p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--sua);
+}
+
+/* la puerta a Soluciones: una pila de vidrio en miniatura que se abre al acercarse */
+.vx:where([data-pag='inicio']) .pu2 {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+.vx:where([data-pag='inicio']) .puerta h2 {
+  font-size: calc(clamp(24px, 2.55vw, 38px) * var(--ajt));
+  text-wrap: balance;
+}
+.vx:where([data-pag='inicio']) .mini3 {
+  position: relative;
+  height: 290px;
+  perspective: 1100px;
+  display: block;
+}
+.vx:where([data-pag='inicio']) .mini3 span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 230px;
+  height: 150px;
+  margin: -75px -115px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: linear-gradient(150deg, rgba(228, 238, 255, 0.34), rgba(100, 135, 205, 0.1) 50%, rgba(170, 198, 248, 0.24));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    inset 0 0 0 1px rgba(214, 228, 255, 0.34),
+    0 20px 30px -20px rgba(0, 5, 24, 0.8);
+  transform: rotateX(58deg) rotateZ(-38deg) translateZ(calc((var(--n) - 2.5) * var(--ab, 17px)));
+  transition: transform 1.1s var(--ease);
+  animation: vx-abre 7s ease-in-out infinite;
+}
+@keyframes vx-abre {
+  0%,
+  28%,
+  100% {
+    transform: rotateX(58deg) rotateZ(-38deg) translateZ(calc((var(--n) - 2.5) * 25px));
+  }
+  52%,
+  78% {
+    transform: rotateX(58deg) rotateZ(-46deg) translateZ(calc((var(--n) - 2.5) * 44px));
+  }
+}
+.vx:where([data-pag='inicio']) .mini3 .vi {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.3;
+  opacity: 0.85;
+}
+[data-theme='light'] .vx:where([data-pag='inicio']) .mini3 span {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.92), rgba(186, 208, 245, 0.5) 55%, rgba(255, 255, 255, 0.8));
+  box-shadow:
+    inset 0 0 0 1.5px rgba(38, 82, 170, 0.34),
+    0 20px 30px -20px rgba(20, 52, 130, 0.8);
+  color: #12306e;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx:where([data-pag='inicio']) .mini3 span {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .vx:where([data-pag='inicio']) .pu2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .vx:where([data-pag='inicio']) .mini3 {
+    height: 190px;
+    order: -1;
+    scale: 0.62;
+    margin: -26px 0 -8px;
+  }
+  .vx:where([data-pag='inicio']) .ga > a .vi {
+    display: none;
+  }
+  .vx:where([data-pag='inicio']) .ga p {
+    display: none;
+  }
+  .vx:where([data-pag='inicio']) .ga > a {
+    padding-right: 4px !important;
+    min-height: 48px;
+  }
+}
+/* enlaces sobre las pantallas gigantes */
+.vx .pantallas {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.vx .pantallas a {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 10px;
+  visibility: hidden;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.vx .pantallas a.ve {
+  visibility: visible;
+  pointer-events: auto;
+}
+/* el botón de la tarjeta cambia con la pantalla que se está mirando */
+.vx .entradas {
+  display: grid;
+  margin-top: 14px;
+}
+.vx .entradas > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s, transform 0.5s var(--ease), visibility 0s 0.35s;
+}
+.vx .entradas > .on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s, transform 0.5s var(--ease);
+}
+.vx .entradas .bt {
+  height: 48px;
+  padding-left: 20px;
+  font-size: 15px;
+}
+.vx .entradas .fl {
+  width: 34px;
+  height: 34px;
+}
+@media (max-width: 760px) {
+  /* en el celular el botón cierra la tarjeta, bajo los nombres y a todo el ancho */
+  .vx .ga > :first-child {
+    display: contents;
+  }
+  .vx .ga h2,
+  .vx .ga .entradas {
+    grid-column: 1 / -1;
+  }
+  .vx .ga .entradas {
+    order: 9;
+    margin-top: 4px;
+  }
+  .vx .entradas .bt {
+    width: 100%;
+    justify-content: space-between;
+    font-size: min(16px, 3.75vw);
+  }
+}
+.vx[data-lectura] .pantallas {
+  display: none;
+}

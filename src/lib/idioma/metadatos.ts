@@ -13,6 +13,29 @@ export function alternativas(es: RutaEs): NonNullable<Metadata["alternates"]> {
   return { canonical: absoluta(es), languages: idiomasDe(es) };
 }
 
+const imagen = (idioma: "es" | "en", alt: string) => ({ url: `/sitio/og-${idioma}.jpg`, width: 1200, height: 630, alt });
+
+/** Metadatos completos de la versión en español. `title` es el de la pestaña, sin « | Vectium». */
+export function metadatosEs(es: RutaEs, title: string, description: string): Metadata {
+  const completo = es === "/" ? `Vectium | ${title}` : `${title} | Vectium`;
+  return {
+    title: { absolute: completo },
+    description,
+    alternates: alternativas(es),
+    openGraph: {
+      type: "website",
+      locale: "es_CL",
+      alternateLocale: "en_US",
+      url: absoluta(es),
+      siteName: "Vectium",
+      title: completo,
+      description,
+      images: [imagen("es", "Vectium: nada genérico, hecho para ti")],
+    },
+    twitter: { card: "summary_large_image", title: completo, description, images: [`/sitio/og-es.jpg`] },
+  };
+}
+
 /** Metadatos completos de la versión en inglés. `title` es el de la pestaña, sin « | Vectium». */
 export function metadatosEn(es: RutaEs, title: string, description: string): Metadata {
   const completo = `${title} | Vectium`;
@@ -28,8 +51,8 @@ export function metadatosEn(es: RutaEs, title: string, description: string): Met
       siteName: "Vectium",
       title: completo,
       description,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Vectium" }],
+      images: [imagen("en", "Vectium: nothing generic, built for you")],
     },
-    twitter: { card: "summary_large_image", title: completo, description, images: ["/og-image.png"] },
+    twitter: { card: "summary_large_image", title: completo, description, images: ["/sitio/og-en.jpg"] },
   };
 }
