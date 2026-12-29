@@ -23,29 +23,18 @@
 - Sin JavaScript, sin WebGL2 y con «reducir movimiento», la página se lee completa.
 - En celular lento simulado: Inicio muestra lo principal en 1,4 s (antes 1,2 s); Soluciones en 1,5 s (antes 4,0 s).
 
-## Ajustes tras verlo Andrés en su teléfono (29-12)
-- Los marcos de vidrio ya no se despegan al estirar la página más allá del final (Safari). Reproducido y corregido.
-- La nitidez sube sola mientras el equipo aguante, y baja si pierde cuadros (`motor/calidad.ts`, prueba en `scripts/revision/calidad.mts`).
-- Chrome bajaba la animación a 30 cuadros por culpa de los videos: corregido en Inicio y Clientes, medido a 60.
-- Rehechos el bloque del QR en celular, los textos del pie (con el logo de fondo) y la FAQ. Falta su visto bueno.
-
-- El fondo se funde con las barras del teléfono; en Inicio se entra a cada cliente tocando su pantalla o el botón de la tarjeta.
-
-## Los paneles por dentro (29-12)
-- En Clientes, la tablet recorre ocho pestañas reales y «Ver el panel completo» abre un visor con todo: Kiuw 41 láminas, Yoyo's 42 y
-  Huerto y Jardín 34 (computador, celular, lo que imprime y hojas de sus guías). Tramo nuevo: «Y les enseñamos a usarlo».
-- **Todo con datos inventados**, de copias de cada sistema sin conexión a sus bases. Se rehacen con lo que está en
-  `_entrada.local.paneles/` de la carpeta principal (fuera de git): capturadores, datos, textos y `pone.py`, que arma imágenes y JSON.
-- Las imágenes están solo en español; los textos que las explican, en los dos idiomas.
-- Probado en la vista previa, no en el Mac (tope de 16 GB): abrir la rama en Vercel y correr `_entrada.local.paneles/pruebas/`.
+## Visto bueno de Andrés (29-12)
+Aprobó en su teléfono los ajustes (vidrio, nitidez, fondo que se funde con las barras, pie, QR, FAQ), la entrada a cada cliente tocando su
+pantalla y **los paneles por dentro**: en Clientes, la tablet recorre ocho pestañas y «Ver el panel completo» abre un visor con todo.
+- Láminas: Kiuw 41, Yoyo's 42, Huerto y Jardín 34 (computador, celular, impresos y guías). **Todo con datos inventados**; los tres clientes
+  autorizan mostrar todo, salvo información real.
+- Se rehacen con `_entrada.local.paneles/LEEME.md`, en la carpeta principal (fuera de git). Las imágenes están solo en español.
+- El Mac tiene tope de 16 GB: compilar en Vercel (subir la rama) y probar contra la vista previa con `_entrada.local.paneles/pruebas/`.
 
 ## Falta para publicar (parte 9)
-1. **Andrés:** visto bueno de los ajustes y de los paneles en su teléfono.
-2. ✅ **Equipos, resuelto el 29-12:** el título dice «computador, tablet y celular» (`NOMBRES` en `src/sitio/equipos.ts`) y el celular ya
-   no lleva la isla negra del iPhone (video grabado de nuevo con `scripts/revision/grabar_equipos.py`).
-3. ✅ **Permiso de los tres clientes:** Andrés confirmó el 29-12 que autorizan mostrar todo, salvo información real.
-4. **Con su OK:** una solicitud real de punta a punta desde la vista previa (guarda y manda correo de verdad) y borrarla después.
-5. **OK escrito de Andrés** para el merge a `main`. Si algo falla: volver al despliegue anterior en Vercel y revertir el merge.
+1. **Con su OK:** una solicitud real de punta a punta desde la vista previa (guarda en Firestore y manda correo) y borrarla después.
+2. **Probar el ingreso a Farmateca** con una cuenta, en la vista previa y después de publicar. Avisar a Joaquín (repo compartido).
+3. **OK escrito de Andrés** para el merge a `main`. Si algo falla: volver al despliegue anterior en Vercel y revertir el merge.
 
 ## Después de publicar
 - Pasar las redirecciones a permanentes cuando lleve un tiempo estable (`next.config.js`).
