@@ -23,8 +23,14 @@
 - Sin JavaScript, sin WebGL2 y con «reducir movimiento», la página se lee completa.
 - En celular lento simulado: Inicio muestra lo principal en 1,4 s (antes 1,2 s); Soluciones en 1,5 s (antes 4,0 s).
 
+## Ajustes tras verlo Andrés en su teléfono (29-12)
+- Los marcos de vidrio ya no se despegan al estirar la página más allá del final (Safari). Reproducido y corregido.
+- La nitidez sube sola mientras el equipo aguante, y baja si pierde cuadros (`motor/calidad.ts`, prueba en `scripts/revision/calidad.mts`).
+- Chrome bajaba la animación a 30 cuadros por culpa de los videos: corregido en Inicio y Clientes, medido a 60.
+- Rehechos el bloque del QR en celular, los textos del pie (con el logo de fondo) y la FAQ. Falta su visto bueno.
+
 ## Falta para publicar (parte 9)
-1. **Andrés:** verlo en su teléfono con la vista previa.
+1. **Andrés:** visto bueno de esos ajustes en su teléfono.
 2. ✅ **Equipos, resuelto el 29-12:** el título dice «computador, tablet y celular» (`NOMBRES` en `src/sitio/equipos.ts`) y el celular ya
    no lleva la isla negra del iPhone (video grabado de nuevo con `scripts/revision/grabar_equipos.py`).
 3. **Andrés:** guardar el permiso escrito de Kiuw, Mercado Huerto y Jardín y Yoyo's Pizza.

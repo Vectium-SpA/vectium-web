@@ -40,11 +40,11 @@ export function PageHero({ badge, title, description }: PageHeroProps) {
 
   return (
     <section
-      className="relative isolate flex items-center justify-center overflow-hidden bg-site-bg-deep px-6 pb-16 pt-32 lg:px-8"
+      className="relative isolate flex items-center justify-center overflow-hidden bg-site-bg-deep px-6 pb-9 pt-28 sm:pb-14 sm:pt-32 lg:px-8"
       // Altura en px y no en vh: en celular apaisado (~380px de alto) un 60vh
       // deja el contenido aplastado contra el navbar, y en un monitor de 1440p
       // genera una cabecera enorme y vacia.
-      style={{ minHeight: "clamp(340px, 48vh, 560px)" }}
+      style={{ minHeight: "clamp(320px, 42vh, 500px)" }}
     >
       <SiteAurora variant="center" />
       <div className="absolute inset-0 z-[1] bg-grid-pattern opacity-60" />
@@ -97,7 +97,7 @@ export function PageHero({ badge, title, description }: PageHeroProps) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 + palabras.length * 0.06 }}
-          className="mx-auto mt-5 max-w-2xl text-pretty text-[16px] leading-relaxed text-site-muted sm:text-lg"
+          className="entrada mx-auto mt-5 max-w-[46ch] text-balance"
         >
           {t(description)}
         </motion.p>

@@ -4,11 +4,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Idioma } from '@/lib/idioma/rutas';
 import { CORREO, enlaceWhatsApp, ir } from '@/sitio/direcciones';
 import { Boton, Icono } from '@/sitio/piezas/basicas';
+import type { NombreIcono } from '@/sitio/piezas/trazos';
 import { QRS } from '@/sitio/qr';
 import { comun } from '@/sitio/textos/comun';
 import { cotizar } from '@/sitio/textos/cotizar';
 
 type Cual = keyof typeof QRS;
+const ICONOS: Record<Cual, NombreIcono> = { wa: 'chat', tarjeta: 'user', web: 'globe' };
 
 /** Los módulos del código, sin los tres ojos (que se dibujan aparte). */
 function modulos({ n, d }: { n: number; d: string }) {
@@ -108,6 +110,7 @@ export function Vias({ idioma }: { idioma: Idioma }) {
         <div className="segm" role="group" aria-label="QR">
           {(Object.keys(QRS) as Cual[]).map((k) => (
             <button key={k} type="button" aria-pressed={k === cual} onClick={() => setCual(k)}>
+              <Icono n={ICONOS[k]} />
               {t.q[k]}
             </button>
           ))}

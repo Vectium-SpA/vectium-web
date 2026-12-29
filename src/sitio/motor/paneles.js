@@ -670,31 +670,49 @@ const equipo = (tipo, v, rub, piel) => {
     }
     e.v = v;
   };
+  // La web grabada se copia cuadro a cuadro en un lienzo y el video queda transparente. Si el video se
+  // viera directo, Chrome bajaría toda la página a sus 30 cuadros por segundo.
+  let video = null;
+  let lienzo = null;
+  let hora = -1;
   e.video = (src, foto) => {
-    let v = q(pan, 'video');
-    if (!v) {
-      v = document.createElement('video');
-      Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none' });
-      v.setAttribute('playsinline', '');
-      v.setAttribute('muted', '');
-      v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0';
-      pan.replaceChildren(v);
+    if (!video) {
+      video = document.createElement('video');
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none' });
+      video.setAttribute('playsinline', '');
+      video.setAttribute('muted', '');
+      lienzo = document.createElement('canvas');
+      const lugar = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;';
+      video.style.cssText = lugar + 'opacity:0';
+      lienzo.style.cssText = lugar + 'background:50% 0/cover no-repeat';
+      pan.replaceChildren(video, lienzo);
       ap = null;
     }
-    if (v._s !== src) {
-      v._s = src;
-      if (foto) v.poster = foto;
-      v.src = src;
-      if (v.animate)
-        v.animate(
-          [
-            { opacity: 0, transform: 'scale(1.06)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' },
-        );
+    if (video._s !== src) {
+      video._s = src;
+      video.src = src;
+      hora = -1;
+      lienzo.width = lienzo.width; // borra el cuadro del cliente anterior y deja ver la foto del nuevo
+      lienzo.style.backgroundImage = `url(${foto})`;
+      lienzo.animate(
+        [
+          { opacity: 0, transform: 'scale(1.06)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' },
+      );
     }
-    return v;
+    return video;
+  };
+  /** Copia el cuadro actual del video, si cambió. */
+  e.copia = () => {
+    if (!video || video.readyState < 2 || video.currentTime === hora) return;
+    hora = video.currentTime;
+    if (lienzo.width !== video.videoWidth) {
+      lienzo.width = video.videoWidth;
+      lienzo.height = video.videoHeight;
+    }
+    lienzo.getContext('2d').drawImage(video, 0, 0);
   };
   e.anda = () => {
     if (ap) paso(ap, (performance.now() - t0) / 1000);

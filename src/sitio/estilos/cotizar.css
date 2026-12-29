@@ -542,3 +542,78 @@
 .vx .dx .ico.grande {
   --m: 60px;
 }
+/* el código y sus tres opciones: en el celular, filas con ícono que llenan el alto del código */
+.vx .segm .vi {
+  display: none;
+}
+@media (max-width: 760px) {
+  .vx .vias .via.qr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 10px 12px;
+    padding: 12px;
+    text-align: left;
+  }
+  .vx .vias .segm {
+    padding: 0;
+    gap: 7px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .vx .vias .segm button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    height: auto;
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 15px;
+    font-size: 15px;
+    background: linear-gradient(155deg, rgba(214, 228, 255, 0.13), rgba(120, 150, 215, 0.04));
+    box-shadow: inset 0 0 0 1px var(--lin);
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  .vx .vias .segm .vi {
+    display: block;
+    width: 20px;
+    height: 20px;
+    color: var(--ac);
+  }
+  .vx .vias .segm [aria-pressed='true'] {
+    color: var(--ink);
+    background: linear-gradient(155deg, rgba(150, 190, 255, 0.38), rgba(90, 135, 225, 0.18));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 1.5px var(--ac);
+  }
+  [data-theme='light'] .vx .vias .segm button {
+    background: rgba(255, 255, 255, 0.7);
+  }
+  [data-theme='light'] .vx .vias .segm [aria-pressed='true'] {
+    background: #fff;
+    box-shadow: inset 0 0 0 2px var(--ac);
+  }
+  .vx .vias .qr svg.cod {
+    width: 136px;
+    padding: 10px;
+    border-radius: 18px;
+    align-self: center;
+  }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .vx .vias .via.qr {
+    padding: 9px;
+  }
+  .vx .vias .qr svg.cod {
+    width: 120px;
+    padding: 8px;
+  }
+}
+
+/* el correo entra entero en su recuadro también en los teléfonos angostos */
+@media (max-width: 760px) {
+  .vx .vias .via b.n {
+    font-size: min(12.5px, 3.05vw);
+  }
+}

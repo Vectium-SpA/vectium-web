@@ -1,10 +1,14 @@
 /* eslint-disable */
 // @ts-nocheck
+import { crearCalidad } from './calidad';
 // Motor propio, sin librerías: una escena WebGL2 y encima vidrio con refracción real.
 // La escena se dibuja en una textura; una segunda pasada la compone y curva la luz dentro de cada panel (.v).
 // Así el vidrio se ve igual en Chrome, Safari y Firefox, y no se usa backdrop-filter sobre algo que se mueve.
+// lo que aguantó este equipo en la página anterior: la siguiente parte desde ahí
+let aprendida;
+
 export function Motor({
-  raiz, signal, alFallar, lienzo, escena, maxPanel = 8, calidad = 1, extra = '', comun = '', texturas = {} }) {
+  raiz, signal, alFallar, lienzo, escena, maxPanel = 8, extra = '', comun = '', texturas = {} }) {
   const gl = lienzo.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl) return null;
   const VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}';
@@ -77,13 +81,9 @@ export function Motor({
     D = 1,
     w = 0,
     h = 0,
-    esc = calidad,
-    media = 14,
-    cu = 0,
     ant = 0,
-    previa = 0,
-    fallos = 0,
-    tope = false; // tope: bajar resolución no ayudó (ahorro de batería a 30 cuadros): se vuelve a la nitidez completa
+    medida = '',
+    calidad = null;
 
   const pon = (P, k, v) => {
     const u = P.u[k];
@@ -95,13 +95,27 @@ export function Motor({
     else if (t === gl.FLOAT_VEC3) gl.uniform3fv(l, v);
     else if (t === gl.FLOAT_VEC4) gl.uniform4fv(l, v);
   };
+  // el lienzo va al menos a 2 puntos por punto en el celular (1,5 en el computador), y crece con la escena
+  const acomodar = () => {
+    const real = devicePixelRatio || 1;
+    D = Math.max(Math.min(real, innerWidth < 700 ? 2 : 1.5), calidad.densidad);
+    const ancho = Math.round(innerWidth * D),
+      alto = Math.round(lienzo.clientHeight * D);
+    if (ancho === W && alto === H) return;
+    W = lienzo.width = ancho;
+    H = lienzo.height = alto;
+  };
   const medir = () => {
-    D = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 2 : 1.5);
-    W = Math.round(innerWidth * D);
-    H = Math.round(lienzo.clientHeight * D);
-    lienzo.width = W;
-    lienzo.height = H;
-    w = 0;
+    // en el celular la barra del navegador aparece y desaparece: eso no cambia el lienzo ni lo aprendido
+    const nueva = [innerWidth, lienzo.clientHeight, devicePixelRatio].join();
+    if (nueva === medida) return;
+    medida = nueva;
+    const area = innerWidth * lienzo.clientHeight,
+      real = Math.min(devicePixelRatio || 1, 3),
+      base = Math.min(real, innerWidth < 700 ? 2 : 1.5, Math.sqrt(1.5e6 / area)),
+      maxima = Math.max(base, Math.min(real, Math.sqrt(4.2e6 / area)));
+    calidad = crearCalidad(base, maxima, aprendida);
+    acomodar();
   };
   medir();
   addEventListener('resize', medir, { signal });
@@ -149,11 +163,8 @@ export function Motor({
   return {
     gl,
     TX,
-    get escala() {
-      return esc;
-    },
-    get ms() {
-      return media;
+    get densidad() {
+      return calidad.densidad;
     },
     // paneles: [{el, a (opacidad), r (radio), b (desenfoque), t (tinte)}]
     destruir() {
@@ -171,29 +182,12 @@ export function Motor({
       const ahora = performance.now(),
         dt = ahora - ant;
       ant = ahora;
-      if (dt < 120) {
-        media += (dt - media) * 0.06;
-        if (++cu > 45) {
-          let m = media > 21 && esc > 0.34 && !tope ? 0.82 : media < 12.5 && esc < calidad ? 1.1 : 1;
-          if (m < 1) {
-            if (previa && media > previa * 0.94) {
-              if (++fallos > 1) {
-                tope = true;
-                m = calidad / esc;
-              }
-            } else fallos = 0;
-            previa = media;
-          }
-          if (m !== 1) {
-            esc = Math.min(calidad, Math.max(0.34, esc * m));
-            w = 0;
-          }
-          cu = 0;
-        }
+      if (calidad.cuadro(dt)) {
+        aprendida = calidad.densidad;
+        acomodar();
       }
-      const lado = Math.min(1, Math.sqrt(1500000 / (W * H))),
-        w2 = Math.max(2, Math.round(W * esc * lado)),
-        h2 = Math.max(2, Math.round(H * esc * lado));
+      const w2 = Math.max(2, Math.round(innerWidth * calidad.densidad)),
+        h2 = Math.max(2, Math.round(lienzo.clientHeight * calidad.densidad));
       cuadro++;
       for (let i = 0; i < TX.length; i++) subir(TX[(i + cuadro) % TX.length]);
       gl.activeTexture(gl.TEXTURE0);
@@ -220,12 +214,16 @@ export function Motor({
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.viewport(0, 0, W, H);
       gl.useProgram(C.p);
+      // Los paneles se ubican respecto del lienzo, no de la ventana: al estirar la página más allá del
+      // borde, Safari corre las medidas de todo lo fijo aunque en pantalla no se mueva.
+      const marco = lienzo.getBoundingClientRect();
       let n = 0;
       for (const x of paneles) {
         if (n >= maxPanel || x.a < 0.004) continue;
         const r = x.el.getBoundingClientRect();
-        if (r.bottom < -80 || r.top > innerHeight + 80 || !r.width) continue;
-        P.set([r.left * D, r.top * D, r.width * D, r.height * D], n * 4);
+        const arriba = r.top - marco.top;
+        if (arriba + r.height < -80 || arriba > innerHeight + 80 || !r.width) continue;
+        P.set([(r.left - marco.left) * D, arriba * D, r.width * D, r.height * D], n * 4);
         Q.set([x.r * D, x.a, x.b, x.t], n * 4);
         n++;
       }

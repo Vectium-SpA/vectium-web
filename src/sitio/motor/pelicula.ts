@@ -84,13 +84,13 @@ export function crearPelicula(op: Opciones) {
     el,
     i,
     a: 0,
-    r: innerWidth < 761 ? 24 : 28,
+    r: 0,
     b: 4.1,
     t: el.classList.contains('baja-c') ? Math.max(0.5, op.tinte ?? 0) : tinte,
     v: el.classList.contains('v'),
   }));
-  const panelPie: Panel = { el: pie, a: 0, r: 34, b: 4, t: tinte };
-  const paneles: Panel[] = [...cartas.filter((c) => c.v), panelPie, { el: cab, a: 1, r: 29, b: 3.6, t: tinte * 0.8 }];
+  const panelPie: Panel = { el: pie, a: 0, r: 0, b: 4, t: tinte };
+  const paneles: Panel[] = [...cartas.filter((c) => c.v), panelPie, { el: cab, a: 1, r: 0, b: 3.6, t: tinte * 0.8 }];
   const ultima = cartas.length - 1;
 
   // ---- dibujos: se mueven solo cuando se ven ----
@@ -170,6 +170,10 @@ export function crearPelicula(op: Opciones) {
     if (!espacios[0].isConnected) return;
     altos = espacios.map((x, i) => x.offsetHeight * (i === 0 || i === espacios.length - 1 ? 0.5 : 1));
     total = document.documentElement.scrollHeight - innerHeight;
+    // el vidrio usa las mismas esquinas que el borde de CSS, que cambian con la pantalla
+    paneles.forEach((p) => (p.r = parseFloat(getComputedStyle(p.el).borderTopLeftRadius) || 0));
+    // la última tarjeta se apoya sobre el pie, mida lo que mida
+    raiz.style.setProperty('--pie-alto', pie.offsetHeight + 'px');
   };
   const suma = (h: number[]) => h.reduce((a, b) => a + b, 0);
   const aY = (e: number) => {
@@ -327,6 +331,7 @@ export function crearPelicula(op: Opciones) {
     cancelAnimationFrame(cuadroId);
     fin.abort();
     mira.disconnect();
+    raiz.style.removeProperty('--pie-alto');
     [pie, ...cartas.map((c) => c.el)].forEach((el) => el.removeAttribute('style'));
     pie.classList.remove('on');
   };

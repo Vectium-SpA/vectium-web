@@ -14,6 +14,7 @@ interface Equipo extends HTMLElement {
   pon(vista: string, mundo: Mundo): void;
   video(src: string, foto: string): HTMLVideoElement;
   anda(): void;
+  copia(): void;
   apagar(): void;
 }
 
@@ -200,6 +201,7 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
       style.transform = `translate3d(${(x * W - ancho / 2).toFixed(1)}px,${(y * H - n.caja.offsetHeight / 2 + flota).toFixed(1)}px,${((1 - q) * (sale ? 380 : -900)).toFixed(1)}px) rotateY(${((gira + (1 - q) * gira * 4) * 57.3 + z.mx * 5).toFixed(2)}deg) rotateX(${(z.my * -3).toFixed(2)}deg)`;
       style.opacity = S(0, 0.8, q).toFixed(3);
       if (i === 1 && p.mov) n.eq.anda();
+      if (n.video && !n.video.paused) n.eq.copia();
     });
   });
 

@@ -8,6 +8,18 @@ import { PageHero } from "@/components/layout/PageHero";
 import { SiteAurora } from "@/components/site/SiteAurora";
 import { FAQ_SECCIONES, type Pregunta } from "./preguntas";
 import { useTraductor } from "@/lib/idioma/contexto";
+import { Icono } from "@/sitio/piezas/basicas";
+import type { NombreIcono } from "@/sitio/piezas/trazos";
+
+const ICONOS: Record<string, NombreIcono> = {
+  vectium: "home",
+  servicios: "layers",
+  precios: "coin",
+  contratos: "file-text",
+  proceso: "calendar",
+  tecnologia: "shield",
+  farmateca: "heart",
+};
 
 /*
  * Rediseno 2026-10-08 (Andres: "texto sobredimensionado y sin encuadre").
@@ -28,7 +40,7 @@ function Item({ p, abierto, alternar }: { p: Pregunta; abierto: boolean; alterna
         aria-expanded={abierto}
         className="group flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-site-surface/60 sm:px-7 sm:py-5"
       >
-        <span className="text-[15px] font-semibold leading-snug text-site-ink-strong sm:text-base">
+        <span className="text-base font-semibold leading-snug text-site-ink-strong sm:text-[17px]">
           {t(p.q)}
         </span>
         <ChevronDown
@@ -48,7 +60,7 @@ function Item({ p, abierto, alternar }: { p: Pregunta; abierto: boolean; alterna
             className="overflow-hidden"
           >
             <div className="px-5 pb-5 sm:px-7 sm:pb-6">
-              <p className="max-w-[68ch] text-pretty text-[14.5px] leading-relaxed text-site-muted sm:text-[15px]">
+              <p className="max-w-[68ch] text-pretty text-[15.5px] leading-relaxed text-site-muted sm:text-base">
                 {t(p.a)}
               </p>
               {p.link && (
@@ -99,15 +111,14 @@ export default function FAQPage() {
       <div className="relative isolate overflow-hidden">
         <SiteAurora variant="split" />
 
-        <div className="relative z-[2] mx-auto max-w-4xl px-6 py-14 sm:py-16 lg:px-8">
+        <div className="relative z-[2] mx-auto max-w-4xl px-5 pb-14 pt-4 sm:px-6 sm:pb-16 sm:pt-6 lg:px-8">
           {/* Indice de categorias */}
-          <nav aria-label={t("Categorías")} className="mb-12 flex flex-wrap justify-center gap-2">
+          <nav aria-label={t("Categorías")} className="temas">
             {FAQ_SECCIONES.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="rounded-full border border-site-border bg-site-bg/70 px-4 py-1.5 text-[13px] font-medium text-site-muted backdrop-blur-xl transition-colors hover:border-site-accent/50 hover:text-site-accent"
-              >
+              <a key={s.id} href={`#${s.id}`}>
+                <span className="ico">
+                  <Icono n={ICONOS[s.id]} />
+                </span>
                 {t(s.titulo)}
               </a>
             ))}
@@ -121,14 +132,15 @@ export default function FAQPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-12 scroll-mt-28 last:mb-0"
+              className="mb-14 scroll-mt-28 last:mb-0"
             >
-              <div className="mb-4 flex items-center gap-3">
-                <span className="site-eyebrow text-xs font-semibold uppercase tracking-widest text-site-accent">
-                  <span className="site-eyebrow__dot" />
-                  {t(s.titulo)}
+              <div className="mb-5 flex items-center gap-3.5">
+                <span className="ico">
+                  <Icono n={ICONOS[s.id]} />
                 </span>
-                <span className="h-px flex-1 bg-site-border" />
+                <h2 className="text-balance text-[clamp(1.25rem,3.4vw,1.75rem)] leading-[1.12] text-site-ink-strong">
+                  {t(s.titulo)}
+                </h2>
               </div>
               {s.bajada && <p className="mb-4 text-sm text-site-muted">{t(s.bajada)}</p>}
               <div className="site-card site-tint overflow-hidden rounded-2xl border border-site-border bg-site-bg/70 backdrop-blur-xl">

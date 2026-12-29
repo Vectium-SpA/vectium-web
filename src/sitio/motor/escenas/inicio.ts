@@ -25,7 +25,9 @@ const video = (nombre: string) => {
   Object.assign(v, { muted: true, playsInline: true, preload: 'none', loop: true, src: `/sitio/video/${nombre}.mp4` });
   v.setAttribute('playsinline', '');
   v.setAttribute('muted', '');
-  v.style.cssText = 'position:fixed;width:2px;height:2px;opacity:.01;left:0;top:0;pointer-events:none';
+  // Del todo transparente: con un mínimo de opacidad, Chrome toma los 30 cuadros del video como ritmo
+  // de la página entera y toda la animación baja a la mitad.
+  v.style.cssText = 'position:fixed;width:2px;height:2px;opacity:0;left:0;top:0;pointer-events:none';
   return v;
 };
 
