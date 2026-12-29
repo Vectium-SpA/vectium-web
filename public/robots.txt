@@ -13,4 +13,4 @@ Disallow: /_next/
 Disallow: /admin/
 
 # Sitemap
-Sitemap: https://vectium.cl/sitemap.xml
+Sitemap: https://www.vectium.cl/sitemap.xml

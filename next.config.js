@@ -11,7 +11,23 @@ const securityHeaders = [
   },
 ];
 
+// Direcciones del sitio anterior (hasta 2026-12). Temporales: pasan a `permanent: true` cuando el
+// sitio nuevo lleve un tiempo estable. La consulta (?asunto=…) se conserva sola.
+const ANTERIORES = [
+  ['/proyectos', '/clientes'],
+  ['/contacto', '/cotizar'],
+  ['/contacto/gracias', '/cotizar'],
+  ['/sobre-nosotros', '/#nosotros'],
+  ['/en/projects', '/en/clients'],
+  ['/en/contact', '/en/quote'],
+  ['/en/contact/thanks', '/en/quote'],
+  ['/en/about', '/en#nosotros'],
+];
+
 const nextConfig = {
+  async redirects() {
+    return ANTERIORES.map(([source, destination]) => ({ source, destination, permanent: false }));
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },

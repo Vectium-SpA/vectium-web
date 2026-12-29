@@ -5,6 +5,8 @@
  *
  * Junta las frases en español (t("…"), títulos de página y los datos que se muestran) y las
  * cruza con `src/lib/idioma/en/*.ts`. Falla si falta alguna; avisa de las que sobran.
+ * Las cuatro páginas animadas llevan los dos idiomas en `src/sitio/textos/`: ahí revisa que calcen
+ * en forma y que ninguna frase quede igual en los dos, salvo nombres propios.
  * No mira Farmateca (no se traduce) ni las páginas legales en inglés, que son aparte.
  */
 import fs from 'node:fs';
@@ -17,9 +19,7 @@ const LISTAS = new Set(['items', 'features', 'tags', 'incluye']);
 const TITULARES = new Set(['PageHero', 'SectionHeading', 'DiagnosticoCTA', 'DocumentoLegal']);
 const ATRIBUTOS = new Set(['badge', 'title', 'titleAccent', 'subtitle', 'description', 'eyebrow', 'titulo', 'texto']);
 // Datos que se ven en el sitio pero viven en archivos sin t().
-const DATOS = ['src/app/data/projects.ts', 'src/app/faq/preguntas.ts', 'src/lib/diagnostico/datos.ts', 'src/lib/validations/contact.ts', 'src/styles/theme.ts'];
-// No pasan por t(): marcas, certificaciones y nombres de tecnologías.
-const SIN_TRADUCIR = new Set(['src/components/sections/TechStackSection.tsx|nombre']);
+const DATOS = ['src/app/(sitio)/faq/preguntas.ts', 'src/lib/diagnostico/datos.ts'];
 
 const texto = (n: ts.Node): string | null => (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) ? n.text : null);
 const leer = (f: string) => ts.createSourceFile(f, fs.readFileSync(f, 'utf8'), ts.ScriptTarget.Latest, true, f.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
@@ -45,7 +45,6 @@ function frases(f: string): Set<string> {
       else if (ts.isBinaryExpression(a)) literales(a.right);
       else sumar(texto(a));
     }
-    if (f.endsWith('contact.ts') && ts.isCallExpression(n) && /\.(min|max|email|regex)$/.test(n.expression.getText())) n.arguments.forEach((a) => sumar(texto(a)));
     if (ts.isJsxAttribute(n) && n.initializer && ts.isStringLiteral(n.initializer) && ATRIBUTOS.has(n.name.getText()) && TITULARES.has((n.parent.parent as ts.JsxOpeningElement).tagName.getText())) sumar(n.initializer.text);
     if (ts.isBindingElement(n) && n.initializer && f.endsWith('DiagnosticoCTA.tsx')) sumar(texto(n.initializer));
     if (esDato || conTraductor) {
@@ -53,7 +52,7 @@ function frases(f: string): Set<string> {
       const enToast = ts.isPropertyAssignment(n) && ts.isCallExpression(n.parent.parent) ;
       if (ts.isPropertyAssignment(n) && !enMetadatos && !enToast) {
         const k = n.name.getText().replace(/['"]/g, '');
-        if (PROPS.has(k) && !SIN_TRADUCIR.has(`${f}|${k}`)) sumar(texto(n.initializer));
+        if (PROPS.has(k)) sumar(texto(n.initializer));
         if (LISTAS.has(k) && ts.isArrayLiteralExpression(n.initializer)) n.initializer.elements.forEach((e) => sumar(texto(e)));
       }
       if (ts.isVariableDeclaration(n) && LISTAS.has(n.name.getText()) && n.initializer && ts.isArrayLiteralExpression(n.initializer)) n.initializer.elements.forEach((e) => sumar(texto(e)));
@@ -76,7 +75,7 @@ function claves(f: string): Set<string> {
 }
 
 const marco = claves(DICS.marco);
-const sitio = new Set([...marco, ...claves(DICS.sitio)]);
+const sitio = claves(DICS.sitio);
 const diagnostico = new Set([...sitio, ...claves(DICS.diagnostico)]);
 const usadas = new Set<string>();
 let faltan = 0;
@@ -92,5 +91,18 @@ for (const f of archivos('src')) {
   }
 }
 for (const k of diagnostico) if (!usadas.has(k) && process.argv.includes('--sobran')) console.log(`sobra «${k}»`);
+// ---- páginas animadas: español e inglés lado a lado ----
+const IGUALES = /^(#|[\d+·\s]|[a-z_-]+$|contacto@|WhatsApp$|Stock$|QR$|Excel$|Google Workspace$|VECTIUM|El Trovador|Kiuw$|Mercado Huerto|Yoyo|Farmateca$)/;
+const calzar = (es: unknown, en: unknown, donde: string): void => {
+  if (typeof es === 'string' && typeof en === 'string') {
+    if (!en.trim() !== !es.trim() || (es === en && es && !IGUALES.test(es))) { faltan++; console.log(`REVISAR ${donde}: «${es}»`); }
+  } else if (es && en && typeof es === 'object' && typeof en === 'object') {
+    for (const k of new Set([...Object.keys(es), ...Object.keys(en)])) calzar((es as Record<string, unknown>)[k], (en as Record<string, unknown>)[k], `${donde}.${k}`);
+  } else { faltan++; console.log(`FALTA ${donde}`); }
+};
+for (const nombre of ['comun', 'inicio', 'soluciones', 'clientes', 'cotizar', 'fuertes']) {
+  const m = await import(`../src/sitio/textos/${nombre}.ts`);
+  calzar(m[nombre].es, m[nombre].en, nombre);
+}
 console.log(faltan ? `${faltan} sin traducir` : `Sin errores (${diagnostico.size} frases en inglés)`);
 process.exit(faltan ? 1 : 0);

@@ -319,6 +319,8 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
 
     tramo(vPanel, e < 2.9 ? 0 : e < 3.95 ? 1 : e < 4.95 ? 2 : 3, e > 1.2 && e < 5.86);
     tramo(vTrio, e < 6.85 ? 0 : 1, e > 5.4 && e < 8);
+    // sin motor 3D: la foto que corresponde al tramo
+    if (raiz.dataset.fijo !== undefined) raiz.dataset.fijo = e < 1.9 || e > 7.9 ? 'logo' : e < 5.9 ? 'computador' : 'equipos';
     if (!motor) return;
 
     const lista = (k: 'c' | 'r' | 'u' | 'h' | 'v') => new Float32Array(losas.flatMap((s) => s[k]));
