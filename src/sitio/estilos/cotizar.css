@@ -1,0 +1,544 @@
+.vx:where([data-pag='cotizar']) .lienzo {
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.vx:where([data-pag='cotizar']).encendida .lienzo {
+  opacity: 1;
+}
+.vx:where([data-pag='cotizar']) {
+  background: radial-gradient(90% 60% at 60% 48%, #16233f, #060a12 70%) #060a12;
+}
+[data-theme='light'] .vx:where([data-pag='cotizar']) {
+  background: radial-gradient(90% 60% at 60% 48%, #f6f9fd, #c3d2ea 80%) #c3d2ea;
+}
+@media (min-width: 761px) {
+  .vx:where([data-pag='cotizar']) .carta.pide:not(.ancha):not(.baja-c) {
+    width: min(660px, 56vw);
+    padding: 28px 32px 26px;
+    top: calc(50% + 34px);
+  }
+}
+.vx:where([data-pag='cotizar']) .pide h1 {
+  font-size: calc(clamp(27px, 3vw, 43px) * var(--ajt));
+}
+.vx:where([data-pag='cotizar']) .pide .p {
+  margin-top: 9px;
+}
+.vx:where([data-pag='cotizar']) .dosc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* el resumen se escribe solo mientras eliges */
+.vx:where([data-pag='cotizar']) .boleto {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 20px;
+  font-size: 15px;
+  color: var(--sua);
+  border: 1.5px dashed var(--lin);
+  min-height: 62px;
+  transition:
+    border-color 0.4s,
+    color 0.4s;
+}
+.vx:where([data-pag='cotizar']) .boleto .vi {
+  color: var(--ac);
+  width: 25px;
+  height: 25px;
+}
+.vx:where([data-pag='cotizar']) .boleto b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.vx:where([data-pag='cotizar']) .boleto.va {
+  border-color: var(--ac);
+}
+.vx:where([data-pag='cotizar']) .pide .fila {
+  margin-top: 14px;
+}
+.vx:where([data-pag='cotizar']) .pide .leg {
+  margin-top: 12px;
+}
+.vx:where([data-pag='cotizar']) .pide .bt.manda:disabled {
+  opacity: 0.5;
+}
+.vx:where([data-pag='cotizar']) .pide .lista .cuer {
+  display: none;
+}
+.vx:where([data-pag='cotizar']) .gracias {
+  display: none;
+  text-align: center;
+  padding: 26px 0 10px;
+}
+.vx:where([data-pag='cotizar']) .pide .lista .gracias {
+  display: block;
+}
+.vx:where([data-pag='cotizar']) .gracias .ico {
+  --m: 92px;
+  margin: 0 auto 20px;
+  color: #04140c;
+  background: linear-gradient(150deg, #d8ffe9, #3ecf91 60%, #1f9d68);
+}
+.vx:where([data-pag='cotizar']) .gracias .vi * {
+  stroke-dasharray: 1;
+  animation: vx-dib 1s 0.2s var(--ease) both;
+}
+.vx:where([data-pag='cotizar']) .gracias .p {
+  margin-inline: auto;
+}
+.vx:where([data-pag='cotizar']) .gracias .fila {
+  justify-content: center;
+}
+.vx:where([data-pag='cotizar']) .vias {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.12fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+.vx:where([data-pag='cotizar']) .via {
+  position: relative;
+  border-radius: 26px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(155deg, rgba(214, 228, 255, 0.16), rgba(120, 150, 215, 0.04));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 0 0 1px rgba(205, 222, 255, 0.16);
+}
+[data-theme='light'] .vx:where([data-pag='cotizar']) .via {
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(38, 82, 170, 0.22),
+    0 18px 30px -24px rgba(20, 52, 130, 0.9);
+}
+.vx:where([data-pag='cotizar']) .via b.n {
+  font-size: 20px;
+  font-weight: 680;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.vx:where([data-pag='cotizar']) .via p {
+  color: var(--sua);
+  font-size: 15px;
+  line-height: 1.42;
+  margin: 0;
+}
+.vx:where([data-pag='cotizar']) .via .bt {
+  margin-top: auto;
+  align-self: flex-start;
+  height: 48px;
+  padding-left: 18px;
+  font-size: 15px;
+}
+.vx:where([data-pag='cotizar']) .via .bt .fl {
+  width: 34px;
+  height: 34px;
+}
+.vx:where([data-pag='cotizar']) .qr {
+  grid-row: span 2;
+  align-items: center;
+  text-align: center;
+}
+.vx:where([data-pag='cotizar']) .qr svg.cod {
+  width: min(212px, 100%);
+  height: auto;
+  background: #fff;
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 18px 36px -20px rgba(0, 5, 24, 0.9);
+  display: block;
+}
+.vx:where([data-pag='cotizar']) .qr rect {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vx:where([data-pag='cotizar']) .segm {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 22px;
+  background: var(--cam);
+  box-shadow: inset 0 0 0 1px var(--lin);
+}
+.vx:where([data-pag='cotizar']) .segm button {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 19px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.vx:where([data-pag='cotizar']) .segm [aria-pressed='true'] {
+  background: var(--sol);
+  color: var(--solt);
+}
+.vx:where([data-pag='cotizar']) .dx {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+}
+.vx:where([data-pag='cotizar']) .dx .bt {
+  margin: 0 0 0 auto;
+  align-self: center;
+  flex: none;
+}
+.vx:where([data-pag='cotizar']) .dx > div {
+  flex: 1;
+}
+.vx:where([data-pag='cotizar'])[data-comp] .carta.ancha.fin {
+  top: auto;
+  bottom: 186px;
+}
+@media (max-width: 760px) {
+  .vx:where([data-pag='cotizar']) .carta.pide {
+    padding: 18px 16px 16px;
+    bottom: 10px !important;
+    max-height: calc(100svh - 92px);
+  }
+  .vx:where([data-pag='cotizar']) .pide h1 {
+    font-size: calc(24px * var(--ajt));
+  }
+  .vx:where([data-pag='cotizar']) .pide .p {
+    font-size: 15px;
+    margin-top: 6px;
+  }
+  .vx:where([data-pag='cotizar']) .dosc {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .vx:where([data-pag='cotizar']) .boleto {
+    margin-top: 9px;
+    padding: 8px 13px;
+    min-height: 50px;
+    font-size: 14px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .fila {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .bt {
+    height: 48px;
+    padding-left: 16px;
+    font-size: 15px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .bt .fl {
+    width: 34px;
+    height: 34px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .leg {
+    margin-top: 9px;
+    font-size: 13px;
+  }
+  .vx:where([data-pag='cotizar']) .baja {
+    display: none;
+  }
+  .vx:where([data-pag='cotizar']) .vias {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 14px;
+  }
+  .vx:where([data-pag='cotizar']) .via {
+    padding: 13px;
+    border-radius: 20px;
+    gap: 8px;
+  }
+  .vx:where([data-pag='cotizar']) .via .ico {
+    --m: 40px;
+  }
+  .vx:where([data-pag='cotizar']) .via p {
+    display: none;
+  }
+  .vx:where([data-pag='cotizar']) .via b.n {
+    font-size: 12.5px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .vx:where([data-pag='cotizar']) .via .bt {
+    height: 42px;
+    padding-left: 14px;
+    font-size: 14px;
+  }
+  .vx:where([data-pag='cotizar']) .via .bt .fl {
+    width: 30px;
+    height: 30px;
+  }
+  .vx:where([data-pag='cotizar']) .via .copia {
+    padding: 0 14px;
+  }
+  .vx:where([data-pag='cotizar']) .via .copia .fl {
+    display: none;
+  }
+  .vx:where([data-pag='cotizar']) .qr {
+    grid-column: 1/-1;
+    grid-row: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .vx:where([data-pag='cotizar']) .qr svg.cod {
+    width: 128px;
+    padding: 9px;
+    border-radius: 16px;
+  }
+  .vx:where([data-pag='cotizar']) .segm {
+    flex-direction: column;
+  }
+  .vx:where([data-pag='cotizar']) .dx {
+    display: none;
+  }
+  .vx:where([data-pag='cotizar'])[data-comp] .carta.ancha.fin {
+    bottom: 300px;
+  }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .vx:where([data-pag='cotizar']) .carta.pide {
+    padding: 14px 14px 12px;
+    max-height: calc(100svh - 82px);
+  }
+  .vx:where([data-pag='cotizar']) .carta.v.pide h1 {
+    font-size: calc(19px * var(--ajt));
+  }
+  .vx:where([data-pag='cotizar']) .pide .p {
+    display: none;
+  }
+  .vx:where([data-pag='cotizar']) .pide .ops {
+    margin: 10px 0 8px;
+    gap: 6px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .op {
+    padding: 7px 2px 6px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .op .ico {
+    --m: 32px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .op i {
+    width: 16px;
+    height: 16px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .camp input {
+    height: 46px;
+    padding: 16px 40px 2px 46px;
+    font-size: 16px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .camp > .vi {
+    top: 13px;
+    left: 15px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .camp span {
+    top: 13px;
+    left: 46px;
+    font-size: 15px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .camp em {
+    top: 11px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .camp input:focus ~ span,
+  .vx:where([data-pag='cotizar']) .pide .camp input:not(:placeholder-shown) ~ span {
+    transform: translateY(-9px) scale(0.74);
+  }
+  .vx:where([data-pag='cotizar']) .dosc {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .vx:where([data-pag='cotizar']) .boleto {
+    margin-top: 6px;
+    min-height: 42px;
+    padding: 5px 11px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .vx:where([data-pag='cotizar']) .pide .fila {
+    margin-top: 7px;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .vx:where([data-pag='cotizar']) .pide .bt {
+    height: 42px;
+    padding: 0 5px 0 12px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .bt {
+    padding: 0 13px;
+    font-size: 12.5px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .bt .fl {
+    display: none;
+  }
+  .vx:where([data-pag='cotizar']) .pide .leg {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  .vx:where([data-pag='cotizar']) .vias {
+    margin-top: 9px;
+    gap: 7px;
+  }
+  .vx:where([data-pag='cotizar']) .via {
+    padding: 10px;
+  }
+  .vx:where([data-pag='cotizar']) .via .ico {
+    display: none;
+  }
+  .vx:where([data-pag='cotizar']) .via .bt {
+    height: 38px;
+    font-size: 13px;
+    gap: 7px;
+    padding-left: 12px;
+  }
+  .vx:where([data-pag='cotizar']) .qr svg.cod {
+    width: 112px;
+  }
+  .vx:where([data-pag='cotizar'])[data-comp] .carta.ancha.fin {
+    bottom: 200px;
+    padding: 14px;
+    max-height: none;
+  }
+}
+@media (min-width: 761px) and (max-height: 810px) {
+  .vx:where([data-pag='cotizar']) .carta.v.pide:not(.ancha):not(.baja-c) {
+    padding: 20px 28px 16px;
+    top: calc(50% + 38px);
+  }
+  .vx:where([data-pag='cotizar']) .pide h1 {
+    font-size: calc(30px * var(--ajt));
+  }
+  .vx:where([data-pag='cotizar']) .pide .p {
+    margin-top: 4px;
+    font-size: 16px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .ops {
+    margin: 12px 0 10px;
+    gap: 8px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .op {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 8px 8px;
+    border-radius: 18px;
+    font-size: 14px;
+    text-align: left;
+  }
+  .vx:where([data-pag='cotizar']) .pide .op .ico {
+    --m: 38px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .op i {
+    right: -3px;
+    top: -3px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .camp input {
+    height: 54px;
+    padding-top: 20px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .camp > .vi {
+    top: 17px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .camp span {
+    top: 16px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .camp em {
+    top: 15px;
+  }
+  .vx:where([data-pag='cotizar']) .dosc {
+    margin-bottom: 8px;
+  }
+  .vx:where([data-pag='cotizar']) .boleto {
+    margin-top: 8px;
+    min-height: 50px;
+    padding: 7px 15px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .fila {
+    margin-top: 10px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .bt {
+    height: 48px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .leg {
+    margin-top: 8px;
+  }
+  .vx:where([data-pag='cotizar']) .carta.v.ancha.fin,
+  .vx:where([data-pag='cotizar'])[data-comp] .carta.v.ancha.fin {
+    bottom: 166px;
+    padding: 18px 26px 20px;
+  }
+  .vx:where([data-pag='cotizar']) .carta.fin > .p {
+    margin-top: 4px;
+  }
+  .vx:where([data-pag='cotizar']) .vias {
+    margin-top: 12px;
+    gap: 12px;
+  }
+  .vx:where([data-pag='cotizar']) .via {
+    padding: 13px 16px;
+    gap: 7px;
+  }
+  .vx:where([data-pag='cotizar']) .via .ico {
+    --m: 38px;
+  }
+  .vx:where([data-pag='cotizar']) .dx .ico {
+    --m: 46px !important;
+  }
+  .vx:where([data-pag='cotizar']) .via b.n {
+    font-size: 18px;
+  }
+  .vx:where([data-pag='cotizar']) .via p {
+    font-size: 14px;
+  }
+  .vx:where([data-pag='cotizar']) .via .bt {
+    height: 42px;
+  }
+  .vx:where([data-pag='cotizar']) .via .bt .fl {
+    width: 30px;
+    height: 30px;
+  }
+  .vx:where([data-pag='cotizar']) .qr svg.cod {
+    width: 146px;
+    padding: 9px;
+    border-radius: 16px;
+  }
+  .vx:where([data-pag='cotizar']) .segm button {
+    height: 32px;
+  }
+  .vx:where([data-pag='cotizar']) .pieg {
+    min-height: 0;
+    padding-block: 16px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1320px) and (max-height: 810px) {
+  .vx:where([data-pag='cotizar']) .pide .op {
+    gap: 7px;
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+  .vx:where([data-pag='cotizar']) .pide .op .ico {
+    --m: 32px;
+  }
+}
+
+/* campo trampa para robots: fuera de la vista y del teclado */
+.vx .pide .trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+.vx .aviso-pri {
+  margin: auto;
+}
+.vx .aviso-pri a {
+  text-underline-offset: 3px;
+}
+.vx .dx .ico.grande {
+  --m: 60px;
+}

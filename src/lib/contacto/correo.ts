@@ -6,19 +6,23 @@ import {
   ASUNTO_RESPUESTA_CONSULTA,
   ASUNTO_RESPUESTA_DIAGNOSTICO,
   asuntoConsulta,
+  asuntoCotizacion,
   asuntoDiagnostico,
   htmlAvisoSuscripcion,
   htmlConfirmacionSuscripcion,
   htmlConsulta,
+  htmlCotizacion,
   htmlDiagnostico,
   htmlRespuestaConsulta,
   htmlRespuestaDiagnostico,
   textoAvisoSuscripcion,
   textoConfirmacionSuscripcion,
   textoConsulta,
+  textoCotizacion,
   textoDiagnostico,
   textoRespuestaConsulta,
   textoRespuestaDiagnostico,
+  type FichaCotizacion,
   type FichaDiagnostico,
 } from './plantillas';
 
@@ -86,6 +90,17 @@ export function avisarConsulta(c: Consulta): Promise<EstadoCorreo> {
     subject: unaLinea(asuntoConsulta(ficha)),
     text: textoConsulta(ficha),
     html: htmlConsulta(ficha),
+  });
+}
+
+/** Aviso interno de una solicitud de /cotizar. Se responde por donde la persona dejó escrito. */
+export function avisarCotizacion(f: FichaCotizacion): Promise<EstadoCorreo> {
+  return enviar({
+    to: destino(),
+    ...(f.email && { replyTo: f.email }),
+    subject: unaLinea(asuntoCotizacion(f)),
+    text: textoCotizacion(f),
+    html: htmlCotizacion(f),
   });
 }
 
