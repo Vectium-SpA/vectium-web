@@ -35,7 +35,7 @@ const bloques: Bloque[] = [
   { h2: "5. Your rights (Chilean Law No. 19.628)" },
   { p: "Under Chilean law, you have the right to:" },
   { ul: ["**Access**: Request a copy of the personal data we hold about you", "**Rectification**: Correct inaccurate or incomplete data", "**Erasure**: Request the deletion of your personal data", "**Objection**: Object to the processing of your data for specific purposes", "**Portability**: Receive your data in a structured, transferable format"] },
-  { p: "To exercise any of these rights, contact us at [contacto@vectium.cl](mailto:contacto@vectium.cl). We will answer your request within a maximum of 10 business days." },
+  { p: "To exercise any of these rights, contact us at [contacto@vectium.cl](mailto:contacto@vectium.cl). We will answer your request within a maximum of 2 business days." },
   { h2: "6. Use of cookies" },
   { p: "We use only what is needed for the site to work:" },
   { ul: ["**Essential cookies and storage**: Needed for the site to work (authentication in Farmateca, light or dark theme preference)", "**No analytics or advertising cookies**: the visit statistics in section 2.2 do not install cookies or track you across sites"] },

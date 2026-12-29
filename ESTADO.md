@@ -21,12 +21,16 @@ propio. La Access Verification se retira ([blog de Meta, 09-10-2026](https://dev
 | Mirar portafolios, Centro de seguridad y app de prueba | ✅ Dos portafolios: Vectium SpA (sin verificar, cumple los requisitos) y uno ajeno a Vectium. La app de prueba, «Vectium Asistente», está publicada en el portafolio Vectium SpA |
 | Comparar datos | Web y documentos calzan (nombre, RUT, domicilio). En Meta, nombre legal, dirección, teléfono y sitio web estaban vacíos. El teléfono solo está en la web: no aparece en lo revisado de la carpeta tributaria ni del estatuto |
 | Privacidad, términos y `/eliminacion-de-datos` (español e inglés) | ✅ En la rama; falta la revisión y el OK de Andrés para publicar |
-| Verificación del negocio | ⏸ Asistente abierto sin enviar: Chile, empresa privada, nombre legal y dirección. Falta el código postal, obligatorio; después vienen teléfono, correo y web. El envío lo hace Andrés |
-| App y App Review | Pendiente. La app de prueba no se toca; se propone una app aparte (decide Andrés) |
+| Verificación del negocio | ⏸ Asistente completo salvo el correo, que todavía no aparece: Chile, empresa privada, nombre legal, dirección con el código postal 7550075 (buscador de Correos de Chile), teléfono y web. Meta pide un «No soy un robot»: lo marca Andrés, y también el código y el envío |
+| App y App Review | Andrés aprobó una app aparte (28-12-2026). Los términos y la creación los hace él; «Vectium Asistente» no se toca |
 
 - La rama corrige además un error publicado: la privacidad decía que la Ley 21.719 regía desde el 01-12-2026; rige desde
   el 15-10-2027 (Ley 21.855).
-- Antes de publicar: la página promete borrar los datos en 10 días hábiles. Hoy sería un borrado a mano; el asistente debe
+- El plazo para responder solicitudes sobre datos es de **2 días hábiles** (Ley 19.628, art. 16) en privacidad y eliminación de datos,
+  español e inglés.
+- **Antes de publicar y de conectar al primer cliente:** falta el anexo escrito de encargo de tratamiento de datos con cada negocio
+  (Ley 19.628, art. 8). El detalle del trámite sigue en `yoyos/documentos/planes/TECH-PROVIDER-META.md`.
+- El borrado hoy sería a mano; el asistente debe
   poder borrar el chat completo (teléfono, nombre, dirección y ubicación), no solo los mensajes.
 - Publicar estas páginas **antes** de mandar la App Review: Meta abre esos enlaces.
 

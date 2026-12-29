@@ -180,7 +180,7 @@ export default function PrivacidadPage() {
               <a href="mailto:contacto@vectium.cl" className="text-site-accent hover:underline">
                 contacto@vectium.cl
               </a>
-              . Responderemos tu solicitud en un plazo máximo de 10 días hábiles.
+              . Responderemos tu solicitud en un plazo máximo de 2 días hábiles.
             </p>
           </section>
 

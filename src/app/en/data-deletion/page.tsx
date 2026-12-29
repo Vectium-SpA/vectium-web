@@ -20,7 +20,7 @@ const bloques: Bloque[] = [
   ] },
   { p: "We may ask you to confirm that the number or email is yours, so that we do not delete someone else's data. You do not need to give a reason and it is free of charge." },
   { h2: "2. Time frame" },
-  { p: "We answer within a maximum of **10 business days** and let you know when the deletion is done." },
+  { p: "We answer within a maximum of **2 business days** and let you know when the deletion is done." },
   { h2: "3. What is deleted" },
   { ul: [
     "**A business's WhatsApp**: your number, your name, the messages, and the address and location stored in the conversation. The business is the controller of that data, so we inform it of your request; you can also ask it directly",

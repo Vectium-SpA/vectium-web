@@ -20,7 +20,7 @@ const bloques: Bloque[] = [
   ] },
   { p: "Podemos pedirte que confirmes que el número o el correo es tuyo, para no eliminar los datos de otra persona. No necesitas dar un motivo y no tiene costo." },
   { h2: "2. Plazo" },
-  { p: "Respondemos en un máximo de **10 días hábiles** y te avisamos cuando la eliminación esté hecha." },
+  { p: "Respondemos en un máximo de **2 días hábiles** y te avisamos cuando la eliminación esté hecha." },
   { h2: "3. Qué se elimina" },
   { ul: [
     "**WhatsApp de un negocio**: tu número, tu nombre, los mensajes, y la dirección y la ubicación guardadas en la conversación. El negocio es el responsable de esos datos, así que le informamos de tu solicitud; también puedes pedírselo directamente",
