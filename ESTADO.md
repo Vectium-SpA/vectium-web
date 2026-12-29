@@ -7,6 +7,28 @@
 > 🔴 **El repo es PÚBLICO y está en producción con usuarios reales.** Aquí no van valores de claves, solo
 > nombres y dónde vive cada una.
 
+## 0. WhatsApp: Vectium como Tech Provider de Meta (en curso, 2026-12-28)
+
+Objetivo: que Vectium pueda conectar el WhatsApp de cualquier cliente. Rama `claude/whatsapp-tech-provider`, sin publicar.
+
+**Qué pide Meta hoy** (documentación leída el 28-12-2026): portafolio comercial **verificado** → app con el caso de uso
+WhatsApp conectada a ese portafolio, con ícono, política de privacidad y categoría → **App Review** con acceso avanzado a
+`whatsapp_business_messaging` y `whatsapp_business_management`: por cada permiso, una descripción escrita y un video
+propio. La Access Verification se retira ([blog de Meta, 09-10-2026](https://developers.facebook.com/blog/post/2026/10/09/retiring-access-verification-for-tech-provider-apps/)).
+
+| Tramo | Estado |
+|---|---|
+| Mirar portafolios, Centro de seguridad y app de prueba | ⏸ Chrome pide iniciar sesión en business.facebook.com; lo hace Andrés |
+| Comparar datos | Web y documentos calzan (nombre, RUT, domicilio). Falta el lado de Meta. El teléfono solo está en la web: no aparece en lo revisado de la carpeta tributaria ni del estatuto |
+| Privacidad, términos y `/eliminacion-de-datos` (español e inglés) | ✅ En la rama; falta la revisión y el OK de Andrés para publicar |
+| Verificación del negocio, app y App Review | Pendiente. La app de prueba existente no se toca |
+
+- La rama corrige además un error publicado: la privacidad decía que la Ley 21.719 regía desde el 01-12-2026; rige desde
+  el 15-10-2027 (Ley 21.855).
+- Antes de publicar: la página promete borrar los datos en 10 días hábiles. Hoy sería un borrado a mano; el asistente debe
+  poder borrar el chat completo (teléfono, nombre, dirección y ubicación), no solo los mensajes.
+- Publicar estas páginas **antes** de mandar la App Review: Meta abre esos enlaces.
+
 ## 1. Dónde quedó
 
 - `main` = `42f9cff` «Pasa el sitio a la marca oficial de Vectium (#21)», publicado el 2026-11-11 y

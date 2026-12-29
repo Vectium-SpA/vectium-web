@@ -564,7 +564,8 @@ export const sitio: Diccionario = {
   "El mensaje debe tener al menos 10 caracteres": "The message must be at least 10 characters long",
 
   // Encabezados de /privacidad y /terminos (el texto en inglés está en app/en)
-  "ÚLTIMA ACTUALIZACIÓN: FEBRERO 2026": "LAST UPDATED: FEBRUARY 2026",
+  "ÚLTIMA ACTUALIZACIÓN: DICIEMBRE 2026": "LAST UPDATED: DECEMBER 2026",
+  "Cómo pedir que eliminemos los datos personales que tratamos en nuestros servicios.": "How to ask us to delete the personal data we process in our services.",
   "En Vectium SpA nos comprometemos a proteger tu privacidad y manejar tus datos personales de manera responsable.": "At Vectium SpA we are committed to protecting your privacy and handling your personal data responsibly.",
   "Condiciones que rigen el uso de nuestros servicios digitales, sitio web y aplicaciones.": "Conditions governing the use of our digital services, website and applications.",
 

@@ -12,6 +12,7 @@ export const marco: Diccionario = {
   "Preguntas Frecuentes": "FAQ",
   "Política de Privacidad": "Privacy policy",
   "Términos de Uso": "Terms of use",
+  "Eliminación de Datos": "Data deletion",
   "Vectium, inicio": "Vectium, home",
   "Abrir o cerrar el menú": "Toggle menu",
   "Cambiar a tema claro": "Switch to light theme",

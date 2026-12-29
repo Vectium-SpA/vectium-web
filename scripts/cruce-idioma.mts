@@ -14,7 +14,7 @@ import ts from 'typescript';
 const DICS = { marco: 'src/lib/idioma/en/marco.ts', sitio: 'src/lib/idioma/en/sitio.ts', diagnostico: 'src/lib/idioma/en/diagnostico.ts' };
 const PROPS = new Set(['title', 'description', 'label', 'titulo', 'texto', 'nombre', 'cap', 'alt', 'subtitle', 'q', 'a', 'bajada', 'status', 'ayuda', 'descripcion', 'queResuelve', 'cta', 'ley', 't', 'd', 'n', 'l', 'v', 'txt', 'plazo', 'plan', 'precio', 'year', 'location']);
 const LISTAS = new Set(['items', 'features', 'tags', 'incluye']);
-const TITULARES = new Set(['PageHero', 'SectionHeading', 'DiagnosticoCTA']);
+const TITULARES = new Set(['PageHero', 'SectionHeading', 'DiagnosticoCTA', 'DocumentoLegal']);
 const ATRIBUTOS = new Set(['badge', 'title', 'titleAccent', 'subtitle', 'description', 'eyebrow', 'titulo', 'texto']);
 // Datos que se ven en el sitio pero viven en archivos sin t().
 const DATOS = ['src/app/data/projects.ts', 'src/app/faq/preguntas.ts', 'src/lib/diagnostico/datos.ts', 'src/lib/validations/contact.ts', 'src/styles/theme.ts'];

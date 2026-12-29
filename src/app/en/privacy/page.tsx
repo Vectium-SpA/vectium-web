@@ -12,7 +12,7 @@ export const metadata = metadatosEn(
 const bloques: Bloque[] = [
   { aviso: [{ p: "This translation is provided for convenience. If there is any difference, the [Spanish version](/privacidad) prevails." }] },
   { h2: "1. Introduction" },
-  { p: "Vectium SpA (hereinafter, “Vectium”, “we” or “the company”), Chilean tax ID (RUT) 78.312.836-5, with its registered address at El Trovador 4280, Office 307, Las Condes, Santiago Metropolitan Region, Chile, is the controller of your personal data, respects your privacy and is committed to protecting it. This Privacy Policy explains how we collect, use, store and protect your information in accordance with Chilean Law No. 19.628 on the Protection of Private Life and, from December 1, 2026, with Law No. 21.719, which replaces it." },
+  { p: "Vectium SpA (hereinafter, “Vectium”, “we” or “the company”), Chilean tax ID (RUT) 78.312.836-5, with its registered address at El Trovador 4280, Office 307, Las Condes, Santiago Metropolitan Region, Chile, is the controller of your personal data, respects your privacy and is committed to protecting it. This Privacy Policy explains how we collect, use, store and protect your information in accordance with Chilean Law No. 19.628 on the Protection of Private Life and its amendments, including Law No. 21.719 from its entry into force on October 15, 2027." },
   { h2: "2. Data we collect" },
   { h3: "2.1. Contact information" },
   { p: "Through our contact form and web services, we collect:" },
@@ -42,9 +42,18 @@ const bloques: Bloque[] = [
   { p: "You can set your browser to reject cookies, although this may affect how the site works." },
   { h2: "7. Minors" },
   { p: "Our services are intended for people over 18. If you are a minor, you must have the consent of your parents or legal guardians to use our services. Farmateca is an educational tool that must be used under professional supervision." },
-  { h2: "8. Changes to this policy" },
+  { h2: "8. WhatsApp service for businesses" },
+  { p: "Vectium offers businesses a service to assist their customers over WhatsApp, connected to Meta's WhatsApp Business platform. When you write to the WhatsApp number of a business that uses this service, **that business is the controller of your data** and Vectium processes it on its behalf, following its instructions." },
+  { p: "Data we process in this service:" },
+  { ul: ["Your phone number and your WhatsApp profile name", "The content of the messages you exchange with the business", "The data you provide for your order or request: products, name, address and location, if you share it", "Message status (sent, delivered, read)", "From the business: its WhatsApp Business account identifiers, phone number, templates and the access permissions it grants us"] },
+  { p: "We use it only to provide the service to the business: answering inquiries, recording orders or requests, sending related notices and maintaining security. Some replies may come from an automated assistant that uses artificial intelligence; you can always ask to speak with a person." },
+  { p: "It is received by the business you write to, Meta (which operates WhatsApp) and the providers that run the service: Supabase (database), Vercel (hosting) and Anthropic (artificial intelligence). Some of them are outside Chile. **We do not sell this data or use it for our own advertising.**" },
+  { p: "Please do not send sensitive data that is not needed for your request through this channel. We keep the data for as long as needed to provide the service to the business or to comply with legal obligations; it is then deleted." },
+  { h2: "9. Deletion of your data" },
+  { p: "You can ask us to delete your data, including data from the WhatsApp service, by writing to [contacto@vectium.cl](mailto:contacto@vectium.cl). The steps, time frames and what is deleted are described in [Data deletion](/en/data-deletion)." },
+  { h2: "10. Changes to this policy" },
   { p: "We may update this Privacy Policy from time to time. Changes will be published on this page with the “Last updated” date at the top of the document. We recommend reviewing it periodically. Continued use of our services after the changes constitutes your acceptance of the updated policy." },
-  { h2: "9. Contact" },
+  { h2: "11. Contact" },
   { p: "If you have questions about this Privacy Policy or wish to exercise your rights, contact us:" },
   { ficha: ["**Vectium SpA**", "RUT: 78.312.836-5", "Email: [contacto@vectium.cl](mailto:contacto@vectium.cl)", "Address: El Trovador 4280, Office 307, Las Condes, Santiago Metropolitan Region, Chile"] },
 ];
@@ -52,7 +61,7 @@ const bloques: Bloque[] = [
 export default function Page() {
   return (
     <DocumentoLegal
-      badge="ÚLTIMA ACTUALIZACIÓN: FEBRERO 2026"
+      badge="ÚLTIMA ACTUALIZACIÓN: DICIEMBRE 2026"
       title="Política de Privacidad"
       description="En Vectium SpA nos comprometemos a proteger tu privacidad y manejar tus datos personales de manera responsable."
       bloques={bloques}

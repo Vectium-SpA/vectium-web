@@ -24,6 +24,7 @@ export const RUTAS = {
   "/faq": "/en/faq",
   "/privacidad": "/en/privacy",
   "/terminos": "/en/terms",
+  "/eliminacion-de-datos": "/en/data-deletion",
 } as const;
 
 export type RutaEs = keyof typeof RUTAS;

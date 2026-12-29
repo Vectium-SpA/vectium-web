@@ -21,6 +21,7 @@ const footerLinks = [
   { label: "Preguntas Frecuentes", href: "/faq" },
   { label: "Política de Privacidad", href: "/privacidad" },
   { label: "Términos de Uso", href: "/terminos" },
+  { label: "Eliminación de Datos", href: "/eliminacion-de-datos" },
 ];
 
 export function Footer() {

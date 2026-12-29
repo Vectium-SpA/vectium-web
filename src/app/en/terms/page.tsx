@@ -20,6 +20,8 @@ const bloques: Bloque[] = [
   { ul: ["Custom software development for companies and organizations", "Design and development of responsive websites", "Native and hybrid mobile applications (Android, iOS)", "Business systems and cloud solutions"] },
   { h3: "2.2. Farmateca" },
   { p: "Farmateca is a drug reference application that provides reference information on medicines and pharmacological compounds available in Chile. **The information provided is exclusively educational and does NOT replace consulting health professionals.** You must always verify the information with official sources such as Chile's Public Health Institute (ISP)." },
+  { h3: "2.3. WhatsApp for businesses" },
+  { p: "We connect a business's WhatsApp to customer service and ordering systems through Meta's WhatsApp Business platform. The business owns its account and phone number, is responsible for the content it sends and must comply with the WhatsApp Business terms and policies, including messaging only people who agreed to receive its messages. Data processing is described in the [Privacy Policy](/en/privacy). WhatsApp is a Meta service; Vectium does not control its availability." },
   { h2: "3. Permitted use" },
   { p: "By using our services, you undertake to:" },
   { ul: ["Use the services for legal and legitimate purposes", "Provide truthful and up-to-date information when contacting us", "Respect the intellectual property rights of Vectium and third parties", "Not attempt to access unauthorized systems or data", "Not use scraping techniques, bots or automated tools without authorization", "In Farmateca: use the information only for professional or educational reference"] },
@@ -54,7 +56,7 @@ const bloques: Bloque[] = [
   { p: "These Terms of Use are governed by the laws of the Republic of Chile. Any dispute arising in connection with these terms will be resolved exclusively by the ordinary courts of justice of Santiago, Chile, with the parties waiving any other forum or jurisdiction to which they may be entitled." },
   { h2: "10. Contact" },
   { p: "If you have questions about these Terms of Use, you can contact us:" },
-  { ficha: ["**Vectium SpA**", "Email: [contacto@vectium.cl](mailto:contacto@vectium.cl)", "Website: https://vectium.cl", "Address: Chile"] },
+  { ficha: ["**Vectium SpA**", "Email: [contacto@vectium.cl](mailto:contacto@vectium.cl)", "Website: https://vectium.cl", "Address: El Trovador 4280, Office 307, Las Condes, Santiago Metropolitan Region, Chile"] },
   { h2: "11. Severability" },
   { p: "If any provision of these Terms of Use is declared invalid or unenforceable by a competent court, that provision will be modified to the extent necessary to make it valid and enforceable, or removed if it cannot be modified. The remaining provisions will remain in full force and effect." },
 ];
@@ -62,7 +64,7 @@ const bloques: Bloque[] = [
 export default function Page() {
   return (
     <DocumentoLegal
-      badge="ÚLTIMA ACTUALIZACIÓN: FEBRERO 2026"
+      badge="ÚLTIMA ACTUALIZACIÓN: DICIEMBRE 2026"
       title="Términos de Uso"
       description="Condiciones que rigen el uso de nuestros servicios digitales, sitio web y aplicaciones."
       bloques={bloques}

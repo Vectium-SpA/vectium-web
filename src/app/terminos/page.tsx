@@ -13,7 +13,7 @@ export default function TerminosPage() {
   return (
     <div className="min-h-screen bg-site-bg">
       <PageHero
-        badge="ÚLTIMA ACTUALIZACIÓN: FEBRERO 2026"
+        badge="ÚLTIMA ACTUALIZACIÓN: DICIEMBRE 2026"
         title="Términos de Uso"
         description="Condiciones que rigen el uso de nuestros servicios digitales, sitio web y aplicaciones."
       />
@@ -70,6 +70,21 @@ export default function TerminosPage() {
               proporcionada es exclusivamente educativa y NO reemplaza la consulta con profesionales de
               la salud.</strong> Siempre debes verificar la información con fuentes oficiales como el
               Instituto de Salud Pública (ISP) de Chile.
+            </p>
+
+            <h3 className="text-xl font-semibold text-site-ink mb-3 mt-6">
+              2.3. WhatsApp para Empresas
+            </h3>
+            <p className="text-lg text-site-ink leading-relaxed">
+              Conectamos el WhatsApp de un negocio con sistemas de atención y pedidos mediante la plataforma
+              WhatsApp Business de Meta. El negocio es titular de su cuenta y de su número, responde por el
+              contenido que envía y debe cumplir las condiciones y políticas de WhatsApp Business, incluida la
+              de escribir solo a personas que aceptaron recibir sus mensajes. El tratamiento de los datos se
+              describe en la{" "}
+              <a href="/privacidad" className="text-site-accent hover:underline font-semibold">
+                Política de Privacidad
+              </a>
+              . WhatsApp es un servicio de Meta; Vectium no controla su disponibilidad.
             </p>
           </section>
 
@@ -256,7 +271,7 @@ export default function TerminosPage() {
                 </a>
               </p>
               <p className="text-lg text-site-ink">Sitio web: https://vectium.cl</p>
-              <p className="text-lg text-site-ink">Domicilio: Chile</p>
+              <p className="text-lg text-site-ink">Domicilio: El Trovador 4280, Oficina 307, Las Condes, Región Metropolitana, Chile</p>
             </div>
           </section>
 
