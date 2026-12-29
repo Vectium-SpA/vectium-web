@@ -3,14 +3,14 @@ import type { Bilingue } from './textos/tipos';
 /**
  * Único lugar donde se decide cómo se nombran los equipos.
  *
- * 'marcas' es lo que muestra el borrador aprobado. 'neutro' cambia el título de Inicio a
- * «computador, tablet y celular». Es una decisión de Andrés, antes de publicar.
+ * Andrés eligió 'neutro' el 29-12-2026: el título de Inicio dice «computador, tablet y celular»,
+ * sin marcas ajenas. 'marcas' es el título del borrador (Mac, iPad y iPhone).
  *
  * La forma de los equipos (proporciones, bordes) también se toca acá: `FORMA` la leen la
  * escena 3D de Inicio y los equipos de Clientes. Lo único que no sale de este archivo es la
  * isla negra del celular, que viene grabada en `public/sitio/video/trio.mp4`.
  */
-export const NOMBRES: 'marcas' | 'neutro' = 'marcas';
+export const NOMBRES: 'marcas' | 'neutro' = 'neutro';
 
 const TITULOS: Record<'marcas' | 'neutro', Bilingue<string>> = {
   marcas: { es: 'En el Mac, en el iPad y en el iPhone.', en: 'On the Mac, the iPad and the iPhone.' },
