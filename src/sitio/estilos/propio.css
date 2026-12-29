@@ -321,3 +321,12 @@
     background-position: 53% 0;
   }
 }
+
+/* La única regla sobre <body>: Safari pinta con su color la zona de la hora y el rebote del scroll.
+   Exige que `.vx` esté adentro, así que en Farmateca no calza nunca. */
+body:has(> .vx) {
+  background: #07090d;
+}
+[data-theme='light'] body:has(> .vx) {
+  background: #d3deef;
+}
