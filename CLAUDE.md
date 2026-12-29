@@ -62,7 +62,10 @@ los descarga. `(sitio)` no aparece en la dirección.
 - Las cuatro páginas llevan los dos idiomas juntos en `textos/*.ts` y reciben `idioma`. No usan `t()`.
 - `equipos.ts`: cómo se nombran y miden los equipos. `mundos.ts`: colores y paneles de los tres clientes.
 - Paso entre páginas con el triángulo: `marco/paso.ts` (View Transitions).
-- Los paneles que se ven llevan **datos de ejemplo**. Nunca subir datos ni capturas de paneles de clientes.
+- **El panel de cada cliente por dentro** (`paneles/`): `kiuw.json`, `mhj.json` y `yoyos.json` tienen las láminas con su texto en los dos
+  idiomas; las imágenes van en `public/sitio/paneles/<cliente>/`. `Recorrido.tsx` es el visor y `abrir.ts` lo abre desde cualquier parte.
+  Las ocho pestañas de la tablet salen de `tabs` en `mundos.ts`. `cruce-idioma.mts` revisa textos, imágenes y pestañas.
+- Esas capturas llevan **solo datos inventados** y salen de copias sin conexión. Nunca subir una captura del panel real de un cliente.
 - Para comparar antes y después: `scripts/revision/medir.py` y `comparar.py` (Playwright en `~/.venvs/cariola`).
 
 ## Español e inglés

@@ -636,9 +636,6 @@
     font-size: 14px;
     line-height: 1.35;
   }
-  .vx:where([data-pag='clientes']) .carta.ficha.dere .p {
-    display: none;
-  }
   .vx:where([data-pag='clientes']) .ficha h2 {
     font-size: calc(19px * var(--ajt));
   }
@@ -782,4 +779,10 @@
 .vx[data-lectura] .mods.tabs button {
   opacity: 1;
   transform: none;
+}
+/* en el teléfono, la tablet y sus ocho pestañas necesitan todo el alto */
+@media (max-width: 760px) and (max-height: 830px) {
+  .vx:where([data-pag='clientes']) .carta.ficha.dere .p {
+    display: none;
+  }
 }

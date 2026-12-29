@@ -229,14 +229,18 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
     if (f > 2.6 && !abanico.childElementCount) cargarHojas();
     abanico.style.visibility = qh > 0.004 ? 'visible' : 'hidden';
     if (qh > 0.004) {
-      const alto = mv ? H * 0.34 : Math.min(H * 0.6, W * 0.36);
+      const hojas = [...abanico.children] as HTMLImageElement[];
+      // las hojas pueden venir paradas o acostadas: el abanico entero cabe siempre en su lado
+      const forma = Math.max(0.7, ...hojas.map((n) => (n.naturalWidth || 7) / (n.naturalHeight || 10)));
+      const abierto = forma > 1 ? 0.3 : mv ? 0.34 : 0.46;
+      const alto = Math.min(H * (mv ? 0.34 : 0.56), (W * (mv ? 0.98 : 0.52)) / (forma + 2 * abierto + 0.15));
       abanico.style.height = alto + 'px';
       abanico.style.opacity = S(0, 0.8, qh).toFixed(3);
-      abanico.style.transform = `translate3d(${((mv ? 0 : 0.2) * W).toFixed(1)}px,${((mv ? -0.17 : -0.02) * H).toFixed(1)}px,${((1 - qh) * (f > 4.1 ? 380 : -900)).toFixed(1)}px) rotateY(${(z.mx * 5 - 6).toFixed(2)}deg)`;
-      ([...abanico.children] as HTMLElement[]).forEach((n, i) => {
+      abanico.style.transform = `translate3d(${((mv ? 0 : 0.18) * W).toFixed(1)}px,${((mv ? -0.17 : -0.02) * H).toFixed(1)}px,${((1 - qh) * (f > 4.1 ? 380 : -900)).toFixed(1)}px) rotateY(${(z.mx * 5 - 6).toFixed(2)}deg)`;
+      hojas.forEach((n, i) => {
         const k = i - 1;
         const abre = S(0.2, 1, qh);
-        n.style.transform = `translate(-50%, -50%) translate3d(${(k * abre * alto * (mv ? 0.36 : 0.5)).toFixed(1)}px,${(Math.abs(k) * abre * alto * 0.05 + pes * Math.sin(z.t * 0.8 + i) * 5).toFixed(1)}px,${i === 1 ? 60 : 0}px) rotate(${(k * abre * 8).toFixed(2)}deg)`;
+        n.style.transform = `translate(-50%, -50%) translate3d(${(k * abre * alto * abierto).toFixed(1)}px,${(Math.abs(k) * abre * alto * 0.05 + pes * Math.sin(z.t * 0.8 + i) * 5).toFixed(1)}px,${i === 1 ? 60 : 0}px) rotate(${(k * abre * 8).toFixed(2)}deg)`;
       });
     }
     equipos.forEach((n, i) => {

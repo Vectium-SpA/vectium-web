@@ -51,7 +51,7 @@ export function PaginaClientes({ idioma }: { idioma: Idioma }) {
   const destacadas = (k: Mundo) =>
     Object.entries(MUNDOS[k].tabs).map(([id, icono]) => ({ icono, vista: vistas[k].find((v) => v.id === id)! }));
   const hojas = (k: Mundo) =>
-    [...vistas[k].filter((v) => v.forma === 'guia').slice(0, 2), ...vistas[k].filter((v) => v.forma === 'papel').slice(0, 1)]
+    [...vistas[k].filter((v) => v.forma === 'guia').slice(0, 2), ...vistas[k].filter((v) => v.forma === 'papel').slice(-1)]
       .map((v) => v.src)
       .join('|');
 
@@ -143,7 +143,7 @@ export function PaginaClientes({ idioma }: { idioma: Idioma }) {
                 </BotonRecorrido>
               </div>
               <p className="nota">
-                {t.pantallas.replace('{n}', String(vistas[k].length))}. {t.ej}
+                {t.pantallas.replace('{n}', String(vistas[k].filter((v) => v.forma === 'pc' || v.forma === 'cel').length))}. {t.ej}
               </p>
             </>
           )}

@@ -29,8 +29,18 @@
 - Chrome bajaba la animación a 30 cuadros por culpa de los videos: corregido en Inicio y Clientes, medido a 60.
 - Rehechos el bloque del QR en celular, los textos del pie (con el logo de fondo) y la FAQ. Falta su visto bueno.
 
+- El fondo se funde con las barras del teléfono; en Inicio se entra a cada cliente tocando su pantalla o el botón de la tarjeta.
+
+## Los paneles por dentro (29-12)
+- En Clientes, la tablet recorre ocho pestañas reales y «Ver el panel completo» abre un visor con todo: Kiuw 41 láminas, Yoyo's 42 y
+  Huerto y Jardín 34 (computador, celular, lo que imprime y hojas de sus guías). Tramo nuevo: «Y les enseñamos a usarlo».
+- **Todo con datos inventados**, de copias de cada sistema sin conexión a sus bases. Se rehacen con lo que está en
+  `_entrada.local.paneles/` de la carpeta principal (fuera de git): capturadores, datos, textos y `pone.py`, que arma imágenes y JSON.
+- Las imágenes están solo en español; los textos que las explican, en los dos idiomas.
+- Probado en la vista previa, no en el Mac (tope de 16 GB): abrir la rama en Vercel y correr `_entrada.local.paneles/pruebas/`.
+
 ## Falta para publicar (parte 9)
-1. **Andrés:** visto bueno de esos ajustes en su teléfono.
+1. **Andrés:** visto bueno de los ajustes y de los paneles en su teléfono.
 2. ✅ **Equipos, resuelto el 29-12:** el título dice «computador, tablet y celular» (`NOMBRES` en `src/sitio/equipos.ts`) y el celular ya
    no lleva la isla negra del iPhone (video grabado de nuevo con `scripts/revision/grabar_equipos.py`).
 3. ✅ **Permiso de los tres clientes:** Andrés confirmó el 29-12 que autorizan mostrar todo, salvo información real.
@@ -40,7 +50,6 @@
 ## Después de publicar
 - Pasar las redirecciones a permanentes cuando lleve un tiempo estable (`next.config.js`).
 - El pie nuevo no enlaza la FAQ ni el boletín, como en el borrador: la FAQ queda en el mapa del sitio y el boletín, sin formulario.
-- Los paneles de ejemplo están en español también en la versión en inglés, igual que en el borrador.
 
 ## Otros pendientes
 - **WhatsApp, Vectium como Tech Provider de Meta:** privacidad, términos y `/eliminacion-de-datos` publicados. Falta que Andrés suba los
