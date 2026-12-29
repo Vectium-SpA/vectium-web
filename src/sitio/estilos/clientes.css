@@ -690,3 +690,96 @@
     bottom: 9px;
   }
 }
+/* pestañas del panel: tocar una la muestra en la tablet */
+.vx .mods.tabs button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 56px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 19px;
+  font-size: 16px;
+  font-weight: 580;
+  line-height: 1.15;
+  text-align: left;
+  background: var(--cam);
+  box-shadow: inset 0 0 0 1px var(--lin);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s, transform 0.7s var(--ease), background 0.3s, box-shadow 0.3s;
+  transition-delay: calc(var(--i) * 60ms + 0.15s), calc(var(--i) * 60ms + 0.15s), 0s, 0s;
+}
+.vx .viva .mods.tabs button {
+  opacity: 1;
+  transform: none;
+}
+.vx .mods.tabs [aria-pressed='true'] {
+  background: color-mix(in srgb, var(--ac) 24%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--ac);
+}
+.vx[data-comp] .carta.ficha .fila {
+  margin-top: 18px;
+  justify-content: flex-start;
+}
+.vx .ficha .fila .bt {
+  height: 50px;
+  padding-left: 20px;
+  font-size: 15.5px;
+}
+.vx .ficha .fila .fl {
+  width: 36px;
+  height: 36px;
+}
+.vx:where([data-pag='clientes']) .eq-pad .marco {
+  aspect-ratio: 1.56;
+}
+.vx .eqw.toca,
+.vx .abanico {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.vx .abanico {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  transform-style: preserve-3d;
+  visibility: hidden;
+}
+.vx .abanico img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.8);
+}
+@media (max-width: 760px) {
+  .vx .mods.tabs button {
+    min-height: 40px;
+    padding: 4px 7px 4px 4px;
+    border-radius: 14px;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+  .vx[data-comp] .carta.ficha .fila {
+    margin-top: 11px;
+    gap: 8px;
+  }
+  .vx .ficha .fila .bt {
+    height: 44px;
+    padding: 0 6px 0 16px;
+    font-size: 14.5px;
+  }
+  .vx .ficha .fila .fl {
+    width: 32px;
+    height: 32px;
+  }
+}
+.vx[data-lectura] .mods.tabs button {
+  opacity: 1;
+  transform: none;
+}

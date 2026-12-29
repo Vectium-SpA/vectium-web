@@ -704,6 +704,26 @@ const equipo = (tipo, v, rub, piel) => {
     }
     return video;
   };
+  /** Muestra una captura del panel, con un fundido desde la anterior. */
+  e.foto = (src) => {
+    if (e._foto === src) return;
+    e._foto = src;
+    const n = new Image();
+    n.alt = '';
+    n.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0';
+    n.src = src;
+    const lista = () => {
+      if (e._foto !== src) return;
+      const antes = [...pan.children];
+      pan.append(n);
+      ap = null;
+      n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' }).finished.then(
+        () => antes.forEach((x) => x.remove()),
+        () => {},
+      );
+    };
+    n.decode().then(lista, lista);
+  };
   /** Copia el cuadro actual del video, si cambió. */
   e.copia = () => {
     if (!video || video.readyState < 2 || video.currentTime === hora) return;

@@ -1,5 +1,6 @@
 // Subconjunto del paquete vectium-icons (dibujos propios de Vectium).
 export const TRAZOS = {
+  cerrar: '<path pathLength="1" d="M6 6l12 12"/><path pathLength="1" d="M18 6 6 18"/>',
   chat: '<path pathLength="1" d="M20.5 12.5a7.4 7.4 0 0 1-7.4 7.4H8.4L4 22.2l1.1-3.9a7.4 7.4 0 0 1 8-13.2 7.4 7.4 0 0 1 7.4 7.4Z"/>',
   'arrow-right': '<path pathLength="1" d="M4 12h16"/><path pathLength="1" d="M14 6l6 6-6 6"/>',
   database:

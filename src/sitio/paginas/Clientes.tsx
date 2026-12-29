@@ -5,12 +5,16 @@ import { ir } from '@/sitio/direcciones';
 import { ORDEN, MUNDOS, type Mundo } from '@/sitio/mundos';
 import { Animacion } from '@/sitio/motor/Animacion';
 import { Boton, Icono, Palabras, Titular } from '@/sitio/piezas/basicas';
+import { BotonRecorrido } from '@/sitio/paneles/BotonRecorrido';
+import { Recorrido } from '@/sitio/paneles/Recorrido';
+import { vistasDe } from '@/sitio/paneles';
 import { Pelicula, type Tramo } from '@/sitio/piezas/Pelicula';
 import type { NombreIcono } from '@/sitio/piezas/trazos';
 import { clientes } from '@/sitio/textos/clientes';
 import { comun } from '@/sitio/textos/comun';
 import '@/sitio/estilos/paneles.css';
 import '@/sitio/estilos/clientes.css';
+import '@/sitio/estilos/recorrido.css';
 
 const img = (nombre: string) => `/sitio/img/${nombre}.webp`;
 
@@ -42,6 +46,14 @@ export function PaginaClientes({ idioma }: { idioma: Idioma }) {
   const t = clientes[idioma];
   const c = comun[idioma];
   const a = ir(idioma);
+  const vistas = Object.fromEntries(ORDEN.map((k) => [k, vistasDe(k, idioma)])) as Record<Mundo, ReturnType<typeof vistasDe>>;
+  // las ocho pestañas que se pueden tocar sin salir de la página
+  const destacadas = (k: Mundo) =>
+    Object.entries(MUNDOS[k].tabs).map(([id, icono]) => ({ icono, vista: vistas[k].find((v) => v.id === id)! }));
+  const hojas = (k: Mundo) =>
+    [...vistas[k].filter((v) => v.forma === 'guia').slice(0, 2), ...vistas[k].filter((v) => v.forma === 'papel').slice(0, 1)]
+      .map((v) => v.src)
+      .join('|');
 
   const tramos: Tramo[] = [
     {
@@ -105,8 +117,34 @@ export function PaginaClientes({ idioma }: { idioma: Idioma }) {
           {(k) => (
             <>
               <Titular t={t.mundos[k].s[0]} p={t.mundos[k].s[1]} />
-              <Modulos nombres={t.mundos[k].m} iconos={MUNDOS[k].ic} />
-              <p className="nota">{t.ej}</p>
+              <div className="mods tabs">
+                {destacadas(k).map(({ icono, vista }, i) => (
+                  <button
+                    key={vista.id}
+                    type="button"
+                    data-vista={vista.id}
+                    data-src={vista.src}
+                    aria-pressed={!i}
+                    style={{ '--i': i } as CSSProperties}
+                  >
+                    <i className="ico">
+                      <Icono n={icono} />
+                    </i>
+                    {vista.t}
+                  </button>
+                ))}
+              </div>
+              <div className="fila">
+                <BotonRecorrido mundo={k} clase="bt lleno">
+                  <span>{t.panel}</span>
+                  <b className="fl">
+                    <Icono n="arrow-right" />
+                  </b>
+                </BotonRecorrido>
+              </div>
+              <p className="nota">
+                {t.pantallas.replace('{n}', String(vistas[k].length))}. {t.ej}
+              </p>
             </>
           )}
         </PorMundo>
@@ -123,6 +161,34 @@ export function PaginaClientes({ idioma }: { idioma: Idioma }) {
               <Titular t={t.mundos[k].c[0]} p={t.mundos[k].c[1]} />
               <Modulos nombres={t.mundos[k].p} iconos={MUNDOS[k].pi} />
             </>
+          )}
+        </PorMundo>
+      ),
+    },
+    {
+      id: 'guias',
+      clase: 'ficha',
+      vh: 150,
+      contenido: (
+        <PorMundo>
+          {(k) => (
+            <div data-hojas={hojas(k)}>
+              <Titular t={t.g[0]} p={t.g[1]} />
+              <div className="fila">
+                <BotonRecorrido mundo={k} en="guia" clase="bt lleno">
+                  <span>{t.guias}</span>
+                  <b className="fl">
+                    <Icono n="graduation" />
+                  </b>
+                </BotonRecorrido>
+                <BotonRecorrido mundo={k} en="papel" clase="bt v2">
+                  <span>{t.impresos}</span>
+                  <b className="fl">
+                    <Icono n="print" />
+                  </b>
+                </BotonRecorrido>
+              </div>
+            </div>
           )}
         </PorMundo>
       ),
@@ -198,6 +264,7 @@ export function PaginaClientes({ idioma }: { idioma: Idioma }) {
           </button>
         ))}
       </div>
+      <Recorrido vistas={vistas} textos={t.recorrido} />
       <Animacion pagina="clientes" idioma={idioma} />
     </>
   );

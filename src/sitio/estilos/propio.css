@@ -484,3 +484,8 @@ body:has(> .vx[data-pag='apoyo']) {
     line-height: 24px;
   }
 }
+
+/* el espacio de scroll no tapa lo que se puede tocar en la escena */
+.vx .espacios {
+  pointer-events: none;
+}

@@ -6,8 +6,6 @@ export type Mundo = (typeof ORDEN)[number];
 
 interface DatosMundo {
   n: string;
-  /** Panel que se ve en la tablet (motor/paneles.js), siempre con datos de ejemplo. */
-  app: string;
   /** Fondo y cuadrícula detrás del logo. */
   lb: string;
   gl: string;
@@ -17,14 +15,14 @@ interface DatosMundo {
   dia: string[];
   ac: [string, string];
   k: string;
-  ic: NombreIcono[];
+  /** Pestañas del panel que se pueden tocar en la página: `id` de `paneles/<mundo>.json` y su ícono. */
+  tabs: Record<string, NombreIcono>;
   pi: NombreIcono[];
 }
 
 export const MUNDOS: Record<Mundo, DatosMundo> = {
   kiuw: {
     n: 'Kiuw',
-    app: 'cocina',
     lb: '#faf6ee',
     gl: 'rgba(17,16,14,.10)',
     cols: ['#11100e', '#26231f', '#f2b630', '#ffd46e', '#ef5a41', '#7fc46a'],
@@ -32,12 +30,11 @@ export const MUNDOS: Record<Mundo, DatosMundo> = {
     dia: ['#f3ead6', '#f5cf72', '#f3b49c', '#ffffff'],
     ac: ['#f2b630', '#8a5a00'],
     k: '#f2b630',
-    ic: ['coin', 'table', 'receipt', 'bell', 'truck', 'list', 'database', 'chart-bar'],
+    tabs: { inicio: 'home', caja: 'coin', pedidos: 'receipt', cocina: 'bell', stock: 'package', compras: 'truck', reportes: 'chart-bar', equipo: 'users' },
     pi: ['list', 'spark', 'pin', 'translate'],
   },
   mhj: {
     n: 'Mercado Huerto y Jardín',
-    app: 'cajaPad',
     lb: '#faf5e4',
     gl: 'rgba(49,74,51,.12)',
     cols: ['#314a33', '#5b7f59', '#dce6d3', '#a46e50', '#dd5f14', '#faf5e4'],
@@ -45,12 +42,11 @@ export const MUNDOS: Record<Mundo, DatosMundo> = {
     dia: ['#efe9d2', '#a9c98f', '#f0b98a', '#ffffff'],
     ac: ['#a6cc8e', '#3b6b34'],
     k: '#b9dc8f',
-    ic: ['coin', 'package', 'tag', 'file-text', 'calendar', 'cart', 'users', 'chart-line'],
+    tabs: { inicio: 'home', caja: 'coin', pedidos: 'receipt', cocina: 'bell', stock: 'package', compras: 'truck', reportes: 'chart-bar', equipo: 'users' },
     pi: ['box', 'list', 'calendar', 'pin'],
   },
   yoyos: {
     n: "Yoyo's Pizza",
-    app: 'mesas',
     lb: '#2a1238',
     gl: 'rgba(255,255,255,.08)',
     cols: ['#be1622', '#ffcc03', '#ff7a3d', '#ff2e88', '#2bd4ff', '#2a1238'],
@@ -58,7 +54,7 @@ export const MUNDOS: Record<Mundo, DatosMundo> = {
     dia: ['#fbe9d2', '#ffcf5a', '#ff9d9d', '#ffffff'],
     ac: ['#ffcc03', '#a8101b'],
     k: '#ffcc03',
-    ic: ['table', 'receipt', 'bell', 'coin', 'calendar', 'package', 'heart', 'star'],
+    tabs: { inicio: 'home', caja: 'coin', pedidos: 'receipt', cocina: 'bell', stock: 'package', compras: 'truck', reportes: 'chart-bar', equipo: 'users' },
     pi: ['list', 'calendar', 'pin', 'translate'],
   },
 };
