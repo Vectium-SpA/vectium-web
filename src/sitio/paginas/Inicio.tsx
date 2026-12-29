@@ -13,7 +13,7 @@ import { inicio } from '@/sitio/textos/inicio';
 import '@/sitio/estilos/inicio.css';
 
 const CAPAS: NombreIcono[] = ['database', 'package', 'coin', 'chat', 'globe', 'chart-bar'];
-const CASOS = ['/clientes#kiuw', '/clientes#mhj', '/clientes#yoyos', '/clientes'];
+const CASOS = ['/clientes#kiuw', '/clientes#mhj', '/clientes#yoyos', '/farmateca'];
 
 export function PaginaInicio({ idioma }: { idioma: Idioma }) {
   const t = inicio[idioma];
@@ -62,6 +62,16 @@ export function PaginaInicio({ idioma }: { idioma: Idioma }) {
               <Palabras>{t.cli.t}</Palabras>
             </h2>
             <p>{t.cli.p}</p>
+            {/* un solo botón a la vista: el del cliente que está en pantalla */}
+            <div className="entradas">
+              {t.casos.map((x, i) => (
+                <span key={x.n} data-entrada={i} className={i ? '' : 'on'}>
+                  <Boton href={a(CASOS[i])}>
+                    {t.cli.entrar} {x.n}
+                  </Boton>
+                </span>
+              ))}
+            </div>
           </div>
           {t.casos.map((x, i) => (
             <Link key={x.n} href={a(CASOS[i])} data-g={i}>
@@ -196,6 +206,12 @@ export function PaginaInicio({ idioma }: { idioma: Idioma }) {
         <path pathLength={1} d="M491.6 590L765.2 590L628.4 787.6Z" />
       </svg>
       <Pelicula tramos={tramos} idioma={idioma} baja />
+      {/* Las pantallas gigantes también son la puerta: el motor pone cada enlace sobre la suya. */}
+      <div className="pantallas" aria-hidden="true">
+        {t.casos.map((x, i) => (
+          <Link key={x.n} href={a(CASOS[i])} tabIndex={-1} />
+        ))}
+      </div>
       <Animacion pagina="inicio" idioma={idioma} />
     </>
   );

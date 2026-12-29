@@ -112,6 +112,21 @@ const camara = (f: number): [Terna, Terna] => {
   return [mez(a[1], b[1], t), mez(a[2], b[2], t)];
 };
 
+/** Dónde cae un punto de la escena en la pantalla, en píxeles. Es la cuenta inversa de `rayo()` en el sombreador. */
+function proyectar(q: Terna, ro: Terna, ta: Terna, [px, py, z]: Terna, alto: number): [number, number] {
+  const resta = (a: Terna, b: Terna) => a.map((x, i) => x - b[i]);
+  const punto = (a: Terna, b: Terna) => a.reduce((s, x, i) => s + x * b[i], 0);
+  const cruz = (a: Terna, b: Terna) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const uno = (a: Terna) => a.map((x) => x / Math.hypot(...a));
+  const f = uno(resta(ta, ro));
+  const x = uno(cruz(f, [0, 1, 0]));
+  const y = cruz(x, f);
+  const v = resta(q, ro);
+  const k = 2.1 / punto(v, f);
+  const [ux, uy] = [punto(v, x) * k * z + px, punto(v, y) * k * z + py];
+  return [(ux * alto + innerWidth) / 2, (1 - uy) * 0.5 * alto];
+}
+
 const PANTALLAS = 4;
 const SEPARACION = 3.9;
 
@@ -122,6 +137,7 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
     tinte: 0.3,
     noche: ['#05070c', '#172338', '#e6f0ff', '#3f8cff'],
     dia: ['#8ea6cb', '#dfeafa', '#ffffff', '#0a5fe0'],
+    borde: ['#05070c', '#b3c3dd'],
   });
   const vPanel = video('mac');
   const vTrio = video('trio');
@@ -168,7 +184,9 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
   );
 
   const color = new Float32Array(12);
-  const enlaces = todos('[data-g]', raiz);
+  const enlaces = todos('[data-g], [data-entrada]', raiz);
+  const puertas = todos('.pantallas a', raiz);
+  const lienzo = raiz.querySelector<HTMLElement>('.lienzo')!;
   const marquesina = raiz.querySelector<HTMLElement>('.marq div');
   const pes = p.mov ? 1 : 0;
   let encuadre: Terna | null = null;
@@ -264,7 +282,7 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
       const cual = Math.round(gx);
       if (cual !== activa) {
         activa = cual;
-        enlaces.forEach((b, i) => b.classList.toggle('on', i === cual));
+        enlaces.forEach((b) => b.classList.toggle('on', Number(b.dataset.g ?? b.dataset.entrada) === cual));
       }
     } else {
       iso = 1;
@@ -314,6 +332,24 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
     const meta = [X, Y, Z];
     encuadre = encuadre && pes && corte < 0.5 ? mez(encuadre, meta, 0.08) : meta;
 
+    // cada pantalla de la galería lleva su enlace encima
+    puertas.forEach((el, i) => {
+      const s = losas[i];
+      const ve = gal && corte < 0.4 && Math.abs(i - gx) < 1.4;
+      el.classList.toggle('ve', ve);
+      if (!ve) return;
+      const esquinas = [-1, 1].flatMap((h) =>
+        [-1, 1].map((v) =>
+          proyectar(sum(s.c, s.r.map((x, k) => x * h * s.h[0] + s.u[k] * v * s.h[1])), ro, ta, encuadre!, lienzo.clientHeight),
+        ),
+      );
+      const [xs, ys] = [esquinas.map((q) => q[0]), esquinas.map((q) => q[1])];
+      const [x0, y0] = [Math.min(...xs), Math.min(...ys)];
+      el.style.transform = `translate3d(${x0.toFixed(1)}px,${y0.toFixed(1)}px,0)`;
+      el.style.width = (Math.max(...xs) - x0).toFixed(1) + 'px';
+      el.style.height = (Math.max(...ys) - y0).toFixed(1) + 'px';
+    });
+
     const luz = Math.max(0.02, lerp(1, 0.24, apaga) * (1 - corte * 0.98) * (equipos ? 0.95 : gal ? 0.55 : 1));
     let brillo = neo * (1 - apaga * 0.97) * (1 - corte) * (0.96 + 0.04 * Math.sin(z.t * 2.1));
     if (apaga > 0.05 && apaga < 0.6 && pes) brillo *= 0.5 + 0.5 * Math.sign(Math.sin(z.t * 31) + 0.3);
@@ -353,7 +389,7 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
         }),
       },
       p.paneles,
-      { dia: z.dia, vidrio: 1, tinte: mez([0.05, 0.065, 0.1], [0.98, 0.985, 1], z.dia) },
+      { dia: z.dia, vidrio: 1, tinte: mez([0.05, 0.065, 0.1], [0.98, 0.985, 1], z.dia), borde: z.borde },
     );
     if (!dibujo) p.ensuciar(5);
   });

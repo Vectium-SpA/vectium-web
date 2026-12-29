@@ -14,6 +14,7 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
     tinte: 0.34,
     noche: ['#06080d', '#1b2a48', '#e8f0ff', '#8fb4ff'],
     dia: ['#a9bfe0', '#eaf1fb', '#ffffff', '#2a63d8'],
+    borde: ['#06080d', '#c3d2ea'],
     alTramo: (i) => i === 1 && raiz.dispatchEvent(new Event('vx:vias')),
   });
   const motor = encender({ raiz, signal: p.signal, escena: ESCENA });
@@ -73,7 +74,7 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
         uOnda: onda < 1 ? onda : 0,
       },
       p.paneles,
-      { dia: z.dia, vidrio: 1, tinte: mez([0.045, 0.065, 0.115], [0.93, 0.96, 1], z.dia) },
+      { dia: z.dia, vidrio: 1, tinte: mez([0.045, 0.065, 0.115], [0.93, 0.96, 1], z.dia), borde: z.borde },
     );
     if (!dibujo) p.ensuciar(5);
   });

@@ -2,7 +2,7 @@ import { Motor } from './webgl.js';
 
 /** El motor 3D visto desde TypeScript. */
 export interface Motor3D {
-  pintar(uniformes: Record<string, unknown>, paneles: unknown[], global: { dia: number; vidrio: number; tinte: number[] }): boolean;
+  pintar(uniformes: Record<string, unknown>, paneles: unknown[], global: { dia: number; vidrio: number; tinte: number[]; borde: number[] }): boolean;
   destruir(): void;
 }
 

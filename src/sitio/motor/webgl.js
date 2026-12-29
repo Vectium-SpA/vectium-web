@@ -7,17 +7,21 @@ import { crearCalidad } from './calidad';
 // lo que aguantó este equipo en la página anterior: la siguiente parte desde ahí
 let aprendida;
 
+const TACTIL = typeof matchMedia !== 'undefined' && matchMedia('(hover: none) and (pointer: coarse)').matches;
+
 export function Motor({
   raiz, signal, alFallar, lienzo, escena, maxPanel = 8, extra = '', comun = '', texturas = {} }) {
   const gl = lienzo.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl) return null;
   const VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}';
   const COMP = `#version 300 es
-  precision highp float;uniform sampler2D uT;uniform vec2 uR;uniform float uD,uDia,uVid;uniform int uN;uniform vec4 uP[${maxPanel}],uQ[${maxPanel}];uniform vec3 uTin;out vec4 o;${comun}${extra}
+  precision highp float;uniform sampler2D uT;uniform vec2 uR;uniform float uD,uDia,uVid;uniform int uN;uniform vec4 uP[${maxPanel}],uQ[${maxPanel}];uniform vec3 uTin,uBorde;uniform float uAlto;out vec4 o;${comun}${extra}
   float caja(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
   float az(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   vec3 suave(vec2 u,float l,float g){vec3 c=vec3(0);vec2 s=exp2(l)/vec2(textureSize(uT,0));for(int i=0;i<10;i++){float a=float(i)*2.39996+g*6.283,r=sqrt((float(i)+.5)/10.)*1.9;c+=textureLod(uT,u+vec2(cos(a),sin(a))*r*s,l).rgb;}return c*.1;}
   void main(){vec2 f=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),uv=gl_FragCoord.xy/uR;vec4 c4=textureLod(uT,uv,0.);vec3 c=c4.rgb;${extra ? 'c=pantalla(f,c,c4.a);' : ''}float g=az(gl_FragCoord.xy);
+  // en los teléfonos el fondo se funde con el color de las barras del navegador, antes de dibujar el vidrio
+  if(uAlto>0.){float y=f.y/uD;c=mix(c,uBorde,max(1.-smoothstep(0.,64.,y),smoothstep(uAlto-150.,uAlto-4.,y)));}
   for(int i=0;i<uN;i++){vec4 P=uP[i],Q=uQ[i];if(Q.y<.004)continue;vec2 h=P.zw*.5,p=f-P.xy-h;float r=min(Q.x,min(h.x,h.y)),d=caja(p,h,r);
     float so=caja(p-vec2(0.,16.*uD),h-6.*uD,r);if(d>0.)c*=1.-Q.y*mix(.42,.40,uDia)*pow(smoothstep(mix(52.,64.,uDia)*uD,-14.*uD,so),1.6);
     if(d<1.){vec2 n=normalize(vec2(caja(p+vec2(1,0),h,r)-caja(p-vec2(1,0),h,r),caja(p+vec2(0,1),h,r)-caja(p-vec2(0,1),h,r))+1e-5);
@@ -238,6 +242,8 @@ export function Motor({
       pon(C, 'uDia', glob.dia);
       pon(C, 'uVid', glob.vidrio);
       pon(C, 'uTin', glob.tinte);
+      pon(C, 'uBorde', glob.borde);
+      pon(C, 'uAlto', TACTIL ? innerHeight : 0);
       if (n) {
         gl.uniform4fv(C.u.uP[0], P);
         gl.uniform4fv(C.u.uQ[0], Q);

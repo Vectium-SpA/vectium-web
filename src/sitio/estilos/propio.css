@@ -256,7 +256,7 @@
 }
 [data-theme='light'] .vx:where([data-pag='apoyo']) {
   --site-bg: #f6f9fd;
-  --site-bg-deep: #e9eff9;
+  --site-bg-deep: #f6f9fd;
   --site-surface: #eaf0f9;
   --site-border: rgba(38, 82, 170, 0.2);
   --site-ink: #1a2540;
@@ -402,12 +402,30 @@ body:has(> .vx) {
 [data-theme='light'] body:has(> .vx) {
   background: #d3deef;
 }
-
-/* La última tarjeta se apoya sobre el pie, que mide distinto según el teléfono (`--pie-alto`, del motor). */
-@media (max-width: 760px) {
-  .vx[data-pag][data-comp] .carta.fin:not(.pide) {
-    bottom: calc(var(--pie-alto, 270px) + 20px) !important;
-    max-height: calc(100svh - var(--pie-alto, 270px) - 100px) !important;
+body:has(> .vx[data-pag='inicio']),
+body:has(> .vx[data-pag='cotizar']) {
+  background: #05070c;
+}
+[data-theme='light'] body:has(> .vx[data-pag='inicio']) {
+  background: #b3c3dd;
+}
+[data-theme='light'] body:has(> .vx[data-pag='cotizar']) {
+  background: #c3d2ea;
+}
+body:has(> .vx[data-pag='apoyo']) {
+  background: #070a10;
+}
+[data-theme='light'] body:has(> .vx[data-pag='apoyo']) {
+  background: #f6f9fd;
+}
+/* en los teléfonos el degradado termina en ese mismo color, arriba y abajo: no se ve dónde parte la barra */
+@media (hover: none) and (pointer: coarse) {
+  .vx .aire::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    height: 100dvh;
+    background: linear-gradient(var(--c0), transparent 76px, transparent calc(100% - 190px), var(--c0) calc(100% - 3px));
   }
 }
 

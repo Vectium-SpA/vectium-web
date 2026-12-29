@@ -18,7 +18,8 @@ const es = {
   },
   cli: {
     t: 'Cada cliente, su propio mundo.',
-    p: 'Toca uno para ver cómo lo hicimos',
+    p: 'Toca la pantalla o el nombre para entrar',
+    entrar: 'Entrar a',
   },
   casos: [
     {
@@ -132,7 +133,8 @@ const en: typeof es = {
   },
   cli: {
     t: 'Every client, a world of its own.',
-    p: 'Tap one to see how we made it',
+    p: 'Tap the screen or the name to step in',
+    entrar: 'Step into',
   },
   casos: [
     {

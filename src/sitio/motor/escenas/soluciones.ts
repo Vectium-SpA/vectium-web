@@ -170,6 +170,7 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
     if (cols.join() !== firma) {
       firma = cols.join();
       cols.forEach((c, k) => raiz.style.setProperty('--c' + k, c));
+      p.pintarBarras(z.col[0]);
     }
     raiz.style.setProperty('--vb', '24px');
     raiz.style.setProperty('--vx-gi', (z.mx * 26 + f * 14).toFixed(1) + 'deg');

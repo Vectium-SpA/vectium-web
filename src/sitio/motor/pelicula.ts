@@ -38,6 +38,8 @@ export interface Cuadro {
   asp: number;
   movil: boolean;
   bajo: boolean;
+  /** Color al que se funde el fondo arriba y abajo: el mismo con que Safari pinta sus barras. */
+  borde: Terna;
 }
 
 /** Un dibujo animado creado por `fuertes.js`. */
@@ -50,6 +52,8 @@ interface Opciones {
   dia: string[];
   /** Tinte del vidrio en las páginas con motor 3D. */
   tinte?: number;
+  /** Color de los bordes de la pantalla, de noche y de día. Sin él se usa el primer color del fondo. */
+  borde?: [string, string];
   /** Anclas propias de la página (los clientes). */
   ancla?: (id: string, suave: boolean) => boolean;
   alTramo?: (i: number) => void;
@@ -219,11 +223,21 @@ export function crearPelicula(op: Opciones) {
     ensuciar();
   };
 
+  // Safari pinta la zona de la hora y la de su barra con el color de <body>: tiene que ser el del borde
+  let barras = '';
+  const pintarBarras = (c: Terna) => {
+    const color = css(c);
+    if (color === barras) return;
+    barras = color;
+    document.body.style.backgroundColor = color;
+  };
+
   const rodar = (cuadro: (z: Cuadro) => void) => {
     medir();
     addEventListener('resize', () => (medir(), ensuciar()), { signal });
     const tam = new ResizeObserver(medir);
     tam.observe(document.body);
+    tam.observe(pie);
     signal.addEventListener('abort', () => tam.disconnect());
     const tema = new MutationObserver(() => ensuciar(120));
     tema.observe(document.documentElement, { attributeFilter: ['data-theme'] });
@@ -232,6 +246,7 @@ export function crearPelicula(op: Opciones) {
 
     const noche = op.noche.map(hex);
     const deDia = op.dia.map(hex);
+    const bordes = op.borde?.map(hex);
     let e = deY(scrollY);
     let dia = esDia() ? 1 : 0;
     let t = 0;
@@ -308,6 +323,8 @@ export function crearPelicula(op: Opciones) {
         act = i;
         op.alTramo?.(i);
       }
+      const borde = bordes ? mez(bordes[0], bordes[1], dia) : col[0];
+      if (bordes) pintarBarras(borde);
       const x = e - 0.5;
       const fo = Math.floor(x) + S(0.24, 0.76, x - Math.floor(x));
       cuadro({
@@ -322,6 +339,7 @@ export function crearPelicula(op: Opciones) {
         asp: innerWidth / innerHeight,
         movil: innerWidth < 761,
         bajo: innerWidth < 761 && innerHeight < 730,
+        borde,
       });
     };
     cuadroId = requestAnimationFrame(paso);
@@ -332,9 +350,10 @@ export function crearPelicula(op: Opciones) {
     fin.abort();
     mira.disconnect();
     raiz.style.removeProperty('--pie-alto');
+    document.body.style.backgroundColor = '';
     [pie, ...cartas.map((c) => c.el)].forEach((el) => el.removeAttribute('style'));
     pie.classList.remove('on');
   };
 
-  return { raiz, mov, signal, cartas, paneles, vivos, dibujar, ir, irA, reentrar, ensuciar, rodar, destruir };
+  return { raiz, mov, signal, cartas, paneles, vivos, dibujar, ir, irA, reentrar, ensuciar, rodar, pintarBarras, destruir };
 }

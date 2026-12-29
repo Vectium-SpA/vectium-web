@@ -34,24 +34,24 @@
 .vx:where([data-pag='inicio']) .ga h2 {
   font-size: calc(clamp(22px, 2vw, 30px) * var(--ajt));
 }
-.vx:where([data-pag='inicio']) .ga a {
+.vx:where([data-pag='inicio']) .ga > a {
   text-align: left;
   opacity: 0.74;
   transition: opacity 0.4s;
   padding: 10px 0 10px 16px;
   border-left: 2px solid var(--lin);
 }
-.vx:where([data-pag='inicio']) .ga .on {
+.vx:where([data-pag='inicio']) .ga > .on {
   opacity: 1;
   border-color: var(--ac);
 }
-.vx:where([data-pag='inicio']) .ga b {
+.vx:where([data-pag='inicio']) .ga > a b {
   display: block;
   font-weight: 680;
   font-size: 17px;
   line-height: 1.25;
 }
-.vx:where([data-pag='inicio']) .ga a span {
+.vx:where([data-pag='inicio']) .ga > a span {
   font-size: 14px;
   color: var(--sua);
   display: block;
@@ -104,13 +104,13 @@
   .vx:where([data-pag='inicio']) .ga > :first-child {
     grid-column: 1/-1;
   }
-  .vx:where([data-pag='inicio']) .ga a span {
+  .vx:where([data-pag='inicio']) .ga > a span {
     display: none;
   }
-  .vx:where([data-pag='inicio']) .ga a {
+  .vx:where([data-pag='inicio']) .ga > a {
     padding: 6px 0 6px 12px;
   }
-  .vx:where([data-pag='inicio']) .ga b {
+  .vx:where([data-pag='inicio']) .ga > a b {
     font-size: 15px;
   }
   .vx:where([data-pag='inicio']) .carta.baja-c {
@@ -171,14 +171,14 @@
     width: 56vw;
   }
 }
-.vx:where([data-pag='inicio']) .ga a {
+.vx:where([data-pag='inicio']) .ga > a {
   position: relative;
   text-decoration: none;
   padding-right: 34px !important;
   border-radius: 0 16px 16px 0;
   min-height: 64px;
 }
-.vx:where([data-pag='inicio']) .ga a .vi {
+.vx:where([data-pag='inicio']) .ga > a .vi {
   position: absolute;
   right: 8px;
   top: 50%;
@@ -188,12 +188,12 @@
     transform 0.4s var(--ease),
     opacity 0.3s;
 }
-.vx:where([data-pag='inicio']) .ga a:hover {
+.vx:where([data-pag='inicio']) .ga > a:hover {
   opacity: 1;
   background: var(--cam);
 }
-.vx:where([data-pag='inicio']) .ga a:hover .vi,
-.vx:where([data-pag='inicio']) .ga .on .vi {
+.vx:where([data-pag='inicio']) .ga > a:hover .vi,
+.vx:where([data-pag='inicio']) .ga > .on .vi {
   opacity: 1;
   transform: translateX(4px);
 }
@@ -280,14 +280,85 @@
     scale: 0.62;
     margin: -26px 0 -8px;
   }
-  .vx:where([data-pag='inicio']) .ga a .vi {
+  .vx:where([data-pag='inicio']) .ga > a .vi {
     display: none;
   }
   .vx:where([data-pag='inicio']) .ga p {
     display: none;
   }
-  .vx:where([data-pag='inicio']) .ga a {
+  .vx:where([data-pag='inicio']) .ga > a {
     padding-right: 4px !important;
     min-height: 48px;
   }
+}
+/* enlaces sobre las pantallas gigantes */
+.vx .pantallas {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.vx .pantallas a {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 10px;
+  visibility: hidden;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.vx .pantallas a.ve {
+  visibility: visible;
+  pointer-events: auto;
+}
+/* el botón de la tarjeta cambia con la pantalla que se está mirando */
+.vx .entradas {
+  display: grid;
+  margin-top: 14px;
+}
+.vx .entradas > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s, transform 0.5s var(--ease), visibility 0s 0.35s;
+}
+.vx .entradas > .on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s, transform 0.5s var(--ease);
+}
+.vx .entradas .bt {
+  height: 48px;
+  padding-left: 20px;
+  font-size: 15px;
+}
+.vx .entradas .fl {
+  width: 34px;
+  height: 34px;
+}
+@media (max-width: 760px) {
+  /* en el celular el botón cierra la tarjeta, bajo los nombres y a todo el ancho */
+  .vx .ga > :first-child {
+    display: contents;
+  }
+  .vx .ga h2,
+  .vx .ga .entradas {
+    grid-column: 1 / -1;
+  }
+  .vx .ga .entradas {
+    order: 9;
+    margin-top: 4px;
+  }
+  .vx .entradas .bt {
+    width: 100%;
+    justify-content: space-between;
+    font-size: min(16px, 3.75vw);
+  }
+}
+.vx[data-lectura] .pantallas {
+  display: none;
 }

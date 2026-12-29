@@ -156,6 +156,7 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
       firma = nueva;
       col.forEach((c, i) => raiz.style.setProperty('--c' + i, css(c)));
       raiz.style.setProperty('--ac', css(ac));
+      p.pintarBarras(col[0]);
     }
     raiz.style.setProperty('--vx-gi', (z.mx * 26 + f * 14).toFixed(1) + 'deg');
     aire.forEach((n, i) => {
