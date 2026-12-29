@@ -18,10 +18,11 @@ propio. La Access Verification se retira ([blog de Meta, 09-10-2026](https://dev
 
 | Tramo | Estado |
 |---|---|
-| Mirar portafolios, Centro de seguridad y app de prueba | ⏸ Chrome pide iniciar sesión en business.facebook.com; lo hace Andrés |
-| Comparar datos | Web y documentos calzan (nombre, RUT, domicilio). Falta el lado de Meta. El teléfono solo está en la web: no aparece en lo revisado de la carpeta tributaria ni del estatuto |
+| Mirar portafolios, Centro de seguridad y app de prueba | ✅ Dos portafolios: Vectium SpA (sin verificar, cumple los requisitos) y uno ajeno a Vectium. La app de prueba, «Vectium Asistente», está publicada en el portafolio Vectium SpA |
+| Comparar datos | Web y documentos calzan (nombre, RUT, domicilio). En Meta, nombre legal, dirección, teléfono y sitio web estaban vacíos. El teléfono solo está en la web: no aparece en lo revisado de la carpeta tributaria ni del estatuto |
 | Privacidad, términos y `/eliminacion-de-datos` (español e inglés) | ✅ En la rama; falta la revisión y el OK de Andrés para publicar |
-| Verificación del negocio, app y App Review | Pendiente. La app de prueba existente no se toca |
+| Verificación del negocio | ⏸ Asistente abierto sin enviar: Chile, empresa privada, nombre legal y dirección. Falta el código postal, obligatorio; después vienen teléfono, correo y web. El envío lo hace Andrés |
+| App y App Review | Pendiente. La app de prueba no se toca; se propone una app aparte (decide Andrés) |
 
 - La rama corrige además un error publicado: la privacidad decía que la Ley 21.719 regía desde el 01-12-2026; rige desde
   el 15-10-2027 (Ley 21.855).
