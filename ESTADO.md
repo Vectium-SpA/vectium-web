@@ -5,8 +5,8 @@
 > 🔴 Repo **público** y `main` se despliega solo a producción, donde también corre Farmateca con usuarios reales.
 
 ## Dónde quedó
-**El sitio nuevo está en la rama `claude/sitio-nuevo-publicar` (sale de `claude/sitio-nuevo-2f8499`), sin publicar.** Partes 0 a 8 del plan
-(`_entrada.local.design/PLAN-CODIGO.md`, fuera de git). `main` sigue con el sitio anterior.
+**El sitio nuevo está publicado en vectium.cl desde el 29-12-2026** (PR 25, merge `ad70a90`), con el OK escrito de Andrés.
+El plan está en `_entrada.local.design/PLAN-CODIGO.md`, fuera de git.
 
 - Cuatro páginas: Inicio, Soluciones, Clientes y Cotizar, en español e inglés, de día y de noche.
 - Las páginas de apoyo (FAQ, legales, diagnóstico, cómo trabajamos, resto-web) llevan la barra y el pie nuevos.
@@ -18,7 +18,8 @@
 - Comparado por píxel con el borrador en 1440×900, 1280×720, 820×1180, 390×844 y 360×640. Las diferencias son el cuadro del
   video en que cayó la foto y la foto fija del celular en Clientes, que el borrador no tenía.
 - 36 pruebas con clics reales en cada tamaño; Safari en iPhone simulado (Inicio, Clientes, Cotizar).
-- Farmateca: 20 rutas en dos tamaños, sin cambios de estructura, letra ni color. No se probó el ingreso con una cuenta.
+- Farmateca: 20 rutas en dos tamaños, sin cambios de estructura, letra ni color. Con la cuenta de Andrés en la vista previa:
+  ingreso, Premium, búsqueda, fichas, favoritos, ajustes y farmacias. No se probó un pago.
 - Correos del formulario contra un servidor SMTP de mentira, en local. Después, una solicitud real desde la vista previa:
   quedó en Firestore, el servidor aceptó el aviso y la respuesta automática, y el registro de prueba ya se borró.
 - Sin JavaScript, sin WebGL2 y con «reducir movimiento», la página se lee completa.
@@ -33,9 +34,11 @@ y entrar a cada cliente tocando su pantalla); no pidió más cambios.
 - Se rehacen con `_entrada.local.paneles/LEEME.md`, en la carpeta principal (fuera de git). Las imágenes están solo en español.
 - El Mac tiene tope de 16 GB: compilar en Vercel (subir la rama) y probar contra la vista previa con `_entrada.local.paneles/pruebas/`.
 
-## Falta para publicar (parte 9)
-1. **Probar el ingreso a Farmateca** con una cuenta, en la vista previa y después de publicar.
-2. **OK escrito de Andrés** para el merge a `main`. Si algo falla: volver al despliegue anterior en Vercel y revertir el merge.
+## Publicación (29-12-2026)
+- Revisado en vectium.cl: ninguna página fija anterior da 404, redirecciones en los dos idiomas, 23 direcciones del mapa del sitio, 11 páginas
+  en computador y celular sin errores, el formulario valida (sin guardar) y los datos de Farmateca salen iguales que antes.
+- **Falta:** que Andrés entre a Farmateca en vectium.cl con su cuenta.
+- **Volver atrás:** restaurar en Vercel `dpl_2VXnKcCWQcmZamZZGTnxf6QVxmKS` (`becbf4a`) y revertir con `git revert -m 1 ad70a90`.
 
 ## Después de publicar
 - Pasar las redirecciones a permanentes cuando lleve un tiempo estable (`next.config.js`).
