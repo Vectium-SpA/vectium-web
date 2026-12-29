@@ -13,7 +13,7 @@ export default function PrivacidadPage() {
   return (
     <div className="min-h-screen bg-site-bg">
       <PageHero
-        badge="ÚLTIMA ACTUALIZACIÓN: FEBRERO 2026"
+        badge="ÚLTIMA ACTUALIZACIÓN: DICIEMBRE 2026"
         title="Política de Privacidad"
         description="En Vectium SpA nos comprometemos a proteger tu privacidad y manejar tus datos personales de manera responsable."
       />
@@ -37,8 +37,8 @@ export default function PrivacidadPage() {
               Chile, es el responsable del tratamiento de tus datos personales, respeta tu privacidad
               y se compromete a protegerlos. Esta Política de Privacidad explica cómo recopilamos,
               usamos, almacenamos y protegemos tu información de acuerdo con la Ley N° 19.628 sobre
-              Protección de la Vida Privada y, a partir del 1 de diciembre de 2026, con la Ley N°
-              21.719 que la reemplaza.
+              Protección de la Vida Privada y sus modificaciones, incluida la Ley N° 21.719 desde su
+              entrada en vigencia, el 15 de octubre de 2027.
             </p>
           </section>
 
@@ -113,7 +113,8 @@ export default function PrivacidadPage() {
             <p className="text-lg text-site-ink leading-relaxed mt-4">
               <strong>No vendemos ni compartimos tus datos personales con terceros</strong> con fines
               comerciales. Solo compartimos información con proveedores de servicios (como Firebase/Google Cloud)
-              necesarios para el funcionamiento de nuestros servicios.
+              necesarios para el funcionamiento de nuestros servicios. Los proveedores del servicio de
+              WhatsApp para empresas están en la sección 8.
             </p>
           </section>
 
@@ -123,7 +124,8 @@ export default function PrivacidadPage() {
               4. Almacenamiento y Seguridad
             </h2>
             <p className="text-lg text-site-ink leading-relaxed mb-4">
-              Tus datos se almacenan de manera segura en:
+              Los datos del sitio web y de Farmateca se almacenan de manera segura como se indica aquí. Los del
+              servicio de WhatsApp para empresas se describen en la sección 8.
             </p>
             <ul className="list-disc pl-6 text-lg text-site-ink space-y-2">
               <li>
@@ -180,7 +182,7 @@ export default function PrivacidadPage() {
               <a href="mailto:contacto@vectium.cl" className="text-site-accent hover:underline">
                 contacto@vectium.cl
               </a>
-              . Responderemos tu solicitud en un plazo máximo de 10 días hábiles.
+              . Responderemos tu solicitud en un plazo máximo de 2 días hábiles.
             </p>
           </section>
 
@@ -220,10 +222,50 @@ export default function PrivacidadPage() {
             </p>
           </section>
 
+          {/* WhatsApp para empresas */}
+          <section className="mb-12">
+            <h2 className="text-2xl font-bold text-site-ink mb-4">
+              8. Servicio de WhatsApp para Empresas
+            </h2>
+            <p className="text-lg text-site-ink leading-relaxed mb-4">
+              Vectium ofrece a negocios un servicio para atender a sus clientes por WhatsApp, conectado a la plataforma WhatsApp Business de Meta. Cuando le escribes al WhatsApp de un negocio que usa este servicio, <strong>ese negocio es el responsable de tus datos</strong> y Vectium los trata por encargo suyo, según sus instrucciones.
+            </p>
+            <p className="text-lg text-site-ink leading-relaxed mb-4">
+              Datos que tratamos en este servicio:
+            </p>
+            <ul className="list-disc pl-6 text-lg text-site-ink space-y-2 mb-4">
+              <li>Tu número de teléfono y tu nombre de perfil de WhatsApp</li>
+              <li>El contenido de los mensajes que intercambias con el negocio</li>
+              <li>Los datos que entregas para tu pedido o solicitud: productos, nombre, dirección y ubicación, si la compartes</li>
+              <li>El estado de los mensajes (enviado, entregado, leído)</li>
+              <li>Del negocio: los identificadores de su cuenta de WhatsApp Business, su número, sus plantillas y los permisos de acceso que nos entrega</li>
+            </ul>
+            <p className="text-lg text-site-ink leading-relaxed mb-4">
+              Los usamos solo para prestar el servicio al negocio: responder consultas, registrar pedidos o solicitudes, enviar avisos relacionados y mantener la seguridad. Parte de las respuestas puede darlas un asistente automático con inteligencia artificial; siempre puedes pedir hablar con una persona.
+            </p>
+            <p className="text-lg text-site-ink leading-relaxed mb-4">
+              Los reciben el negocio al que le escribes, Meta (que opera WhatsApp) y los proveedores que hacen funcionar el servicio: Supabase (base de datos), Vercel (alojamiento) y Anthropic (inteligencia artificial). Algunos están fuera de Chile. <strong>No vendemos estos datos ni los usamos para publicidad propia.</strong>
+            </p>
+            <p className="text-lg text-site-ink leading-relaxed mb-4">
+              Te pedimos no enviar por este medio datos sensibles que no sean necesarios para tu solicitud. Conservamos los datos mientras sean necesarios para prestar el servicio al negocio o para cumplir obligaciones legales; después se eliminan.
+            </p>
+          </section>
+
+          {/* Eliminación de datos */}
+          <section className="mb-12">
+            <h2 className="text-2xl font-bold text-site-ink mb-4">
+              9. Eliminación de tus Datos
+            </h2>
+            <p className="text-lg text-site-ink leading-relaxed mb-4">
+              Puedes pedir que eliminemos tus datos, incluidos los del servicio de WhatsApp, escribiendo a <a href="mailto:contacto@vectium.cl" className="text-site-accent hover:underline">contacto@vectium.cl</a>. Los pasos, los plazos y lo que se elimina están en{" "}
+              <a href="/eliminacion-de-datos" className="text-site-accent hover:underline">Eliminación de datos</a>.
+            </p>
+          </section>
+
           {/* Cambios */}
           <section className="mb-12">
             <h2 className="text-2xl font-bold text-site-ink mb-4">
-              8. Cambios a esta Política
+              10. Cambios a esta Política
             </h2>
             <p className="text-lg text-site-ink leading-relaxed">
               Podemos actualizar esta Política de Privacidad ocasionalmente. Los cambios se publicarán
@@ -236,7 +278,7 @@ export default function PrivacidadPage() {
           {/* Contacto */}
           <section className="mb-12">
             <h2 className="text-2xl font-bold text-site-ink mb-4">
-              9. Contacto
+              11. Contacto
             </h2>
             <p className="text-lg text-site-ink leading-relaxed mb-4">
               Si tienes preguntas sobre esta Política de Privacidad o deseas ejercer tus derechos,

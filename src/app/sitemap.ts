@@ -16,6 +16,7 @@ const PAGINAS: [RutaEs, Entrada["changeFrequency"], number][] = [
   ["/proyectos", "weekly", 0.9],
   ["/privacidad", "yearly", 0.3],
   ["/terminos", "yearly", 0.3],
+  ["/eliminacion-de-datos", "yearly", 0.3],
   ["/faq", "monthly", 0.6],
 ];
 

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Enlace as Link } from "@/lib/idioma/Enlace";
 import { usePathname } from "next/navigation";
-import { Github, MessageCircle, Mail, MapPin } from "lucide-react";
+import { Github, MessageCircle, Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { vectiumTheme } from "@/styles/theme";
 import { suscribirNewsletter } from "@/lib/contacto/cliente";
@@ -21,6 +21,7 @@ const footerLinks = [
   { label: "Preguntas Frecuentes", href: "/faq" },
   { label: "Política de Privacidad", href: "/privacidad" },
   { label: "Términos de Uso", href: "/terminos" },
+  { label: "Eliminación de Datos", href: "/eliminacion-de-datos" },
 ];
 
 export function Footer() {
@@ -128,8 +129,21 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-2 text-sm">
-                <MapPin size={16} className="shrink-0" />
-                <span>{t(vectiumTheme.company.location)}</span>
+                <Phone size={16} className="shrink-0" />
+                <a href={vectiumTheme.company.phoneHref} className="transition-colors hover:text-site-ink-strong">
+                  {vectiumTheme.company.phone}
+                </a>
+              </li>
+              {/* Razón social, domicilio y teléfono: iguales a los de la verificación de Meta. */}
+              <li className="flex items-start gap-2 text-sm">
+                <MapPin size={16} className="mt-0.5 shrink-0" />
+                <span>
+                  {vectiumTheme.company.legalName} · RUT {vectiumTheme.company.rut}
+                  <br />
+                  {t(vectiumTheme.company.address)}
+                  <br />
+                  {t("Operamos desde la Región de Atacama")}
+                </span>
               </li>
             </ul>
 
