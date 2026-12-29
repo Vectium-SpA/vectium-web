@@ -45,7 +45,7 @@ export const FAQ_SECCIONES: Seccion[] = [
       {
         q: "¿Quién está detrás de Vectium?",
         a: "Andrés Cariola, desarrollador full-stack y fundador. Él conversa directamente con cada cliente, diseña la solución y la construye: no hay intermediarios entre quien entiende tu negocio y quien escribe el código.",
-        link: { href: "/sobre-nosotros", label: "Conoce más sobre nosotros" },
+        link: { href: "/#nosotros", label: "Conoce más sobre nosotros" },
       },
     ],
   },
@@ -125,7 +125,7 @@ export const FAQ_SECCIONES: Seccion[] = [
       },
       {
         q: "¿Cómo protegen los datos personales de mis clientes?",
-        a: "Diseñamos cada sistema bajo la Ley 21.719 de protección de datos personales, que rige plenamente desde el 1 de diciembre de 2026. Tú eres el responsable de los datos de tus clientes y Vectium los trata solo por encargo tuyo: el contrato fija los proveedores que los tocan, el aviso de incidentes y que solo entramos a ellos para dar soporte o si tú lo pides.",
+        a: "Diseñamos cada sistema bajo la Ley 21.719 de protección de datos personales, que rige desde el 15 de octubre de 2027; hasta entonces se aplica la Ley 19.628. Tú eres el responsable de los datos de tus clientes y Vectium los trata solo por encargo tuyo: el contrato fija los proveedores que los tocan, el aviso de incidentes y que solo entramos a ellos para dar soporte o si tú lo pides.",
       },
       {
         q: "Si el sistema cobra a mis clientes, ¿Vectium recibe ese dinero?",

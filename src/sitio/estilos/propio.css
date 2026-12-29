@@ -223,6 +223,7 @@
   --site-accent: #0b4fc4;
   --site-accent-light: #1b5fe8;
   --site-accent-pale: #e6eefb;
+  background: var(--site-bg);
 }
 .vx .apoyo h1 {
   font-family: var(--letrat), var(--letra), sans-serif;
@@ -239,4 +240,35 @@
 .vx .aviso-pri p a {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* las fotos fijas solo se descargan si hacen falta */
+.vx[data-fijo][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/logo-noche.webp');
+}
+.vx[data-fijo='computador'][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/computador-noche.webp');
+}
+.vx[data-fijo='equipos'][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/equipos-noche.webp');
+}
+.vx[data-fijo][data-pag='cotizar'] .fondo-fijo {
+  background-image: url('/sitio/fijo/cotizar-noche.webp');
+}
+[data-theme='light'] .vx[data-fijo][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/logo-dia.webp');
+}
+[data-theme='light'] .vx[data-fijo='computador'][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/computador-dia.webp');
+}
+[data-theme='light'] .vx[data-fijo='equipos'][data-pag='inicio'] .fondo-fijo {
+  background-image: url('/sitio/fijo/equipos-dia.webp');
+}
+[data-theme='light'] .vx[data-fijo][data-pag='cotizar'] .fondo-fijo {
+  background-image: url('/sitio/fijo/cotizar-dia.webp');
+}
+@media (max-width: 760px) {
+  .vx[data-fijo] .fondo-fijo {
+    background-position: 76% 50%;
+  }
 }

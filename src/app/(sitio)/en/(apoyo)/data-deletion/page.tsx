@@ -14,9 +14,9 @@ const bloques: Bloque[] = [
   { h2: "1. How to request it" },
   { p: "Write to [contacto@vectium.cl](mailto:contacto@vectium.cl?subject=Data%20deletion) with the subject “Data deletion” and tell us:" },
   { ul: [
-    "The service: a business's WhatsApp, contact form, assessment, newsletter or Farmateca",
+    "The service: a business's WhatsApp, website form, assessment, newsletter or Farmateca",
     "For WhatsApp: the number you wrote from, with country code, and the name of the business",
-    "In all other cases: the email address you used",
+    "In all other cases: the email address or phone number you used",
   ] },
   { p: "We may ask you to confirm that the number or email is yours, so that we do not delete someone else's data. You do not need to give a reason and it is free of charge." },
   { h2: "2. Time frame" },
@@ -24,7 +24,7 @@ const bloques: Bloque[] = [
   { h2: "3. What is deleted" },
   { ul: [
     "**A business's WhatsApp**: your number, your name, the messages, and the address and location stored in the conversation. The business is the controller of that data, so we inform it of your request; you can also ask it directly",
-    "**Contact form, assessment and newsletter**: the data you submitted and the related answers",
+    "**Website form, assessment and newsletter**: the data you submitted and the related answers",
     "**Farmateca**: your account and its data. The steps are in [Delete Farmateca account](/farmateca/eliminar-cuenta) (in Spanish)",
   ] },
   { h2: "4. What may be kept" },

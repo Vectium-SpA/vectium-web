@@ -28,7 +28,6 @@ import { useTraductor } from "@/lib/idioma/contexto";
  *    disponible. El precio fundador de Vallenar no se publica.
  */
 
-const DEMO_URL = "https://resto-web-sage.vercel.app";
 const whatsapp = (texto: string) => "https://wa.me/56992841001?text=" + encodeURIComponent(texto);
 
 const galeria = {
@@ -111,7 +110,7 @@ const comparacion: { l: string; plataforma: Celda; propio: Celda }[] = [
 ];
 
 const preguntas = [
-  { q: "¿La demo es un restaurante real?", a: "No. MAREA es un restaurante ficticio creado para mostrar el sistema funcionando: puedes navegarlo y hacer una reserva de prueba, que no se guarda." },
+  { q: "¿MAREA es un restaurante real?", a: "No. Es un restaurante ficticio, creado para mostrar cómo se ve el sistema." },
   { q: "¿Qué pasa después de los 12 meses bonificados?", a: "Desde el mes 13 se cobra el plan mensual de tu paquete, que cubre alojamiento, soporte y ajustes. No tiene amarre: se termina con aviso." },
   { q: "¿Los pagos de mis clientes pasan por Vectium?", a: "No. Las señas en línea van directo a tu cuenta de Mercado Pago. Vectium no recauda ni administra el dinero de tus clientes." },
   { q: "¿Puedo cambiar de paquete después?", a: "Sí. Puedes partir con Vitrina y agregar reservas más adelante: se cotiza la diferencia de configuración." },
@@ -241,15 +240,6 @@ export function RestoWebContent() {
         <div className="relative z-[2] mx-auto max-w-6xl px-6 lg:px-8">
           <div className="mb-12 flex flex-wrap justify-center gap-3">
             <a
-              href={DEMO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-xl bg-site-accent px-6 py-3 text-sm font-semibold text-site-bg shadow-lg shadow-site-accent/20 transition-all hover:bg-site-accent-light"
-            >
-              {t("Ver la demo en vivo")}
-              <ExternalLink size={15} />
-            </a>
-            <a
               href="#paquetes"
               className="inline-flex items-center gap-2 rounded-xl border border-site-border px-6 py-3 text-sm font-semibold text-site-ink transition-colors hover:border-site-accent/60 hover:text-site-accent"
             >
@@ -258,7 +248,7 @@ export function RestoWebContent() {
           </div>
           <Galeria />
           <p className="mt-6 text-center text-xs text-site-muted">
-            {t("MAREA es un restaurante ficticio, creado para la demostración.")}
+            {t("MAREA es un restaurante ficticio, creado para mostrar el sistema.")}
           </p>
         </div>
       </section>
@@ -330,7 +320,7 @@ export function RestoWebContent() {
                   ))}
                 </ul>
                 <Link
-                  href={`/contacto?asunto=${encodeURIComponent("resto-web · " + p.n)}`}
+                  href={`/cotizar?asunto=${encodeURIComponent("resto-web · " + p.n)}`}
                   className={`mt-7 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all ${
                     p.destacado ? "bg-site-accent text-site-bg hover:bg-site-accent-light" : "border border-site-border text-site-ink hover:border-site-accent/60 hover:text-site-accent"
                   }`}
@@ -434,11 +424,11 @@ export function RestoWebContent() {
               {t("¿Lo vemos para")}{" "}<span className="site-text-gradient">{t("tu restaurante")}</span>?
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-pretty text-[15px] text-site-muted">
-              {t("Te mostramos la demo con tu carta y conversamos qué paquete te conviene. Sin costo ni compromiso.")}
+              {t("Te mostramos cómo quedaría con tu carta y conversamos qué paquete te conviene. Sin costo ni compromiso.")}
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link
-                href="/contacto?asunto=resto-web"
+                href="/cotizar?asunto=resto-web"
                 className="group inline-flex items-center gap-2 rounded-xl bg-site-accent px-7 py-3 text-sm font-semibold text-site-bg shadow-lg shadow-site-accent/20 transition-all hover:bg-site-accent-light"
               >
                 {t("Contáctanos")}

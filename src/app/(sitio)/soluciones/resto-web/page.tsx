@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: alternativas("/soluciones/resto-web"),
   title: "resto-web · Sitio y reservas para restaurantes",
   description:
-    "Sitio propio con carta digital, reservas en línea y panel de agenda en vivo para restaurantes. Sin comisión por reserva y con los datos de tus comensales a tu nombre. Demo en vivo y precios.",
+    "Sitio propio con carta digital, reservas en línea y panel de agenda en vivo para restaurantes. Sin comisión por reserva y con los datos de tus comensales a tu nombre. Cómo se ve y cuánto cuesta.",
 };
 
 export default function RestoWebPage() {

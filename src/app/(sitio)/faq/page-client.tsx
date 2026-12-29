@@ -159,7 +159,7 @@ export default function FAQPage() {
               {t("Cuéntanos tu caso y te respondemos personalmente.")}
             </p>
             <Link
-              href="/contacto"
+              href="/cotizar"
               className="group mt-6 inline-flex items-center gap-2 rounded-xl bg-site-accent px-7 py-3 text-sm font-semibold text-site-bg shadow-lg shadow-site-accent/20 transition-all hover:bg-site-accent-light"
             >
               {t("Contáctanos")}

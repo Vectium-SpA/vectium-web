@@ -52,14 +52,18 @@ export default function PrivacidadPage() {
               2.1. Información de Contacto
             </h3>
             <p className="text-lg text-site-ink leading-relaxed mb-4">
-              A través de nuestro formulario de contacto y servicios web, recopilamos:
+              A través del formulario de cotización y los demás formularios del sitio, recopilamos:
             </p>
             <ul className="list-disc pl-6 text-lg text-site-ink space-y-2">
-              <li>Nombre completo</li>
-              <li>Correo electrónico</li>
-              <li>Número de teléfono (opcional)</li>
-              <li>Mensaje o consulta</li>
+              <li>Nombre</li>
+              <li>Correo electrónico o número de WhatsApp, el que prefieras dejar</li>
+              <li>Lo que marcas que necesitas</li>
+              <li>Mensaje o consulta, si lo escribes</li>
             </ul>
+            <p className="text-lg text-site-ink leading-relaxed mt-4">
+              Usamos estos datos para responderte. No necesitamos datos sensibles, como información de
+              salud: te pedimos no incluirlos en el mensaje.
+            </p>
 
             <h3 className="text-xl font-semibold text-site-ink mb-3 mt-6">
               2.2. Datos de Navegación
@@ -75,7 +79,7 @@ export default function PrivacidadPage() {
               <li>Origen de la visita (referrer)</li>
             </ul>
             <p className="text-lg text-site-ink leading-relaxed mt-4">
-              Al enviar el formulario de contacto guardamos, además, un identificador
+              Al enviar un formulario guardamos, además, un identificador
               derivado de tu dirección IP que no permite reconstruirla, solo para
               evitar el envío masivo de mensajes.
             </p>
@@ -136,7 +140,7 @@ export default function PrivacidadPage() {
                 almacenan con cifrado en reposo
               </li>
               <li>
-                <strong>Correo del dominio</strong>: las consultas del formulario de contacto llegan
+                <strong>Correo del dominio</strong>: las consultas de los formularios llegan
                 además al buzón contacto@vectium.cl, alojado en nuestro servidor de correo
               </li>
               <li>

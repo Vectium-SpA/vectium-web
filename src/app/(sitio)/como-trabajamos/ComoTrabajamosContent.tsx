@@ -269,7 +269,7 @@ export function ComoTrabajamosContent() {
             {t("Cuéntanos cómo trabaja hoy tu negocio. Sin costo ni compromiso.")}
           </p>
           <Link
-            href="/contacto"
+            href="/cotizar"
             className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-site-accent px-8 py-3.5 text-sm font-semibold text-site-bg shadow-lg shadow-site-accent/20 transition-all hover:bg-site-accent-light hover:shadow-xl hover:shadow-site-accent/30"
           >
             {t("Contáctanos")}

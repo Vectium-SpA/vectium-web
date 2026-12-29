@@ -14,9 +14,9 @@ const bloques: Bloque[] = [
   { h2: "1. Cómo pedirlo" },
   { p: "Escribe a [contacto@vectium.cl](mailto:contacto@vectium.cl?subject=Eliminaci%C3%B3n%20de%20datos) con el asunto «Eliminación de datos» e indica:" },
   { ul: [
-    "El servicio: WhatsApp de un negocio, formulario de contacto, diagnóstico, boletín o Farmateca",
+    "El servicio: WhatsApp de un negocio, formulario del sitio, diagnóstico, boletín o Farmateca",
     "Si es por WhatsApp: el número con el que escribiste, con código de país, y el nombre del negocio",
-    "En los demás casos: el correo que usaste",
+    "En los demás casos: el correo o el teléfono que usaste",
   ] },
   { p: "Podemos pedirte que confirmes que el número o el correo es tuyo, para no eliminar los datos de otra persona. No necesitas dar un motivo y no tiene costo." },
   { h2: "2. Plazo" },

@@ -75,7 +75,7 @@ export function PageHero({ badge, title, description }: PageHeroProps) {
         <h1 className="mt-3 text-balance text-[clamp(2rem,6vw,3.5rem)] font-bold leading-[1.1] tracking-tight text-site-ink-strong sm:mt-4">
           {palabras.map((palabra, i) => (
             <Fragment key={i}>
-              <span className="inline-block overflow-hidden align-bottom">
+              <span className="-mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-bottom">
                 <motion.span
                   initial={{ opacity: 0, y: "0.6em" }}
                   animate={{ opacity: 1, y: 0 }}
