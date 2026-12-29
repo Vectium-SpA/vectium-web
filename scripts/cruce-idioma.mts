@@ -6,7 +6,8 @@
  * Junta las frases en español (t("…"), títulos de página y los datos que se muestran) y las
  * cruza con `src/lib/idioma/en/*.ts`. Falla si falta alguna; avisa de las que sobran.
  * Las cuatro páginas animadas llevan los dos idiomas en `src/sitio/textos/`: ahí revisa que calcen
- * en forma y que ninguna frase quede igual en los dos, salvo nombres propios.
+ * en forma y que ninguna frase quede igual en los dos, salvo nombres propios. Lo mismo con `src/sitio/paneles/*.json`,
+ * donde además revisa que exista cada imagen y cada pestaña que se nombra en `mundos.ts`.
  * No mira Farmateca (no se traduce) ni las páginas legales en inglés, que son aparte.
  */
 import fs from 'node:fs';
@@ -103,6 +104,17 @@ const calzar = (es: unknown, en: unknown, donde: string): void => {
 for (const nombre of ['comun', 'inicio', 'soluciones', 'clientes', 'cotizar', 'fuertes']) {
   const m = await import(`../src/sitio/textos/${nombre}.ts`);
   calzar(m[nombre].es, m[nombre].en, nombre);
+}
+// ---- el panel de cada cliente por dentro: textos en los dos idiomas, imagen en su carpeta y pestañas que existen ----
+const { MUNDOS } = await import('../src/sitio/mundos.ts');
+for (const [mundo, datos] of Object.entries(MUNDOS) as [string, { tabs: Record<string, string> }][]) {
+  const laminas = JSON.parse(fs.readFileSync(`src/sitio/paneles/${mundo}.json`, 'utf8')) as { id: string; archivo: string; grupo: { es: string; en: string }; es: unknown; en: unknown }[];
+  for (const l of laminas) {
+    calzar(l.es, l.en, `paneles.${mundo}.${l.id}`);
+    calzar(l.grupo.es, l.grupo.en, `paneles.${mundo}.${l.id}.grupo`);
+    if (!fs.existsSync(`public/sitio/paneles/${mundo}/${l.archivo}`)) { faltan++; console.log(`SIN IMAGEN ${mundo}/${l.archivo}`); }
+  }
+  for (const id of Object.keys(datos.tabs)) if (!laminas.some((l) => l.id === id)) { faltan++; console.log(`SIN PESTAÑA ${mundo}: ${id}`); }
 }
 console.log(faltan ? `${faltan} sin traducir` : `Sin errores (${diagnostico.size} frases en inglés)`);
 process.exit(faltan ? 1 : 0);

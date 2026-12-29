@@ -13,5 +13,7 @@ export const vistasDe = (mundo: Mundo, idioma: Idioma): Vista[] =>
     id: l.id,
     src: `/sitio/paneles/${mundo}/${l.archivo}`,
     forma: l.forma,
+    ancho: l.ancho,
+    alto: l.alto,
     grupo: l.grupo[idioma],
   }));

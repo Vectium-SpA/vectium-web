@@ -1,1 +1,1220 @@
-[{"id": "inicio", "archivo": "../../img/web-yoyos.webp", "forma": "pc", "grupo": {"es": "Venta", "en": "Sales"}, "es": {"t": "Inicio", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Inicio", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "caja", "archivo": "../../img/web-yoyos.webp", "forma": "pc", "grupo": {"es": "Venta", "en": "Sales"}, "es": {"t": "Caja", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Caja", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "pedidos", "archivo": "../../img/web-yoyos.webp", "forma": "pc", "grupo": {"es": "Venta", "en": "Sales"}, "es": {"t": "Pedidos", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Pedidos", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "cocina", "archivo": "../../img/web-yoyos.webp", "forma": "pc", "grupo": {"es": "Venta", "en": "Sales"}, "es": {"t": "Cocina", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Cocina", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "stock", "archivo": "../../img/web-yoyos.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Stock", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Stock", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "compras", "archivo": "../../img/web-yoyos.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Compras", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Compras", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "clientes", "archivo": "../../img/web-yoyos.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Clientes", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Clientes", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "reportes", "archivo": "../../img/web-yoyos.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Reportes", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Reportes", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "equipo", "archivo": "../../img/web-yoyos.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Equipo", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Equipo", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "alertas", "archivo": "../../img/web-yoyos.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Alertas", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Alertas", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "garzon", "archivo": "../../img/cel-yoyos.webp", "forma": "cel", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Garzon", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Garzon", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "comanda", "archivo": "../../img/cel-yoyos.webp", "forma": "papel", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Comanda", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Comanda", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "guia-1", "archivo": "../../img/logo-yoyos.webp", "forma": "guia", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Guia-1", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Guia-1", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "guia-2", "archivo": "../../img/logo-yoyos.webp", "forma": "guia", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Guia-2", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Guia-2", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}]
+[
+ {
+  "id": "inicio",
+  "archivo": "01-inicio.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Inicio",
+   "p": "El día completo de un vistazo: cuánto se ha vendido, quién tiene la caja y qué reservas vienen.",
+   "v": [
+    "Ventas por hora contra el sábado pasado",
+    "Pedidos por canal",
+    "Quién está en el local ahora"
+   ]
+  },
+  "en": {
+   "t": "Home",
+   "p": "The whole day at a glance: how much has sold, who is on the register and which bookings are coming.",
+   "v": [
+    "Sales by hour against last Saturday",
+    "Orders by channel",
+    "Who is in the restaurant now"
+   ]
+  }
+ },
+ {
+  "id": "pedidos",
+  "archivo": "02-pedidos.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Pedidos",
+   "p": "Salón, mesa con QR, retiro y reparto en un mismo tablero, desde que se toma hasta que se entrega.",
+   "v": [
+    "Cada canal con su color",
+    "Minutos de cada pedido",
+    "Tiempo estimado para el cliente"
+   ]
+  },
+  "en": {
+   "t": "Orders",
+   "p": "Dining room, QR table, pickup and delivery on one board, from taking the order to handing it over.",
+   "v": [
+    "A color for each channel",
+    "Minutes on every order",
+    "Estimated time for the customer"
+   ]
+  }
+ },
+ {
+  "id": "mesas",
+  "archivo": "03-mesas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Mesas",
+   "p": "El plano real del salón, el mural, la barra y la terraza, con lo que lleva cada mesa.",
+   "v": [
+    "Libre, ocupada, reservada o por cobrar",
+    "El garzón de cada mesa",
+    "Próximas reservas de hoy"
+   ]
+  },
+  "en": {
+   "t": "Tables",
+   "p": "The real floor plan: dining room, mural, bar and terrace, with what each table has ordered.",
+   "v": [
+    "Free, busy, booked or to be charged",
+    "The server for each table",
+    "Today's next bookings"
+   ]
+  }
+ },
+ {
+  "id": "tomar",
+  "archivo": "04-tomar.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Tomar pedido",
+   "p": "La carta con fotos al lado de la cuenta. Cada ronda queda separada, con su hora.",
+   "v": [
+    "Categorías y buscador",
+    "Rondas con su estado",
+    "Precuenta y cobro en la mesa"
+   ]
+  },
+  "en": {
+   "t": "Take an order",
+   "p": "The menu with photos next to the bill. Each round stays separate, with its time.",
+   "v": [
+    "Categories and search",
+    "Rounds with their status",
+    "Bill and payment at the table"
+   ]
+  }
+ },
+ {
+  "id": "cocina",
+  "archivo": "05-cocina.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Cocina y barras",
+   "p": "Las comandas ordenadas por tiempo, con la foto del plato y las notas del cliente.",
+   "v": [
+    "Aviso cuando algo se atrasa",
+    "Pedidos anulados a la vista",
+    "«Recibido» y «Listo» con un toque"
+   ]
+  },
+  "en": {
+   "t": "Kitchen and bars",
+   "p": "Tickets sorted by time, with the dish photo and the customer's notes.",
+   "v": [
+    "Warning when something runs late",
+    "Cancelled orders in view",
+    "«Received» and «Ready» with one tap"
+   ]
+  }
+ },
+ {
+  "id": "reparto",
+  "archivo": "06-reparto.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Reparto",
+   "p": "Los pedidos agrupados por zona, con su repartidor y lo que debe cobrar.",
+   "v": [
+    "Tres zonas con su valor",
+    "Asignar repartidor",
+    "Dirección, mapa y teléfono"
+   ]
+  },
+  "en": {
+   "t": "Delivery",
+   "p": "Orders grouped by zone, with their driver and what to charge.",
+   "v": [
+    "Three zones with their fee",
+    "Assign a driver",
+    "Address, map and phone"
+   ]
+  }
+ },
+ {
+  "id": "reservas",
+  "archivo": "07-reservas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Venta",
+   "en": "Sales"
+  },
+  "es": {
+   "t": "Reservas",
+   "p": "La agenda del día junto al plano de mesas, para saber dónde sentar a cada grupo.",
+   "v": [
+    "Mesa y garzón de cada reserva",
+    "Confirmar, cambiar o anular",
+    "Motivo y notas del cliente"
+   ]
+  },
+  "en": {
+   "t": "Bookings",
+   "p": "The day's agenda next to the floor plan, so you know where to seat each group.",
+   "v": [
+    "Table and server per booking",
+    "Confirm, change or cancel",
+    "Occasion and customer notes"
+   ]
+  }
+ },
+ {
+  "id": "caja",
+  "archivo": "08-caja.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Caja",
+   "en": "Register"
+  },
+  "es": {
+   "t": "Caja",
+   "p": "Cuentas abiertas, carta y cobro en una sola pantalla. Los pedidos de la página se aceptan ahí mismo.",
+   "v": [
+    "Mesa, retiro, venta local o reparto",
+    "Pedidos por aceptar",
+    "Efectivo, tarjeta o transferencia"
+   ]
+  },
+  "en": {
+   "t": "Register",
+   "p": "Open bills, menu and payment on one screen. Orders from the website are accepted right there.",
+   "v": [
+    "Table, pickup, counter or delivery",
+    "Orders to accept",
+    "Cash, card or bank transfer"
+   ]
+  }
+ },
+ {
+  "id": "vuelto",
+  "archivo": "09-vuelto.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Caja",
+   "en": "Register"
+  },
+  "es": {
+   "t": "Cobrar",
+   "p": "Se anota con cuánto paga y el sistema dice el vuelto, con la propina aparte.",
+   "v": [
+    "Propina del 10 % con un toque",
+    "Vuelto calculado",
+    "Descuento con autorización"
+   ]
+  },
+  "en": {
+   "t": "Charge",
+   "p": "Enter how much they hand over and the system tells you the change, with the tip kept apart.",
+   "v": [
+    "10% tip with one tap",
+    "Change worked out",
+    "Discounts with authorization"
+   ]
+  }
+ },
+ {
+  "id": "dividir",
+  "archivo": "10-dividir.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Caja",
+   "en": "Register"
+  },
+  "es": {
+   "t": "Dividir la cuenta",
+   "p": "Una parte en efectivo y otra con tarjeta. Siempre se ve cuánto falta.",
+   "v": [
+    "Pagado y falta por cobrar",
+    "Otro medio para cada parte",
+    "Propina de cada pago"
+   ]
+  },
+  "en": {
+   "t": "Split the bill",
+   "p": "One part in cash and another by card. You always see how much is left.",
+   "v": [
+    "Paid and still to charge",
+    "A different method for each part",
+    "Tip on each payment"
+   ]
+  }
+ },
+ {
+  "id": "turno",
+  "archivo": "11-turno.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Caja",
+   "en": "Register"
+  },
+  "es": {
+   "t": "Turno",
+   "p": "El turno de la caja con sus cuentas abiertas, lo cobrado por medio de pago y las propinas.",
+   "v": [
+    "Total cobrado en el turno",
+    "Retiros e ingresos",
+    "Propinas por garzón"
+   ]
+  },
+  "en": {
+   "t": "Shift",
+   "p": "The register shift with its open bills, takings by payment method and tips.",
+   "v": [
+    "Total taken in the shift",
+    "Cash in and out",
+    "Tips per server"
+   ]
+  }
+ },
+ {
+  "id": "propinas",
+  "archivo": "12-propinas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Caja",
+   "en": "Register"
+  },
+  "es": {
+   "t": "Propinas",
+   "p": "Lo que juntó cada garzón y lo que falta pagarle, con su comprobante.",
+   "v": [
+    "Propinas del turno",
+    "Pagada en efectivo o transferida",
+    "Comprobante para cada persona"
+   ]
+  },
+  "en": {
+   "t": "Tips",
+   "p": "What each server collected and what is still owed to them, with a receipt.",
+   "v": [
+    "Tips this shift",
+    "Paid in cash or by transfer",
+    "Receipt for each person"
+   ]
+  }
+ },
+ {
+  "id": "ventas",
+  "archivo": "13-ventas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Caja",
+   "en": "Register"
+  },
+  "es": {
+   "t": "Ventas",
+   "p": "Cada venta con su detalle: qué se pidió, cómo se pagó y qué insumos descontó.",
+   "v": [
+    "Filtro por medio de pago",
+    "Anuladas y con descuento",
+    "Buscar por número, mesa o cliente"
+   ]
+  },
+  "en": {
+   "t": "Sales",
+   "p": "Every sale in detail: what was ordered, how it was paid and which supplies it used.",
+   "v": [
+    "Filter by payment method",
+    "Cancelled and discounted",
+    "Search by number, table or customer"
+   ]
+  }
+ },
+ {
+  "id": "whatsapp",
+  "archivo": "14-whatsapp.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Clientes",
+   "en": "Customers"
+  },
+  "es": {
+   "t": "WhatsApp",
+   "p": "Diseñado para que un asistente responda lo de siempre y el equipo tome la conversación cuando quiera. Se conecta a medida.",
+   "v": [
+    "Qué chats lleva el asistente",
+    "Cuáles tomó el equipo",
+    "Devolver el chat al asistente"
+   ]
+  },
+  "en": {
+   "t": "WhatsApp",
+   "p": "Designed so an assistant answers the usual questions and the team can step in at any time. Connected to order.",
+   "v": [
+    "Chats handled by the assistant",
+    "Chats the team took over",
+    "Hand the chat back"
+   ]
+  }
+ },
+ {
+  "id": "clientes",
+  "archivo": "15-clientes.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Clientes",
+   "en": "Customers"
+  },
+  "es": {
+   "t": "Clientes",
+   "p": "La ficha se arma sola con cada pedido. Solo se le escribe a quien aceptó promociones.",
+   "v": [
+    "Frecuentes, nuevos y dormidos",
+    "Registro con QR",
+    "Cumpleaños del mes"
+   ]
+  },
+  "en": {
+   "t": "Customers",
+   "p": "The record builds itself with every order. Only those who accepted promotions get messages.",
+   "v": [
+    "Regular, new and dormant",
+    "Sign-up by QR",
+    "Birthdays this month"
+   ]
+  }
+ },
+ {
+  "id": "promociones",
+  "archivo": "16-promociones.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Clientes",
+   "en": "Customers"
+  },
+  "es": {
+   "t": "Promociones",
+   "p": "Happy hour, cupones y 2×1 con sus días, su horario y su mínimo de compra.",
+   "v": [
+    "Cupones por día y horario",
+    "Tope de usos y por cliente",
+    "Pausar sin borrar"
+   ]
+  },
+  "en": {
+   "t": "Promotions",
+   "p": "Happy hour, coupons and 2-for-1, with their days, hours and minimum purchase.",
+   "v": [
+    "Coupons by day and time",
+    "Usage and per-customer limits",
+    "Pause without deleting"
+   ]
+  }
+ },
+ {
+  "id": "carta",
+  "archivo": "17-carta.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y bodega",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Carta",
+   "p": "Precio, foto y disponibilidad de cada producto. Lo agotado se marca con un toque.",
+   "v": [
+    "228 productos por categoría",
+    "Área que prepara cada uno",
+    "«A la venta» y «Agotado»"
+   ]
+  },
+  "en": {
+   "t": "Menu",
+   "p": "Price, photo and availability of every product. Mark something sold out with one tap.",
+   "v": [
+    "228 products by category",
+    "Which area prepares each one",
+    "«On sale» and «Sold out»"
+   ]
+  }
+ },
+ {
+  "id": "recetas",
+  "archivo": "18-recetas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y bodega",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Recetas",
+   "p": "Los ingredientes de cada plato con su cantidad y su costo, para saber cuánto deja.",
+   "v": [
+    "Costo de cada ingrediente",
+    "Utilidad y margen del plato",
+    "Mínimo que debería dejar"
+   ]
+  },
+  "en": {
+   "t": "Recipes",
+   "p": "The ingredients of every dish with their quantity and cost, so you know what it leaves.",
+   "v": [
+    "Cost of each ingredient",
+    "Profit and margin per dish",
+    "The minimum it should leave"
+   ]
+  }
+ },
+ {
+  "id": "costos",
+  "archivo": "19-costos.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y bodega",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Costos y precios",
+   "p": "Todos los márgenes de la carta juntos, del más ajustado al más holgado.",
+   "v": [
+    "Margen promedio",
+    "Platos bajo su mínimo",
+    "Productos sin receta"
+   ]
+  },
+  "en": {
+   "t": "Costs and prices",
+   "p": "Every margin on the menu together, from the tightest to the most comfortable.",
+   "v": [
+    "Average margin",
+    "Dishes below their minimum",
+    "Products without a recipe"
+   ]
+  }
+ },
+ {
+  "id": "alza",
+  "archivo": "20-alza.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y bodega",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Alzas de costo",
+   "p": "Si sube un insumo, muestra qué platos toca y qué precio propone para cada uno.",
+   "v": [
+    "Margen antes y ahora",
+    "Precio sugerido",
+    "Subir o absorber el alza"
+   ]
+  },
+  "en": {
+   "t": "Cost increases",
+   "p": "If a supply goes up, it shows which dishes are affected and the price it suggests for each.",
+   "v": [
+    "Margin before and now",
+    "Suggested price",
+    "Raise prices or absorb it"
+   ]
+  }
+ },
+ {
+  "id": "inventario",
+  "archivo": "21-inventario.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y bodega",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Inventario",
+   "p": "Cuánto queda de cada insumo y en qué lugar está: bodega, cocina o barra.",
+   "v": [
+    "Stock por lugar",
+    "Bajo el mínimo",
+    "Traspasos por autorizar"
+   ]
+  },
+  "en": {
+   "t": "Inventory",
+   "p": "How much is left of every supply and where it is: storeroom, kitchen or bar.",
+   "v": [
+    "Stock by location",
+    "Below minimum",
+    "Transfers to approve"
+   ]
+  }
+ },
+ {
+  "id": "compras",
+  "archivo": "22-compras.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y bodega",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Cuentas por pagar",
+   "p": "Qué se le debe a cada proveedor y cuándo vence, para que ninguna factura se pase.",
+   "v": [
+    "Total por pagar",
+    "Lo que vence en 7 días",
+    "Pagos en partes"
+   ]
+  },
+  "en": {
+   "t": "Bills to pay",
+   "p": "What is owed to each supplier and when it is due, so no invoice slips by.",
+   "v": [
+    "Total owed",
+    "Due within 7 days",
+    "Partial payments"
+   ]
+  }
+ },
+ {
+  "id": "factura",
+  "archivo": "23-factura.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Carta y bodega",
+   "en": "Menu and stock"
+  },
+  "es": {
+   "t": "Leer una factura",
+   "p": "Cada línea del papel queda al lado de tu stock. Lo dudoso se pregunta y lo confirmado se recuerda.",
+   "v": [
+    "Cuatro pasos hasta confirmar",
+    "Sacos convertidos a gramos",
+    "Costo nuevo contra el anterior"
+   ]
+  },
+  "en": {
+   "t": "Read an invoice",
+   "p": "Every line on paper sits next to your stock. Doubts are asked and what you confirm is remembered.",
+   "v": [
+    "Four steps to confirm",
+    "Sacks converted to grams",
+    "New cost against the old one"
+   ]
+  }
+ },
+ {
+  "id": "reportes",
+  "archivo": "24-reportes.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Gestión",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Reportes",
+   "p": "Un día, una semana o un mes: cuánto se vendió, a qué hora y por qué canal. Se descarga en Excel.",
+   "v": [
+    "Ventas por día y mapa por hora",
+    "Venta por canal",
+    "Venta y propina por garzón"
+   ]
+  },
+  "en": {
+   "t": "Reports",
+   "p": "A day, a week or a month: how much sold, at what time and through which channel. Downloads to Excel.",
+   "v": [
+    "Sales by day and hourly heat map",
+    "Sales by channel",
+    "Sales and tips per server"
+   ]
+  }
+ },
+ {
+  "id": "control",
+  "archivo": "25-control.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Gestión",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Control",
+   "p": "Anulaciones y descuentos por persona, con quién los autorizó. Avisa cuando algo sale de lo normal.",
+   "v": [
+    "Motivo de cada anulación",
+    "Quién la autorizó",
+    "Aviso «Fuera de lo normal»"
+   ]
+  },
+  "en": {
+   "t": "Oversight",
+   "p": "Cancellations and discounts per person, with who approved them. It warns when something is unusual.",
+   "v": [
+    "Reason for each cancellation",
+    "Who approved it",
+    "«Out of the ordinary» flag"
+   ]
+  }
+ },
+ {
+  "id": "bitacora",
+  "archivo": "26-bitacora.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Gestión",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Bitácora",
+   "p": "Cada cambio con su persona, su hora y lo que había antes.",
+   "v": [
+    "Antes y después de cada cambio",
+    "Filtro por fecha y categoría",
+    "Aviso si alguien la alteró"
+   ]
+  },
+  "en": {
+   "t": "Activity log",
+   "p": "Every change with its person, its time and what was there before.",
+   "v": [
+    "Before and after each change",
+    "Filter by date and category",
+    "Warning if anyone altered it"
+   ]
+  }
+ },
+ {
+  "id": "equipo",
+  "archivo": "27-equipo.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Gestión",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Equipo",
+   "p": "Los permisos de cada puesto en una tabla, y cuánto demora cada garzón en responder a su mesa.",
+   "v": [
+    "Permisos por puesto",
+    "Tiempo de respuesta",
+    "Turnos de la semana"
+   ]
+  },
+  "en": {
+   "t": "Team",
+   "p": "Permissions for each role in one table, and how long each server takes to answer a table.",
+   "v": [
+    "Permissions by role",
+    "Response time",
+    "Weekly shifts"
+   ]
+  }
+ },
+ {
+  "id": "qr",
+  "archivo": "28-qr.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Gestión",
+   "en": "Management"
+  },
+  "es": {
+   "t": "QR de mesas",
+   "p": "Un código por mesa para ver la carta, pedir y llamar al garzón.",
+   "v": [
+    "Salón, mural, barra y terraza",
+    "Hoja lista para imprimir",
+    "Agregar o desactivar mesas"
+   ]
+  },
+  "en": {
+   "t": "Table QR codes",
+   "p": "One code per table to see the menu, order and call the server.",
+   "v": [
+    "Dining room, mural, bar and terrace",
+    "Sheet ready to print",
+    "Add or turn off tables"
+   ]
+  }
+ },
+ {
+  "id": "configuracion",
+  "archivo": "29-configuracion.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Gestión",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Configuración",
+   "p": "Los tiempos que se le prometen al cliente se ajustan solos según lo que hay en cocina.",
+   "v": [
+    "Tiempo de retiro y de reparto",
+    "Aviso de alta demanda",
+    "Zonas, áreas y medios de pago"
+   ]
+  },
+  "en": {
+   "t": "Settings",
+   "p": "The times promised to customers adjust on their own, based on what is in the kitchen.",
+   "v": [
+    "Pickup and delivery times",
+    "High-demand notice",
+    "Zones, areas and payment methods"
+   ]
+  }
+ },
+ {
+  "id": "garzon",
+  "archivo": "30-garzon.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Garzón",
+   "p": "Sus mesas primero: cuáles tienen gente, hace cuánto y cuánto llevan.",
+   "v": [
+    "Minutos y total de cada mesa",
+    "Reservas que vienen",
+    "Sonido y vibración al llamar"
+   ]
+  },
+  "en": {
+   "t": "Server",
+   "p": "Their own tables first: which ones are busy, for how long and how much so far.",
+   "v": [
+    "Minutes and total per table",
+    "Upcoming bookings",
+    "Sound and vibration on calls"
+   ]
+  }
+ },
+ {
+  "id": "comanda",
+  "archivo": "31-comanda.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Tomar pedido",
+   "p": "La carta completa en el celular, con la cuenta siempre a mano.",
+   "v": [
+    "Buscar por nombre o categoría",
+    "Precuenta desde la mesa",
+    "Cobrar sin ir a la caja"
+   ]
+  },
+  "en": {
+   "t": "Take an order",
+   "p": "The full menu on the phone, with the bill always at hand.",
+   "v": [
+    "Search by name or category",
+    "Print the bill from the table",
+    "Charge without going to the register"
+   ]
+  }
+ },
+ {
+  "id": "cel-cocina",
+  "archivo": "32-cel-cocina.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Cocina",
+   "p": "La pantalla de la cocina, en un celular o una tablet.",
+   "v": [
+    "Minutos contra la meta",
+    "Opciones y notas del plato",
+    "Listos por entregar"
+   ]
+  },
+  "en": {
+   "t": "Kitchen",
+   "p": "The kitchen screen, on a phone or a tablet.",
+   "v": [
+    "Minutes against the target",
+    "Dish options and notes",
+    "Ready to be served"
+   ]
+  }
+ },
+ {
+  "id": "entregas",
+  "archivo": "33-entregas.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Repartidor",
+   "p": "Solo sus entregas, con dirección, mapa y cuánto cobrar.",
+   "v": [
+    "Abrir la dirección en el mapa",
+    "Llamar al cliente",
+    "«Entregado» o «No se pudo»"
+   ]
+  },
+  "en": {
+   "t": "Driver",
+   "p": "Only their deliveries, with address, map and how much to charge.",
+   "v": [
+    "Open the address on the map",
+    "Call the customer",
+    "«Delivered» or «Couldn't deliver»"
+   ]
+  }
+ },
+ {
+  "id": "cel-inicio",
+  "archivo": "34-cel-inicio.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "El día en la mano",
+   "p": "La dueña ve cómo va el local sin estar ahí.",
+   "v": [
+    "Ventas de hoy",
+    "Por cobrar y por aprobar",
+    "Ventas por hora"
+   ]
+  },
+  "en": {
+   "t": "The day in hand",
+   "p": "The owner sees how the restaurant is doing without being there.",
+   "v": [
+    "Today's sales",
+    "To charge and to approve",
+    "Sales by hour"
+   ]
+  }
+ },
+ {
+  "id": "papel-cocina",
+  "archivo": "35-papel-cocina.webp",
+  "forma": "papel",
+  "ancho": 896,
+  "alto": 742,
+  "grupo": {
+   "es": "Lo que imprime",
+   "en": "What it prints"
+  },
+  "es": {
+   "t": "Comanda de cocina",
+   "p": "Sale con la mesa en grande y las opciones de cada plato debajo.",
+   "v": [
+    "Número y mesa",
+    "Opciones elegidas",
+    "Notas del cliente"
+   ]
+  },
+  "en": {
+   "t": "Kitchen ticket",
+   "p": "It prints with the table in large type and each dish's options below.",
+   "v": [
+    "Order number and table",
+    "Chosen options",
+    "Customer notes"
+   ]
+  }
+ },
+ {
+  "id": "papel-barra",
+  "archivo": "36-papel-barra.webp",
+  "forma": "papel",
+  "ancho": 896,
+  "alto": 562,
+  "grupo": {
+   "es": "Lo que imprime",
+   "en": "What it prints"
+  },
+  "es": {
+   "t": "Comanda de barra",
+   "p": "La barra recibe solo los tragos y bebidas, aparte de la cocina.",
+   "v": [
+    "Solo lo de su área",
+    "Cantidad en grande",
+    "Misma mesa y mismo número"
+   ]
+  },
+  "en": {
+   "t": "Bar ticket",
+   "p": "The bar gets only the drinks, separate from the kitchen.",
+   "v": [
+    "Only its own area",
+    "Large quantities",
+    "Same table and number"
+   ]
+  }
+ },
+ {
+  "id": "papel-precuenta",
+  "archivo": "37-papel-precuenta.webp",
+  "forma": "papel",
+  "ancho": 896,
+  "alto": 1335,
+  "grupo": {
+   "es": "Lo que imprime",
+   "en": "What it prints"
+  },
+  "es": {
+   "t": "Precuenta",
+   "p": "Para que el cliente revise antes de pagar, con la propina sugerida aparte.",
+   "v": [
+    "Detalle con precios",
+    "Total con y sin propina",
+    "Avisa que no es boleta"
+   ]
+  },
+  "en": {
+   "t": "Bill",
+   "p": "For the customer to check before paying, with the suggested tip shown apart.",
+   "v": [
+    "Items with prices",
+    "Total with and without tip",
+    "States it is not a tax receipt"
+   ]
+  }
+ },
+ {
+  "id": "guia-factura",
+  "archivo": "38-guia-factura.webp",
+  "forma": "guia",
+  "ancho": 1638,
+  "alto": 1079,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "De la factura al margen",
+   "p": "El recorrido completo dibujado: quién hace cada paso y qué hace el sistema.",
+   "v": [
+    "Doce pasos en orden",
+    "Un color según quién lo hace",
+    "Responsable de cada paso"
+   ]
+  },
+  "en": {
+   "t": "From invoice to margin",
+   "p": "The full journey, drawn out: who does each step and what the system does.",
+   "v": [
+    "Twelve steps in order",
+    "A color for who does it",
+    "Who is responsible for each step"
+   ]
+  }
+ },
+ {
+  "id": "guia-internet",
+  "archivo": "39-guia-internet.webp",
+  "forma": "guia",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "Ayuda en el panel",
+   "p": "La ayuda vive dentro del sistema: se busca lo que hay que hacer y se abre esa pantalla.",
+   "v": [
+    "Pasos cortos y numerados",
+    "Qué hacer si algo pasa",
+    "Temas para cada puesto"
+   ]
+  },
+  "en": {
+   "t": "Help in the dashboard",
+   "p": "Help lives inside the system: search what you need to do and open that screen.",
+   "v": [
+    "Short, numbered steps",
+    "What to do if something happens",
+    "Topics for each role"
+   ]
+  }
+ },
+ {
+  "id": "guia-llamado",
+  "archivo": "40-guia-llamado.webp",
+  "forma": "guia",
+  "ancho": 1638,
+  "alto": 1079,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "El llamado de la mesa",
+   "p": "Qué pasa desde que el cliente llama al garzón hasta que alguien responde.",
+   "v": [
+    "El celular suena y vibra",
+    "Aviso si nadie responde",
+    "Resumen al final del turno"
+   ]
+  },
+  "en": {
+   "t": "The table's call",
+   "p": "What happens from the moment a customer calls the server until someone answers.",
+   "v": [
+    "The phone rings and vibrates",
+    "Alert if nobody answers",
+    "Summary at the end of the shift"
+   ]
+  }
+ },
+ {
+  "id": "guia-delivery",
+  "archivo": "41-guia-delivery.webp",
+  "forma": "guia",
+  "ancho": 1638,
+  "alto": 1079,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "El reparto, paso a paso",
+   "p": "El camino de un pedido desde la página hasta la puerta.",
+   "v": [
+    "Cliente nuevo o conocido",
+    "Tiempo según la cocina",
+    "Seguimiento por etapas"
+   ]
+  },
+  "en": {
+   "t": "Delivery, step by step",
+   "p": "An order's journey from the website to the door.",
+   "v": [
+    "New or known customer",
+    "Time based on the kitchen",
+    "Tracking by stages"
+   ]
+  }
+ },
+ {
+  "id": "guia-control",
+  "archivo": "42-guia-control.webp",
+  "forma": "guia",
+  "ancho": 1638,
+  "alto": 1079,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "Cómo funciona el control",
+   "p": "Por qué se pide motivo y clave, y qué ve la dueña después.",
+   "v": [
+    "Motivo y clave para anular",
+    "Todo queda anotado",
+    "Aviso cuando algo se sale"
+   ]
+  },
+  "en": {
+   "t": "How oversight works",
+   "p": "Why a reason and a code are required, and what the owner sees afterwards.",
+   "v": [
+    "Reason and code to cancel",
+    "Everything is recorded",
+    "Alert when something is off"
+   ]
+  }
+ }
+]

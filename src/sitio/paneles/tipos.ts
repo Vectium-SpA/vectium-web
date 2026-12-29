@@ -9,6 +9,9 @@ export interface Lamina {
   archivo: string;
   /** Pantalla de computador, de celular, algo que se imprime o una hoja de las guías de uso. */
   forma: 'pc' | 'cel' | 'papel' | 'guia';
+  /** Medida real de la imagen. */
+  ancho: number;
+  alto: number;
   grupo: Bilingue<string>;
   es: Texto;
   en: Texto;
@@ -26,5 +29,7 @@ export interface Vista extends Texto {
   id: string;
   src: string;
   forma: Lamina['forma'];
+  ancho: number;
+  alto: number;
   grupo: string;
 }

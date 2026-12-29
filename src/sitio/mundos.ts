@@ -30,7 +30,7 @@ export const MUNDOS: Record<Mundo, DatosMundo> = {
     dia: ['#f3ead6', '#f5cf72', '#f3b49c', '#ffffff'],
     ac: ['#f2b630', '#8a5a00'],
     k: '#f2b630',
-    tabs: { inicio: 'home', caja: 'coin', pedidos: 'receipt', cocina: 'bell', stock: 'package', compras: 'truck', reportes: 'chart-bar', equipo: 'users' },
+    tabs: { inicio: 'home', caja: 'coin', areas: 'bell', reparto: 'truck', recetas: 'package', factura: 'receipt', reportes: 'chart-bar', equipo: 'users' },
     pi: ['list', 'spark', 'pin', 'translate'],
   },
   mhj: {
@@ -42,7 +42,7 @@ export const MUNDOS: Record<Mundo, DatosMundo> = {
     dia: ['#efe9d2', '#a9c98f', '#f0b98a', '#ffffff'],
     ac: ['#a6cc8e', '#3b6b34'],
     k: '#b9dc8f',
-    tabs: { inicio: 'home', caja: 'coin', pedidos: 'receipt', cocina: 'bell', stock: 'package', compras: 'truck', reportes: 'chart-bar', equipo: 'users' },
+    tabs: { inicio: 'home', caja: 'coin', cotizaciones: 'file-text', agenda: 'calendar', productos: 'package', factura: 'receipt', produccion: 'layers', reportes: 'chart-bar' },
     pi: ['box', 'list', 'calendar', 'pin'],
   },
   yoyos: {
@@ -54,7 +54,7 @@ export const MUNDOS: Record<Mundo, DatosMundo> = {
     dia: ['#fbe9d2', '#ffcf5a', '#ff9d9d', '#ffffff'],
     ac: ['#ffcc03', '#a8101b'],
     k: '#ffcc03',
-    tabs: { inicio: 'home', caja: 'coin', pedidos: 'receipt', cocina: 'bell', stock: 'package', compras: 'truck', reportes: 'chart-bar', equipo: 'users' },
+    tabs: { inicio: 'home', mesas: 'table', cocina: 'bell', caja: 'coin', reparto: 'truck', inventario: 'package', factura: 'receipt', reportes: 'chart-bar' },
     pi: ['list', 'calendar', 'pin', 'translate'],
   },
 };

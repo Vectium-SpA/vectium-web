@@ -147,7 +147,7 @@ export function Recorrido({ vistas, textos: t }: Props) {
               onTouchEnd={alSoltar}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img key={v.id} src={v.src} alt={`${v.t}: ${v.p}`} />
+              <img key={v.id} src={v.src} width={v.ancho} height={v.alto} alt={`${v.t}: ${v.p}`} />
             </div>
             <button type="button" className="rc-lupa" onClick={() => setGrande(!grande)}>
               {grande ? t.achicar : t.ampliar}
