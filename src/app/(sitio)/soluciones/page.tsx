@@ -1,30 +1,14 @@
-import type { Metadata } from "next";
-import { alternativas } from "@/lib/idioma/metadatos";
-import { SolutionsSection } from "@/components/sections/SolutionsSection";
-import { TechStackSection } from "@/components/sections/TechStackSection";
-import { PageHero } from "@/components/layout/PageHero";
-import { DiagnosticoCTA } from "@/components/sections/DiagnosticoCTA";
-import { SolucionesContent } from "./SolucionesContent";
+import type { Metadata } from 'next';
+import { alternativas } from '@/lib/idioma/metadatos';
+import { PaginaSoluciones } from '@/sitio/paginas/Soluciones';
 
 export const metadata: Metadata = {
-  alternates: alternativas("/soluciones"),
-  title: "Soluciones",
+  title: 'Soluciones',
   description:
-    "Plataformas a medida, aplicaciones móviles, sitios web, sistemas de gestión e integraciones, hechos para cómo funciona tu negocio.",
+    'Tomamos lo que hoy tienes repartido (cuaderno, planilla, WhatsApp, boletas) y lo convertimos en un solo sistema a tu medida: compras, stock, reportes, equipo y página web.',
+  alternates: alternativas('/soluciones'),
 };
 
-export default function SolucionesPage() {
-  return (
-    <>
-      <PageHero
-        badge="Nuestros Servicios"
-        title="Soluciones digitales que transforman"
-        description="Desde software a medida hasta apps móviles, creamos productos digitales que impulsan el crecimiento de tu negocio."
-      />
-      <SolutionsSection />
-      <DiagnosticoCTA titulo="¿No sabes cuál necesitas?" />
-      <SolucionesContent />
-      <TechStackSection />
-    </>
-  );
+export default function Page() {
+  return <PaginaSoluciones idioma="es" />;
 }

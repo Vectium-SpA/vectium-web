@@ -1,0 +1,242 @@
+/* Lo que el sitio suma al borrador. Igual que el resto, todo cuelga de `.vx`: Farmateca nunca
+   tiene ese ancestro, y esta hoja solo se carga en las páginas del sitio. */
+.vx {
+  --ac: #8fbcff;
+  --peso: 660;
+  --c0: #07090d;
+  --c1: #16264a;
+  --c2: #5f6f8c;
+  --c3: #c9d6ea;
+  min-height: 100svh;
+}
+[data-theme='light'] .vx {
+  --ac: #0b4fc4;
+  --c0: #d3deef;
+  --c1: #8fb0ea;
+  --c2: #ffffff;
+  --c3: #6f95d8;
+}
+
+/* barra */
+.vx .cab .tema .vi:nth-child(2),
+[data-theme='light'] .vx .cab .tema .vi:nth-child(1) {
+  display: none;
+}
+[data-theme='light'] .vx .cab .tema .vi:nth-child(2) {
+  display: block;
+}
+.vx .cab a.mini {
+  text-decoration: none;
+}
+.vx .cab .salta {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  background: var(--sol);
+  color: var(--solt);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+}
+.vx .cab .salta:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.vx .pieg .pd a {
+  text-decoration: none;
+  justify-self: start;
+}
+.vx .pieg .pd a:hover {
+  color: var(--ac);
+}
+
+/* la primera tarjeta ya está a la vista antes de que cargue el motor */
+.vx .carta.entra {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vx .entra .pal > span {
+    animation: vx-sube 0.95s var(--ease) calc(var(--i) * 45ms) both;
+  }
+}
+@keyframes vx-sube {
+  from {
+    transform: translateY(118%);
+  }
+}
+.vx .pieg:not(.quieto) {
+  visibility: hidden;
+}
+/* el hueco del dibujo tiene su alto desde el principio: nada salta cuando llega */
+.vx .fuerte:empty {
+  aspect-ratio: 360 / 220;
+  max-width: 440px;
+}
+.vx .dib:empty {
+  aspect-ratio: 360 / 220;
+}
+@media (max-width: 760px) {
+  .vx .fuerte:empty {
+    max-width: 300px;
+    margin-inline: auto;
+  }
+}
+
+/* imagen fija si el equipo no tiene WebGL2 */
+.vx .fondo-fijo {
+  display: none;
+}
+.vx[data-fijo] .fondo-fijo {
+  display: block;
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  background: center / cover no-repeat;
+}
+.vx[data-fijo] .lienzo,
+.vx[data-fijo] .carga {
+  display: none;
+}
+
+/* paso entre páginas */
+.vx .filo {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 60;
+  width: 200px;
+  height: 200px;
+  margin: -100px;
+  overflow: visible;
+  pointer-events: none;
+  visibility: hidden;
+}
+.vx .filo path {
+  transform: scale(0);
+}
+.vx .filo.ve {
+  visibility: visible;
+  view-transition-name: vx-filo;
+}
+.vx-paso::view-transition-group(*),
+.vx-paso::view-transition-old(root),
+.vx-paso::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.vx-paso::view-transition-new(vx-filo),
+.vx-paso::view-transition-old(vx-filo) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.vx-paso::view-transition-old(vx-filo) {
+  display: none;
+}
+
+/* ---- lectura: sin JavaScript, o si la persona lo pide, el mismo texto de corrido ---- */
+.vx[data-lectura] .escenario {
+  position: static;
+  height: auto;
+  pointer-events: auto;
+  padding: 116px 0 10px;
+}
+.vx[data-lectura] .escenario .carta {
+  position: static !important;
+  translate: none !important;
+  visibility: visible;
+  opacity: 1;
+  width: min(820px, calc(100% - 40px)) !important;
+  max-height: none !important;
+  overflow: visible;
+  margin: 0 auto 56px;
+  text-align: left !important;
+  display: block;
+}
+.vx[data-lectura] .pal > span {
+  transform: none;
+}
+.vx[data-lectura] .re {
+  grid-template-rows: 1fr;
+}
+.vx[data-lectura] .re p {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.vx[data-lectura] :is(.espacios, .lienzo, .carga, .mesa, .fuerte, .dib, .baja, .marq, .mini3, .esf, .camb, .salta, .mm) {
+  display: none !important;
+}
+.vx[data-lectura] .marc,
+.vx[data-lectura] .globo,
+.vx[data-lectura] .pu2,
+.vx[data-lectura] .rr {
+  display: block;
+}
+.vx[data-lectura] .pieg {
+  position: relative;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  margin: 0 auto 14px;
+}
+
+/* ---- páginas de apoyo: barra y pie nuevos; el contenido conserva su armado y toma estos colores ---- */
+.vx .pieg.quieto {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+  margin: 40px 0 0;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  margin-inline: 14px;
+}
+.vx:where([data-pag='apoyo']) {
+  --site-bg: #070a10;
+  --site-bg-deep: #070a10;
+  --site-surface: #0d1320;
+  --site-border: rgba(205, 222, 255, 0.16);
+  --site-ink: #e6ebf5;
+  --site-ink-strong: #f7f9fd;
+  --site-muted: #a9b4c8;
+  --site-muted-dim: #8390a8;
+  --site-accent: #8fbcff;
+  --site-accent-light: #bcd6ff;
+  --site-accent-pale: #e6f0ff;
+  --font-site-serif: var(--font-archivo), system-ui, sans-serif;
+  --font-site-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-site-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  background: var(--site-bg);
+}
+[data-theme='light'] .vx:where([data-pag='apoyo']) {
+  --site-bg: #f6f9fd;
+  --site-bg-deep: #e9eff9;
+  --site-surface: #eaf0f9;
+  --site-border: rgba(38, 82, 170, 0.2);
+  --site-ink: #1a2540;
+  --site-ink-strong: #081022;
+  --site-muted: #475674;
+  --site-muted-dim: #5d6c8a;
+  --site-accent: #0b4fc4;
+  --site-accent-light: #1b5fe8;
+  --site-accent-pale: #e6eefb;
+}
+.vx .apoyo h1 {
+  font-family: var(--letrat), var(--letra), sans-serif;
+  font-stretch: var(--anchot);
+  font-weight: var(--peso);
+  letter-spacing: -0.022em;
+}
+.vx .apoyo h2 {
+  font-stretch: 118%;
+}
+
+/* enlaces dentro de un texto: el reinicio de Tailwind les quita el subrayado */
+.vx .propio a,
+.vx .aviso-pri p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,4 +1,4 @@
-import Pagina from "@/app/sobre-nosotros/page";
+import Pagina from "@/app/(sitio)/sobre-nosotros/page";
 import { metadatosEn } from "@/lib/idioma/metadatos";
 
 export const metadata = metadatosEn(

@@ -1,12 +1,12 @@
-import Pagina from "@/app/page";
-import { metadatosEn } from "@/lib/idioma/metadatos";
+import { metadatosEn } from '@/lib/idioma/metadatos';
+import { PaginaInicio } from '@/sitio/paginas/Inicio';
 
 export const metadata = metadatosEn(
-  "/",
-  "Software tailored to your business",
-  "Chilean technology company specializing in custom software: platforms, apps and management systems built around how each business works."
+  '/',
+  'Nothing generic. Built for you',
+  'Custom software, made in Chile, to run your whole business from any screen: sales, stock, invoices, team and website.',
 );
 
 export default function Page() {
-  return <Pagina />;
+  return <PaginaInicio idioma="en" />;
 }

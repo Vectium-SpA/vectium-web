@@ -1,12 +1,12 @@
-import Pagina from "@/app/soluciones/page";
-import { metadatosEn } from "@/lib/idioma/metadatos";
+import { metadatosEn } from '@/lib/idioma/metadatos';
+import { PaginaSoluciones } from '@/sitio/paginas/Soluciones';
 
 export const metadata = metadatosEn(
-  "/soluciones",
-  "Solutions",
-  "Custom platforms, mobile apps, websites, management systems and integrations, built around how your business works."
+  '/soluciones',
+  'Solutions',
+  'We take what you have scattered (notebook, spreadsheet, WhatsApp, receipts) and turn it into one system made for you: purchases, stock, reports, team and website.',
 );
 
 export default function Page() {
-  return <Pagina />;
+  return <PaginaSoluciones idioma="en" />;
 }

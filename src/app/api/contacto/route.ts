@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { contactoApiSchema } from '@/lib/validations/contact';
+import { contactoApiSchema, NECESIDADES } from '@/lib/validations/contact';
+import { leerDato } from '@/lib/contacto/dato';
 import {
   anotarCorreo,
   guardarConsulta,
@@ -9,6 +10,7 @@ import {
 } from '@/lib/contacto/registro';
 import {
   avisarConsulta,
+  avisarCotizacion,
   avisarSuscripcion,
   confirmarSuscripcion,
   responderConsulta,
@@ -24,7 +26,11 @@ function respuesta(status: number, error: string) {
 }
 
 /**
- * POST /api/contacto — formulario de contacto y newsletter del sitio corporativo.
+ * POST /api/contacto — formularios del sitio corporativo.
+ *
+ *   `cotizacion`: el de /cotizar. Un WhatsApp o un correo, y mensaje opcional.
+ *   `contacto`: el formato anterior (correo y mensaje obligatorios). Sigue siendo válido.
+ *   `newsletter`: suscripción a novedades.
  *
  *   1. Valida en el servidor (Zod), descarta bots (honeypot) y limita por IP.
  *   2. Guarda la consulta en Firestore: nada se pierde aunque falle el correo.
@@ -77,7 +83,23 @@ export async function POST(req: NextRequest) {
   let aviso: EstadoCorreo;
   let auto: EstadoCorreo;
 
-  if (data.tipo === 'contacto') {
+  if (data.tipo === 'cotizacion') {
+    const dato = leerDato(data.dato)!; // ya lo validó el esquema
+    const email = 'email' in dato ? dato.email : undefined;
+    const telefono = 'telefono' in dato ? dato.telefono : undefined;
+    const ficha = {
+      nombre: data.name,
+      email,
+      telefono,
+      necesita: [...new Set(data.necesita)].map((n) => NECESIDADES[n]),
+      mensaje: data.message?.trim() || undefined,
+      idioma: data.idioma === 'en' ? 'inglés' : 'español',
+    };
+    id = await guardarConsulta({ tipo: 'cotizacion', ...ficha, origen: 'vectium.cl/cotizar', ipHash });
+    aviso = await avisarCotizacion(ficha);
+    // La respuesta automática solo existe por correo; por WhatsApp responde una persona.
+    auto = email ? await responderConsulta(email) : 'omitido';
+  } else if (data.tipo === 'contacto') {
     const consulta = {
       name: data.name.trim(),
       email: data.email.trim().toLowerCase(),

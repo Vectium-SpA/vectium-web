@@ -1,0 +1,567 @@
+/* Paneles genéricos dibujados en HTML. Resolución fija; el equipo los escala. Ningún dato es de un cliente. */
+.vx .ap {
+  --b0: #0a0e17;
+  --b1: #111827;
+  --b2: #182236;
+  --li: rgba(190, 210, 245, 0.13);
+  --t: #eef3fc;
+  --s: #93a2bd;
+  --a: #7fb2ff;
+  --a2: #d7e3f7;
+  --ok: #5fe0a6;
+  --al: #ffb95c;
+  --ra: 18px;
+  --fl: var(--font-archivo);
+  position: relative;
+  overflow: hidden;
+  background: var(--b0);
+  color: var(--t);
+  font:
+    500 17px/1.35 var(--fl),
+    system-ui,
+    sans-serif;
+  font-stretch: 105%;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+.vx .ap * {
+  box-sizing: border-box;
+}
+.vx .ap b {
+  font-weight: 680;
+}
+.vx .ap .s {
+  color: var(--s);
+}
+.vx .ap i {
+  font-style: normal;
+}
+.vx .ap[data-piel='resto'] {
+  --b0: #130c08;
+  --b1: #1f140d;
+  --b2: #2d1d12;
+  --li: rgba(255, 205, 150, 0.15);
+  --t: #fff4e6;
+  --s: #c3a78c;
+  --a: #ffb13d;
+  --a2: #ff6a3d;
+}
+.vx .ap[data-piel='vivero'] {
+  --b0: #f4f0e3;
+  --b1: #fffdf5;
+  --b2: #e9ecd6;
+  --li: rgba(50, 70, 40, 0.16);
+  --t: #22301f;
+  --s: #6f7a62;
+  --a: #3f7a43;
+  --a2: #c65f2b;
+  --ok: #3f8f55;
+  --al: #c9791b;
+}
+.vx .ap[data-piel='tienda'] {
+  --b0: #f2f4f9;
+  --b1: #fff;
+  --b2: #e6ebf6;
+  --li: rgba(30, 45, 90, 0.13);
+  --t: #121a30;
+  --s: #66708a;
+  --a: #4a4cf0;
+  --a2: #ef3f7f;
+  --ok: #1ea56b;
+  --al: #d98308;
+}
+.vx .ap[data-piel='taller'] {
+  --b0: #0f1213;
+  --b1: #191e20;
+  --b2: #242b2e;
+  --li: rgba(210, 230, 230, 0.14);
+  --t: #eef4f3;
+  --s: #94a5a4;
+  --a: #28d3b0;
+  --a2: #f2d64b;
+}
+.vx .ap.mac {
+  width: 1280px;
+  height: 800px;
+  display: grid;
+  grid-template-columns: 216px 1fr;
+}
+.vx .ap.pad {
+  width: 1180px;
+  height: 820px;
+}
+.vx .ap.tel {
+  width: 390px;
+  height: 844px;
+}
+.vx .ap .lat {
+  background: var(--b1);
+  border-right: 1px solid var(--li);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.vx .ap .mar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 18px;
+  font-size: 18px;
+  font-weight: 720;
+}
+.vx .ap .mar em {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(140deg, var(--a), var(--a2));
+  display: grid;
+  place-items: center;
+  color: var(--b0);
+}
+.vx .ap .mar svg {
+  width: 21px;
+  height: 21px;
+}
+.vx .ap .me {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 13px;
+  color: var(--s);
+  font-size: 16px;
+}
+.vx .ap .me svg {
+  width: 19px;
+  height: 19px;
+}
+.vx .ap .me.on {
+  background: var(--b2);
+  color: var(--t);
+  box-shadow: inset 0 0 0 1px var(--li);
+}
+.vx .ap .me.on svg {
+  color: var(--a);
+}
+.vx .ap svg.ic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vx .ap .cu {
+  padding: 22px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+.vx .ap .ar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+}
+.vx .ap .ar h4 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  margin-right: auto;
+}
+.vx .ap .pi {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: var(--b2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.vx .ap .pi::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--ok);
+}
+.vx .ap .pi.no::before {
+  display: none;
+}
+.vx .ap .pi.al::before {
+  background: var(--al);
+}
+.vx .ap .av {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  background: linear-gradient(140deg, var(--a), var(--a2));
+  color: var(--b0);
+  flex: none;
+}
+.vx .ap .ca {
+  background: var(--b1);
+  border: 1px solid var(--li);
+  border-radius: var(--ra);
+  padding: 18px 20px;
+  min-width: 0;
+  position: relative;
+}
+.vx .ap .ca > h5 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 640;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vx .ap .ca > h5 span {
+  color: var(--s);
+  font-weight: 500;
+  font-size: 14px;
+}
+.vx .ap .kp {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.vx .ap .kp .ca {
+  padding: 15px 18px;
+}
+.vx .ap .kp b {
+  display: block;
+  font-size: 31px;
+  letter-spacing: -0.03em;
+  margin: 3px 0 2px;
+  line-height: 1.1;
+}
+.vx .ap .kp .s {
+  font-size: 14px;
+}
+.vx .ap .kp .su {
+  color: var(--ok);
+  font-size: 14px;
+}
+.vx .ap .kp .su.al {
+  color: var(--al);
+}
+.vx .ap .g2 {
+  display: grid;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+.vx .ap .fi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  border-top: 1px solid var(--li);
+  font-size: 16px;
+}
+.vx .ap .fi:first-of-type {
+  border-top: 0;
+}
+.vx .ap .fi > :nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.vx .ap .ba {
+  height: 9px;
+  border-radius: 5px;
+  background: var(--b2);
+  overflow: hidden;
+  position: relative;
+}
+.vx .ap .ba i {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--a), var(--a2));
+  transform-origin: 0 50%;
+}
+.vx .ap .bt2 {
+  height: 46px;
+  border-radius: 14px;
+  background: var(--a);
+  color: var(--b0);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+.vx .ap .hoja {
+  background: #fbfaf6;
+  color: #30343c;
+  border-radius: 10px;
+  padding: 26px 28px;
+  font-size: 15px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+.vx .ap .hoja u {
+  display: block;
+  height: 9px;
+  border-radius: 5px;
+  background: #d9d7cf;
+  text-decoration: none;
+}
+.vx .ap .hoja .ln {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #e6e3da;
+}
+.vx .ap .haz {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--a) 50%, transparent));
+  border-bottom: 3px solid var(--a);
+}
+.vx .ap .sw {
+  width: 46px;
+  height: 27px;
+  border-radius: 14px;
+  background: var(--b2);
+  box-shadow: inset 0 0 0 1px var(--li);
+  position: relative;
+  transition: background 0.3s;
+}
+.vx .ap .sw::after {
+  content: '';
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  border-radius: 11px;
+  background: #fff;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.vx .ap .sw.on {
+  background: var(--a);
+}
+.vx .ap .sw.on::after {
+  transform: translateX(19px);
+}
+.vx .ap .mt {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  align-items: center;
+  gap: 0;
+  font-size: 15px;
+}
+.vx .ap .mt > * {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--li);
+}
+.vx .ap .mt > *:nth-child(5n + 1) {
+  justify-content: flex-start;
+}
+.vx .ap .mt > *:nth-child(-n + 5) {
+  border: 0;
+  color: var(--s);
+  height: 32px;
+  font-size: 14px;
+}
+.vx .ap .pr {
+  border-radius: 15px;
+  background: var(--b1);
+  border: 1px solid var(--li);
+  padding: 12px;
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.vx .ap .pr .fo {
+  height: 72px;
+  border-radius: 10px;
+  background: radial-gradient(
+    circle at 34% 28%,
+    color-mix(in srgb, var(--c, var(--a)) 88%, #fff),
+    color-mix(in srgb, var(--c, var(--a)) 62%, #000) 78%
+  );
+  margin-bottom: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.vx .ap .pr .fo {
+  display: grid;
+  place-items: center;
+}
+.vx .ap .pr .fo svg {
+  height: 46%;
+  width: auto;
+  stroke-width: 1.2;
+  color: #fff;
+  opacity: 0.82;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+.vx .ap .bu {
+  max-width: 80%;
+  padding: 11px 15px;
+  border-radius: 19px;
+  font-size: 16px;
+  line-height: 1.35;
+  background: var(--b2);
+}
+.vx .ap .bu.yo {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--ok) 34%, var(--b1));
+}
+.vx .ap .isla {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 112px;
+  height: 32px;
+  margin-left: -56px;
+  border-radius: 16px;
+  background: #000;
+  z-index: 5;
+}
+.vx .ap .hora {
+  display: flex;
+  justify-content: space-between;
+  padding: 17px 30px 0;
+  height: 54px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+/* equipos: dibujo propio, sin marcas */
+.vx .eq {
+  position: relative;
+  flex: none;
+}
+.vx .eq .pan {
+  position: absolute;
+  overflow: hidden;
+  background: #000;
+}
+.vx .eq .ap {
+  transform-origin: 0 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.vx .eq-mac .tapa {
+  position: relative;
+  aspect-ratio: 1.555;
+  border-radius: 2.4% 2.4% 0.8% 0.8%/3.6% 3.6% 1.2% 1.2%;
+  background: #050608;
+  box-shadow:
+    0 0 0 0.14em #9aa3b0,
+    0 0 0 0.2em #3a414c,
+    inset 0 0 0 0.1em #22262d;
+}
+.vx .eq-mac .pan {
+  left: 1.5%;
+  right: 1.5%;
+  top: 2.2%;
+  bottom: 2.4%;
+  border-radius: 1.1%/1.7%;
+}
+.vx .eq-mac .pie2 {
+  position: relative;
+  height: 0;
+  padding-bottom: 2.7%;
+  margin: 0 -7.5%;
+  border-radius: 0.3em 0.3em 1.6em 1.6em/0.2em 0.2em 1.1em 1.1em;
+  background: linear-gradient(#e6eaf0, #aab2be 34%, #6d7683 78%, #414854);
+  box-shadow: 0 1.6em 3em -1em rgba(0, 0, 0, 0.6);
+}
+.vx .eq-mac .pie2::after {
+  content: '';
+  position: absolute;
+  left: 43%;
+  right: 43%;
+  top: 0;
+  height: 38%;
+  border-radius: 0 0 0.6em 0.6em;
+  background: #8b94a2;
+}
+.vx .eq-pad .marco {
+  position: relative;
+  aspect-ratio: 1.405;
+  border-radius: 5%/7%;
+  background: #050608;
+  box-shadow:
+    0 0 0 0.13em #aab2be,
+    0 0 0 0.19em #474e59,
+    0 2em 4em -1.4em rgba(0, 0, 0, 0.7);
+}
+.vx .eq-pad .pan {
+  inset: 3.4% 2.5%;
+  border-radius: 2.7%/3.8%;
+}
+.vx .eq-tel .marco {
+  position: relative;
+  aspect-ratio: 0.476;
+  border-radius: 16%/7.6%;
+  background: #050608;
+  box-shadow:
+    0 0 0 0.13em #b7bfca,
+    0 0 0 0.2em #444b56,
+    0 2em 4em -1.2em rgba(0, 0, 0, 0.75);
+}
+.vx .eq-tel .pan {
+  inset: 1.5% 3.2%;
+  border-radius: 13%/6.2%;
+}
+.vx .ap[data-piel='kiuw'] {
+  --b0: #11100e;
+  --b1: #1b1916;
+  --b2: #2b2721;
+  --li: rgba(255, 220, 150, 0.15);
+  --t: #faf6ee;
+  --s: #a89f90;
+  --a: #f2b630;
+  --a2: #ef5a41;
+  --ok: #7fc46a;
+}
+.vx .ap[data-piel='mhj'] {
+  --b0: #faf5e4;
+  --b1: #fffcf4;
+  --b2: #e6ead5;
+  --li: rgba(61, 60, 52, 0.16);
+  --t: #2c3f2e;
+  --s: #6b6a5e;
+  --a: #45684a;
+  --a2: #dd5f14;
+  --ok: #4f7a3a;
+  --al: #c4520d;
+}
+.vx .ap[data-piel='yoyos'] {
+  --b0: #1a0b24;
+  --b1: #2a1238;
+  --b2: #3d1c4d;
+  --li: rgba(255, 150, 210, 0.18);
+  --t: #fff3fa;
+  --s: #c9a3cf;
+  --a: #ffcc03;
+  --a2: #ff2e88;
+  --ok: #2bd4ff;
+  --al: #ff7a3d;
+}

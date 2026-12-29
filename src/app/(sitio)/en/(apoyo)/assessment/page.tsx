@@ -1,4 +1,4 @@
-import Pagina from "@/app/diagnostico/page";
+import Pagina from "@/app/(sitio)/diagnostico/page";
 import { ProveedorDiagnosticoIngles } from "@/lib/idioma/en/Proveedores";
 import { metadatosEn } from "@/lib/idioma/metadatos";
 

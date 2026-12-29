@@ -15,6 +15,8 @@ export const RUTAS = {
   "/": "/en",
   "/sobre-nosotros": "/en/about",
   "/soluciones": "/en/solutions",
+  "/clientes": "/en/clients",
+  "/cotizar": "/en/quote",
   "/soluciones/resto-web": "/en/solutions/resto-web",
   "/como-trabajamos": "/en/how-we-work",
   "/diagnostico": "/en/assessment",
