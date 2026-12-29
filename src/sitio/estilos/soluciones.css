@@ -1,0 +1,405 @@
+.vx:where([data-pag='soluciones']) {
+  --tit: calc(clamp(38px, 5.4vw, 86px) * var(--ajt));
+  --metal: linear-gradient(135deg, #f4f8ff, #8e9bb0 28%, #e6edf8 46%, #5d697d 66%, #cdd7e6 84%, #7c889c);
+}
+.vx:where([data-pag='soluciones']) .aire {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--c0);
+}
+.vx:where([data-pag='soluciones']) .aire i {
+  position: absolute;
+  inset: -12%;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.vx:where([data-pag='soluciones']) .aire i:nth-child(1) {
+  background:
+    radial-gradient(48% 52% at 74% 30%, color-mix(in srgb, var(--c1) 92%, transparent), transparent 72%),
+    radial-gradient(44% 46% at 16% 84%, color-mix(in srgb, var(--c2) 66%, transparent), transparent 74%);
+}
+.vx:where([data-pag='soluciones']) .aire i:nth-child(2) {
+  background: conic-gradient(
+    from 210deg at 62% 58%,
+    transparent 0 12%,
+    color-mix(in srgb, var(--c2) 62%, transparent) 20%,
+    transparent 31% 52%,
+    color-mix(in srgb, var(--c1) 88%, transparent) 66%,
+    transparent 84%
+  );
+  filter: blur(60px);
+}
+.vx:where([data-pag='soluciones']) .aire i:nth-child(3) {
+  background:
+    radial-gradient(60% 44% at 46% 60%, color-mix(in srgb, var(--c1) 95%, transparent), transparent 74%),
+    linear-gradient(118deg, transparent 40%, color-mix(in srgb, var(--c3) 36%, transparent) 50%, transparent 61%);
+}
+.vx:where([data-pag='soluciones']) .mesa {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  perspective: 2300px;
+  pointer-events: none;
+}
+.vx:where([data-pag='soluciones']) .pila,
+.vx:where([data-pag='soluciones']) .sueltas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.vx:where([data-pag='soluciones']) .pl {
+  position: absolute;
+  left: -352px;
+  top: -220px;
+  width: 704px;
+  height: 440px;
+  border-radius: 26px;
+  overflow: hidden;
+  will-change: transform, opacity;
+  background: color-mix(in srgb, #0d1526 var(--fb, 52%), transparent);
+}
+.vx:where([data-pag='soluciones']) .pl::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--metal);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  z-index: 3;
+  opacity: 0.9;
+}
+.vx:where([data-pag='soluciones']) .pl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(225, 236, 255, 0.2) 46%,
+    rgba(225, 236, 255, 0.03) 52%,
+    transparent 60%
+  );
+  z-index: 2;
+}
+.vx:where([data-pag='soluciones']) .pl .ap {
+  transform: scale(0.55);
+  transform-origin: 0 0;
+  position: absolute;
+  --b0: rgba(9, 14, 25, 0.62);
+  --b1: rgba(28, 40, 66, 0.58);
+  --b2: rgba(120, 152, 212, 0.2);
+}
+.vx:where([data-pag='soluciones']) .pl.base {
+  background: linear-gradient(150deg, #d5dce8, #78849a 40%, #aeb9ca 62%, #4d586c);
+}
+.vx:where([data-pag='soluciones']) .pl.base svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 250px;
+  translate: -50% -50%;
+  fill: #2b3447;
+  opacity: 0.55;
+}
+[data-theme='light'] .vx:where([data-pag='soluciones']) .pl {
+  background: color-mix(in srgb, #fff var(--fb, 62%), transparent);
+}
+[data-theme='light'] .vx:where([data-pag='soluciones']) .pl .ap {
+  --b0: rgba(236, 241, 250, 0.7);
+  --b1: rgba(255, 255, 255, 0.72);
+  --b2: rgba(170, 190, 225, 0.35);
+  --t: #121a2c;
+  --s: #5d6a82;
+  --li: rgba(40, 60, 100, 0.14);
+  --a: #2463e6;
+  --a2: #8fb0f5;
+}
+.vx:where([data-pag='soluciones']) .sombra {
+  position: absolute;
+  left: -520px;
+  top: -390px;
+  width: 1040px;
+  height: 780px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.2) 60%, transparent);
+}
+[data-theme='light'] .vx:where([data-pag='soluciones']) .sombra {
+  background: radial-gradient(closest-side, rgba(40, 60, 100, 0.4), transparent);
+}
+.vx:where([data-pag='soluciones']) .guia {
+  position: absolute;
+  width: 2px;
+  height: 1px;
+  left: -1px;
+  top: 0;
+  background: linear-gradient(var(--ac), transparent);
+  transform-origin: 50% 0;
+  opacity: 0;
+}
+.vx:where([data-pag='soluciones']) .sue {
+  position: absolute;
+  width: 210px;
+  height: 150px;
+  left: -105px;
+  top: -75px;
+  will-change: transform, opacity;
+}
+.vx:where([data-pag='soluciones']) .sue svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.45));
+}
+.vx:where([data-pag='soluciones']) .sue b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -34px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--sua);
+}
+
+/* vidrio de verdad: deja ver, dobla el color y tiene filo de metal */
+.vx:where([data-pag='soluciones']) .lam .vid {
+  position: relative;
+  border-radius: 28px;
+  padding: 26px 26px 22px;
+}
+.vx:where([data-pag='soluciones']) .lam .fuerte {
+  margin: 0;
+}
+@media (min-width: 761px) {
+  .vx:where([data-pag='soluciones']) .carta.hero,
+  .vx:where([data-pag='soluciones'])[data-comp='centro'] .carta.hero {
+    left: 50%;
+    top: max(94px, 12svh);
+    bottom: auto;
+    translate: -50% 0;
+    text-align: center;
+    width: min(1200px, calc(100vw - 60px));
+  }
+  .vx:where([data-pag='soluciones']) .carta.hero .p {
+    margin: 18px auto 0;
+    max-width: 46ch;
+  }
+  .vx:where([data-pag='soluciones']) .carta.hero .fila {
+    justify-content: center;
+    margin-top: 24px;
+  }
+  .vx:where([data-pag='soluciones']) .carta.lam,
+  .vx:where([data-pag='soluciones'])[data-comp='centro'] .carta.lam {
+    left: 50%;
+    top: 50%;
+    bottom: auto;
+    translate: -50% -50%;
+    width: min(1340px, calc(100vw - 72px));
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    text-align: left;
+  }
+  .vx:where([data-pag='soluciones']) .lam h2 {
+    font-size: calc(clamp(27px, 2.7vw, 42px) * var(--ajt));
+  }
+  .vx:where([data-pag='soluciones']) .lam .vid {
+    grid-column: 3;
+  }
+  .vx:where([data-pag='soluciones'])[data-comp='lado'] .carta.lam {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+  .vx:where([data-pag='soluciones'])[data-comp='lado'] .lam .vid {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 20px;
+  }
+  .vx:where([data-pag='soluciones']) .carta.solo,
+  .vx:where([data-pag='soluciones'])[data-comp='centro'] .carta.solo {
+    left: 50%;
+    top: max(100px, 13svh);
+    bottom: auto;
+    translate: -50% 0;
+    text-align: center;
+    width: min(1000px, calc(100vw - 60px));
+  }
+  .vx:where([data-pag='soluciones']) .solo h2 {
+    font-size: calc(clamp(30px, 4vw, 62px) * var(--ajt));
+  }
+  .vx:where([data-pag='soluciones']) .solo .p {
+    margin-inline: auto;
+    font-size: 19px;
+  }
+}
+.vx:where([data-pag='soluciones']) .globo {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.vx:where([data-pag='soluciones']) .esf {
+  position: relative;
+  height: min(440px, 52svh);
+  touch-action: pan-y;
+  cursor: grab;
+}
+.vx:where([data-pag='soluciones']) .esf :where(button, .tx) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62px;
+  height: 62px;
+  margin: -31px;
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, rgba(225, 236, 255, 0.34), rgba(120, 150, 210, 0.1));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 0 0 1px rgba(210, 225, 255, 0.2);
+  will-change: transform, opacity;
+}
+.vx:where([data-pag='soluciones']) .esf svg {
+  width: 28px;
+  height: 28px;
+}
+.vx:where([data-pag='soluciones']) .esf .tx {
+  width: auto;
+  height: 36px;
+  margin: -18px -60px;
+  padding: 0 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.vx:where([data-pag='soluciones']) .esf [aria-pressed='true'] {
+  background: linear-gradient(150deg, #fff, #a9c9ff);
+  color: #071330;
+}
+[data-theme='light'] .vx:where([data-pag='soluciones']) .esf :where(button, .tx) {
+  color: #12306e;
+  background: linear-gradient(150deg, #fff, #d6e4fb);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(38, 82, 170, 0.26),
+    0 12px 20px -12px rgba(20, 52, 130, 0.7);
+}
+[data-theme='light'] .vx:where([data-pag='soluciones']) .esf [aria-pressed='true'] {
+  color: #fff;
+  background: linear-gradient(150deg, #5e93f5, #1c4fbe);
+}
+.vx:where([data-pag='soluciones']) .deta {
+  min-height: 330px;
+}
+.vx:where([data-pag='soluciones']) .deta .fz {
+  max-width: 380px;
+}
+.vx:where([data-pag='soluciones']) .deta b {
+  display: block;
+  font: var(--peso) calc(25px * var(--ajt))/1.12 var(--letrat);
+  font-stretch: var(--anchot);
+  margin-top: 14px;
+  letter-spacing: -0.02em;
+}
+.vx:where([data-pag='soluciones']) .deta p {
+  margin-top: 8px;
+  color: var(--sua);
+}
+@media (max-width: 760px) {
+  .vx:where([data-pag='soluciones']) .lam .vid {
+    padding: 16px;
+    border-radius: 22px;
+    margin-top: 14px;
+  }
+  .vx:where([data-pag='soluciones']) .lam .fz {
+    max-width: 290px;
+  }
+  .vx:where([data-pag='soluciones']) .carta.solo,
+  .vx:where([data-pag='soluciones'])[data-comp='centro'] .carta.solo {
+    left: 22px;
+    right: 22px;
+    width: auto;
+    translate: none;
+    bottom: calc(var(--pie) + 24px);
+  }
+  .vx:where([data-pag='soluciones']) .solo h2 {
+    font-size: calc(28px * var(--ajt));
+  }
+  .vx:where([data-pag='soluciones']) .globo {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .vx:where([data-pag='soluciones']) .esf {
+    height: 230px;
+  }
+  .vx:where([data-pag='soluciones']) .esf :where(button, .tx) {
+    width: 48px;
+    height: 48px;
+    margin: -24px;
+    border-radius: 15px;
+  }
+  .vx:where([data-pag='soluciones']) .esf svg {
+    width: 21px;
+    height: 21px;
+  }
+  .vx:where([data-pag='soluciones']) .esf .tx {
+    height: 30px;
+    margin: -15px -50px;
+    font-size: 13px;
+    padding: 0 11px;
+  }
+  .vx:where([data-pag='soluciones']) .deta {
+    min-height: 236px;
+  }
+  .vx:where([data-pag='soluciones']) .deta .fz {
+    max-width: 210px;
+    margin: auto;
+  }
+  .vx:where([data-pag='soluciones']) .deta b {
+    font-size: calc(19px * var(--ajt));
+    margin-top: 8px;
+  }
+  .vx:where([data-pag='soluciones']) .deta p {
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  .vx:where([data-pag='soluciones']) .sue {
+    scale: 0.62;
+  }
+  .vx:where([data-pag='soluciones']) .sue b {
+    display: none;
+  }
+}
+
+/* las 15 funciones van escritas en la página; con la animación se ve de a una */
+.vx .fila.centrada {
+  justify-content: center;
+}
+.vx .deta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.vx .deta li:not(.act) {
+  display: none;
+}
+.vx[data-lectura] .deta li {
+  display: block;
+  margin-bottom: 18px;
+}
+.vx .esf .tx {
+  display: grid;
+  place-items: center;
+}
