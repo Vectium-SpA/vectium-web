@@ -676,3 +676,17 @@
 .vx .port {
   text-decoration: none;
 }
+/* celulares bajos: el ícono no pisa el nombre */
+@media (max-width: 760px) and (max-height: 720px) {
+  .vx .port img {
+    height: 28px;
+    top: 9px;
+    border-radius: 8px;
+  }
+  .vx .port b {
+    font-size: 15px;
+  }
+  .vx .port > div {
+    bottom: 9px;
+  }
+}

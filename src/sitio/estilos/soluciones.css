@@ -403,3 +403,15 @@
   display: grid;
   place-items: center;
 }
+/* celulares bajos: el globo y la función caben juntos */
+@media (max-width: 760px) and (max-height: 720px) {
+  .vx .esf {
+    height: 176px;
+  }
+  .vx .deta {
+    min-height: 190px;
+  }
+  .vx .deta .fuerte .fz {
+    max-width: 150px;
+  }
+}

@@ -165,11 +165,11 @@ export function crearPelicula(op: Opciones) {
   // ---- scroll ↔ tramo ----
   let altos: number[] = [];
   let total = 1;
-  let vh = 1;
   const medir = () => {
-    vh = innerHeight;
+    // al cambiar de página los espacios salen antes de que el motor se apague
+    if (!espacios[0].isConnected) return;
     altos = espacios.map((x, i) => x.offsetHeight * (i === 0 || i === espacios.length - 1 ? 0.5 : 1));
-    total = document.documentElement.scrollHeight - vh;
+    total = document.documentElement.scrollHeight - innerHeight;
   };
   const suma = (h: number[]) => h.reduce((a, b) => a + b, 0);
   const aY = (e: number) => {
@@ -253,7 +253,8 @@ export function crearPelicula(op: Opciones) {
         ant = ahora;
         return;
       }
-      const dt = Math.min(0.05, (ahora - ant) / 1000);
+      // la hora del primer cuadro puede ser anterior a la de partida: nunca se retrocede
+      const dt = Math.min(0.05, Math.max(0, ahora - ant) / 1000);
       ant = ahora;
       if (!(total > 0)) return medir();
       const meta = deY(scrollY);

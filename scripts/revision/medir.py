@@ -16,7 +16,7 @@ async def main():
                 c = await b.new_context(viewport={'width':w,'height':h}, reduced_motion='reduce', locale='es-CL')
                 pg = await c.new_page(); err=[]
                 pg.on('pageerror', lambda e: err.append(str(e)[:200]))
-                resp = await pg.goto(base + r, wait_until='load'); await pg.wait_for_timeout(2500)
+                resp = await pg.goto(base + r, wait_until='load'); await pg.wait_for_timeout(4500)
                 d = await pg.evaluate(JS); d['estado']=resp.status; d['err']=err
                 n = re.sub(r'\W+','_', r).strip('_') or 'inicio'
                 await pg.screenshot(path=f'{out}/{n}-{w}.png', full_page=True); res[f'{r} {w}'] = d; await c.close()

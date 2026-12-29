@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Anybody, Archivo } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
@@ -11,8 +12,9 @@ import '@/sitio/estilos/propio.css';
  * Todo lo del sitio corporativo vive en este grupo: letras, estilos, barra y pie. Farmateca está
  * fuera, así que no los descarga. Las direcciones no cambian: `(sitio)` no aparece en la URL.
  */
-const anybody = Anybody({ subsets: ['latin'], axes: ['wdth'], variable: '--font-anybody', display: 'swap' });
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
+// Las letras de reemplazo mientras cargan están en propio.css, medidas para que el texto no salte.
+const anybody = Anybody({ subsets: ['latin'], axes: ['wdth'], variable: '--font-anybody', display: 'swap', adjustFontFallback: false });
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap', adjustFontFallback: false });
 
 // Sobre lo que define el layout raíz (que comparte Farmateca): el dominio final y la imagen del sitio nuevo.
 export const metadata: Metadata = {
@@ -41,10 +43,19 @@ export const viewport: Viewport = {
   themeColor: '#07090d',
 };
 
+// next/font agrega su propio reemplazo aunque se le pida que no: se usa solo el nombre de la letra.
+const nombre = (f: { style: { fontFamily: string } }) => f.style.fontFamily.split(',')[0];
+const letras = {
+  '--letra': `${nombre(archivo)}, 'Vx Texto'`,
+  '--letrat': `${nombre(anybody)}, 'Vx Titulo'`,
+} as CSSProperties;
+
 export default function SitioLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Marco clase={`${anybody.variable} ${archivo.variable}`}>{children}</Marco>
+      <Marco clase={`${anybody.variable} ${archivo.variable}`} letras={letras}>
+        {children}
+      </Marco>
       {/* Estadísticas de visitas sin cookies ni datos personales. Solo el sitio, no Farmateca. */}
       <Analytics />
     </>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { equivalente, idiomaDe } from '@/lib/idioma/rutas';
 import { controlActual } from '@/sitio/motor/actual';
@@ -22,7 +22,14 @@ const A_PELICULA = "document.currentScript.parentElement.removeAttribute('data-l
 
 const useAntesDePintar = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-export function Marco({ clase, children }: { clase: string; children: ReactNode }) {
+interface Props {
+  clase: string;
+  /** `--letra` y `--letrat`, con sus reemplazos. */
+  letras: CSSProperties;
+  children: ReactNode;
+}
+
+export function Marco({ clase, letras, children }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const idioma = idiomaDe(pathname);
@@ -83,6 +90,7 @@ export function Marco({ clase, children }: { clase: string; children: ReactNode 
     <div
       ref={raiz}
       className={`vx ${clase}`}
+      style={letras}
       data-pag={pagina}
       data-comp={comp}
       data-lectura=""
