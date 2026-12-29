@@ -53,7 +53,8 @@ y entrar a cada cliente tocando su pantalla); no pidió más cambios.
 - **WhatsApp, Vectium como Tech Provider de Meta:** privacidad, términos y `/eliminacion-de-datos` publicados. Falta que Andrés suba los
   documentos de la verificación y cree la app; antes del primer cliente, el anexo de encargo de tratamiento de datos.
 - Volver privado el repo (Vercel ya es Pro): decide Andrés.
-- **Alertas de Dependabot, 21 al 29-12-2026** (1 crítica, 11 altas, 6 medias, 3 bajas): todas en paquetes indirectos. La crítica y siete altas son de
-  `websocket-driver`, que llega por Firebase. Actualizar en una rama y probar Farmateca antes: comparte esas dependencias.
+- **Alertas de Dependabot: las 21 corregidas el 29-12-2026.** `firebase-admin` 14.7 y paquetes indirectos; `overrides` en `package.json` lleva
+  `@grpc/grpc-js` a 1.14 dentro de `@firebase/firestore`, y se quita al pasar a `firebase` 13. El código que recibe el navegador no cambió;
+  Firestore del servidor se probó con lectura, escritura y transacción. Volver atrás: revertir ese PR.
 - Andrés: probar un pago de Farmateca web (Flow) y borrar en Firestore los registros «PRUEBA…» del 16-10.
 - **Decidido, no volver a proponerlo:** la cifra de `/farmateca` (2.556) se deja como está.
