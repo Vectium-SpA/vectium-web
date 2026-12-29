@@ -1,14 +1,7 @@
 # vectium-web — Sitio web corporativo Vectium SpA
 
-> ▶️ **Para retomar, leer primero `ESTADO.md`**: estado al 2026-11-12 (antes de la mudanza al Mac),
-> pendientes, conexiones y cómo reconectar. El plan del sitio sigue en `PLAN-SITIO-V2.md`.
-
-> 📦 **Reubicado el 2026-10-26 (PC de Andrés).** Este repo vive en `C:\Cariolaspace\Vectium\productos\vectium-web` (antes `C:\Cariolaspace\Vectium\vectium-web`).
-> C:\ quedó en 3 carpetas que reflejan GitHub: `C:\Cariolaspace\CariolaFlex` (personal), `C:\Cariolaspace\Vectium`
-> (`productos`, `clientes`, `catalogo`, `sistema`) y `C:\Cariolaspace\CariolaConfig` (configuración, antes `C:\CariolaDev`).
-> Las rutas de este repo ya se actualizaron; si aparece una ruta vieja, es un resto: corregirla.
-> Plan y bitácora: `C:\Cariolaspace\CariolaConfig\Cariolaspace\PLAN-REORGANIZACION-C.md`.
-
+> ▶️ **Para retomar, leer primero `ESTADO.md`** (una página). El detalle anterior está en `traspasos/historial-estado.md`.
+> `PLAN-SITIO-V2.md`, `PENDIENTES-SITIO.md` y `HANDOFF.md` son históricos: donde contradigan a `ESTADO.md`, manda `ESTADO.md`.
 
 ## Proyecto
 Sitio web corporativo en vectium.cl que incluye landing de Vectium y la plataforma web de Farmateca.
@@ -19,7 +12,7 @@ Sitio web corporativo en vectium.cl que incluye landing de Vectium y la platafor
 ## Stack
 - Next.js 16 + React 19 + TypeScript
 - Tailwind CSS v4
-- Framer Motion (animaciones)
+- Motor propio en WebGL2, sin librerías, para el sitio (`src/sitio/motor/`). Framer Motion queda en Farmateca y en las páginas de apoyo
 - Firebase (auth + Firestore)
 - RevenueCat por REST API desde el servidor (`/api/farmateca/revenuecat/check`), entitlement `'premium'`. El paquete `@revenuecat/purchases-js` está instalado pero no se usa
 - Zustand (estado global)

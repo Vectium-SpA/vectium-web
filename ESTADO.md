@@ -6,7 +6,7 @@
 
 ## Dónde quedó
 **El sitio nuevo está publicado en vectium.cl desde el 29-12-2026** (PR 25, merge `ad70a90`), con el OK escrito de Andrés.
-El plan está en `_entrada.local.design/PLAN-CODIGO.md`, fuera de git.
+El plan y los borradores están en `_entrada.local.design/`, fuera de git y respaldados.
 
 - Cuatro páginas: Inicio, Soluciones, Clientes y Cotizar, en español e inglés, de día y de noche.
 - Las páginas de apoyo (FAQ, legales, diagnóstico, cómo trabajamos, resto-web) llevan la barra y el pie nuevos.
@@ -39,6 +39,11 @@ y entrar a cada cliente tocando su pantalla); no pidió más cambios.
   en computador y celular sin errores, el formulario valida (sin guardar) y los datos de Farmateca salen iguales que antes.
 - Farmateca en vectium.cl con la cuenta de Andrés: ingreso, Premium, búsqueda, fichas, favoritos, ajustes y farmacias, sin errores.
 - **Volver atrás:** restaurar en Vercel `dpl_2VXnKcCWQcmZamZZGTnxf6QVxmKS` (`becbf4a`) y revertir con `git revert -m 1 ad70a90`.
+
+## Diseño y motor, para reutilizar
+- El motor 3D, las escenas, los 29 dibujos animados y el sistema de diseño quedaron en la bóveda de Andrés, en `conocimiento/codigo/sitio-pelicula/`,
+  `conocimiento/diseno/sitio-metal-y-vidrio.md` y `conocimiento/metodos/rediseno-en-rondas-de-borradores.md`.
+- Si el motor mejora aquí, la mejora se copia allá.
 
 ## Después de publicar
 - Pasar las redirecciones a permanentes cuando lleve un tiempo estable (`next.config.js`).

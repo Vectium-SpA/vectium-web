@@ -1,5 +1,7 @@
 # Plan del sitio v2 — vectium.cl
 
+> 📜 **Histórico.** El 29-12-2026 lo reemplazó el sitio nuevo (PR 25). El estado vigente está en `ESTADO.md`.
+
 > Creado el 2026-10-08 a partir del pedido de Andrés (capturas de la FAQ + lista de mejoras).
 > Orden = prioridad. **No se abre una fase hasta cerrar la anterior.** Cada fase se publica sola.
 > Estado vivo en la tabla de abajo; el detalle técnico de lo ya hecho, en `PENDIENTES-SITIO.md`.

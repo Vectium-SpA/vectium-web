@@ -1,5 +1,7 @@
 # Pendientes del sitio Vectium
 
+> 📜 **Histórico.** El 29-12-2026 se publicó el sitio nuevo (PR 25). Los pendientes vigentes están en `ESTADO.md`.
+
 **Generado:** 2026-08-14 · **Estado:** ✅ **PR [#3](https://github.com/Vectium-SpA/vectium-web/pull/3) MERGEADO a `main` el 2026-08-14** (commit `b58f5d5`, 23 commits). **Desplegado y verificado en `vectium.cl`.**
 
 Orden de la lista = orden sugerido para hacerlo. Lo de arriba desbloquea lo de abajo.
