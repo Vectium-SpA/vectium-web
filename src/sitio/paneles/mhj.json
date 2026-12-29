@@ -1,1 +1,988 @@
-[{"id": "inicio", "archivo": "../../img/web-mhj.webp", "forma": "pc", "grupo": {"es": "Venta", "en": "Sales"}, "es": {"t": "Inicio", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Inicio", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "caja", "archivo": "../../img/web-mhj.webp", "forma": "pc", "grupo": {"es": "Venta", "en": "Sales"}, "es": {"t": "Caja", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Caja", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "pedidos", "archivo": "../../img/web-mhj.webp", "forma": "pc", "grupo": {"es": "Venta", "en": "Sales"}, "es": {"t": "Pedidos", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Pedidos", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "cocina", "archivo": "../../img/web-mhj.webp", "forma": "pc", "grupo": {"es": "Venta", "en": "Sales"}, "es": {"t": "Cocina", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Cocina", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "stock", "archivo": "../../img/web-mhj.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Stock", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Stock", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "compras", "archivo": "../../img/web-mhj.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Compras", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Compras", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "clientes", "archivo": "../../img/web-mhj.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Clientes", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Clientes", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "reportes", "archivo": "../../img/web-mhj.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Reportes", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Reportes", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "equipo", "archivo": "../../img/web-mhj.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Equipo", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Equipo", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "alertas", "archivo": "../../img/web-mhj.webp", "forma": "pc", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Alertas", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Alertas", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "garzon", "archivo": "../../img/cel-mhj.webp", "forma": "cel", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Garzon", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Garzon", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "comanda", "archivo": "../../img/cel-mhj.webp", "forma": "papel", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Comanda", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Comanda", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "guia-1", "archivo": "../../img/logo-mhj.webp", "forma": "guia", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Guia-1", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Guia-1", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}, {"id": "guia-2", "archivo": "../../img/logo-mhj.webp", "forma": "guia", "grupo": {"es": "Gestión", "en": "Sales"}, "es": {"t": "Guia-2", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}, "en": {"t": "Guia-2", "p": "Texto de relleno que explica qué resuelve esta pestaña y cómo se usa en un día normal de trabajo.", "v": ["Primer indicador de ejemplo", "Segundo indicador de ejemplo", "Tercera acción posible"]}}]
+[
+ {
+  "id": "inicio",
+  "archivo": "01-inicio.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Día a día",
+   "en": "Day to day"
+  },
+  "es": {
+   "t": "Inicio",
+   "p": "Lo vendido hoy, por medio de pago y por máquina, con accesos directos a lo que más se usa.",
+   "v": [
+    "Ventas de hoy y ticket promedio",
+    "Últimos 14 días",
+    "Cuánto pasó por cada máquina"
+   ]
+  },
+  "en": {
+   "t": "Home",
+   "p": "Today's sales by payment method and card machine, with shortcuts to what gets used the most.",
+   "v": [
+    "Today's sales and average ticket",
+    "Last 14 days",
+    "How much went through each machine"
+   ]
+  }
+ },
+ {
+  "id": "caja",
+  "archivo": "02-caja.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Día a día",
+   "en": "Day to day"
+  },
+  "es": {
+   "t": "Caja",
+   "p": "Los productos con su dibujo, su precio y cuánto queda. Un pedido armado en el patio llega listo para cobrar.",
+   "v": [
+    "Buscar por nombre o con lector",
+    "Descuento y redondeo",
+    "Efectivo, tarjeta o por cobrar"
+   ]
+  },
+  "en": {
+   "t": "Register",
+   "p": "Products with their picture, price and how many are left. An order put together in the yard arrives ready to charge.",
+   "v": [
+    "Search by name or scanner",
+    "Discount and rounding",
+    "Cash, card or on account"
+   ]
+  }
+ },
+ {
+  "id": "cobrar",
+  "archivo": "03-cobrar.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Día a día",
+   "en": "Day to day"
+  },
+  "es": {
+   "t": "Comprobante",
+   "p": "Al cobrar sale el comprobante, para imprimir o mandar por WhatsApp.",
+   "v": [
+    "Detalle con sus precios",
+    "Código QR para el cliente",
+    "Lista para la próxima venta"
+   ]
+  },
+  "en": {
+   "t": "Receipt",
+   "p": "When you charge, the receipt appears, ready to print or send on WhatsApp.",
+   "v": [
+    "Items with their prices",
+    "QR code for the customer",
+    "Ready for the next sale"
+   ]
+  }
+ },
+ {
+  "id": "ventas",
+  "archivo": "04-ventas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Día a día",
+   "en": "Day to day"
+  },
+  "es": {
+   "t": "Historial",
+   "p": "Cada venta con su costo y lo que dejó, no solo cuánto se cobró.",
+   "v": [
+    "Margen de cada producto",
+    "Medio de pago y turno",
+    "Neto, IVA, comisión y utilidad"
+   ]
+  },
+  "en": {
+   "t": "Sales history",
+   "p": "Every sale with its cost and what it left, not just how much was charged.",
+   "v": [
+    "Margin on each product",
+    "Payment method and shift",
+    "Net, tax, fees and profit"
+   ]
+  }
+ },
+ {
+  "id": "clientes",
+  "archivo": "05-clientes.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Día a día",
+   "en": "Day to day"
+  },
+  "es": {
+   "t": "Cuenta del cliente",
+   "p": "Lo que compró, lo que abonó y lo que debe, con su fecha. Sin cuaderno aparte.",
+   "v": [
+    "Debe ahora y vencido",
+    "Cada venta y cada abono",
+    "Estado de cuenta para imprimir"
+   ]
+  },
+  "en": {
+   "t": "Customer account",
+   "p": "What they bought, what they paid and what they owe, with dates. No separate notebook.",
+   "v": [
+    "Owed now and overdue",
+    "Every sale and payment",
+    "Statement ready to print"
+   ]
+  }
+ },
+ {
+  "id": "cotizaciones",
+  "archivo": "06-cotizaciones.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Día a día",
+   "en": "Day to day"
+  },
+  "es": {
+   "t": "Cotizaciones",
+   "p": "Plantas y servicios en una misma cotización, con un enlace para que el cliente la acepte.",
+   "v": [
+    "Borrador, enviada o aceptada",
+    "Fecha de vencimiento",
+    "Anticipo pedido o pagado"
+   ]
+  },
+  "en": {
+   "t": "Quotes",
+   "p": "Plants and services in one quote, with a link for the customer to accept it.",
+   "v": [
+    "Draft, sent or accepted",
+    "Expiry date",
+    "Deposit requested or paid"
+   ]
+  }
+ },
+ {
+  "id": "cotizacion",
+  "archivo": "07-cotizacion.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Día a día",
+   "en": "Day to day"
+  },
+  "es": {
+   "t": "Una cotización",
+   "p": "Aceptada la cotización, pasa a orden de trabajo con un botón, sin volver a escribir nada.",
+   "v": [
+    "Quién la aceptó y cuándo",
+    "Anticipo recibido",
+    "Mandar, imprimir o nueva versión"
+   ]
+  },
+  "en": {
+   "t": "A quote",
+   "p": "Once accepted, a quote becomes a work order with one button, without typing anything again.",
+   "v": [
+    "Who accepted it and when",
+    "Deposit received",
+    "Send, print or new version"
+   ]
+  }
+ },
+ {
+  "id": "solicitudes",
+  "archivo": "08-solicitudes.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Terreno",
+   "en": "Field work"
+  },
+  "es": {
+   "t": "Solicitudes",
+   "p": "Lo que piden por el sitio web llega aquí, listo para responder o transformar en orden.",
+   "v": [
+    "Qué necesita y dónde",
+    "Qué día prefiere",
+    "Responder por WhatsApp"
+   ]
+  },
+  "en": {
+   "t": "Requests",
+   "p": "What people ask for on the website lands here, ready to answer or turn into an order.",
+   "v": [
+    "What they need and where",
+    "Which day they prefer",
+    "Reply on WhatsApp"
+   ]
+  }
+ },
+ {
+  "id": "ordenes",
+  "archivo": "09-ordenes.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Terreno",
+   "en": "Field work"
+  },
+  "es": {
+   "t": "Órdenes de trabajo",
+   "p": "Podas, riego, fumigación y mantención, desde que se piden hasta que se terminan.",
+   "v": [
+    "Estado de cada trabajo",
+    "Fecha, hora y dirección",
+    "Valor estimado"
+   ]
+  },
+  "en": {
+   "t": "Work orders",
+   "p": "Pruning, irrigation, spraying and upkeep, from request to completion.",
+   "v": [
+    "Status of every job",
+    "Date, time and address",
+    "Estimated value"
+   ]
+  }
+ },
+ {
+  "id": "agenda",
+  "archivo": "10-agenda.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Terreno",
+   "en": "Field work"
+  },
+  "es": {
+   "t": "Agenda de terreno",
+   "p": "La semana de cada persona, para no cruzar visitas ni dejar a nadie sin trabajo.",
+   "v": [
+    "Trabajos por persona y día",
+    "Terminada, en curso o agendada",
+    "Mantenciones que se repiten"
+   ]
+  },
+  "en": {
+   "t": "Field calendar",
+   "p": "Each person's week, so visits don't overlap and nobody is left without work.",
+   "v": [
+    "Jobs by person and day",
+    "Done, in progress or scheduled",
+    "Recurring upkeep"
+   ]
+  }
+ },
+ {
+  "id": "productos",
+  "archivo": "11-productos.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Bodega",
+   "en": "Stock"
+  },
+  "es": {
+   "t": "Productos y stock",
+   "p": "Cada planta con su código, su margen y su mínimo. El stock se mueve solo al vender y al comprar.",
+   "v": [
+    "Margen de cada producto",
+    "Stock y mínimo",
+    "Precio bajo el mínimo en rojo"
+   ]
+  },
+  "en": {
+   "t": "Products and stock",
+   "p": "Every plant with its code, margin and minimum. Stock moves by itself as you sell and buy.",
+   "v": [
+    "Margin on each product",
+    "Stock and minimum",
+    "Price below the minimum in red"
+   ]
+  }
+ },
+ {
+  "id": "inventario",
+  "archivo": "12-inventario.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Bodega",
+   "en": "Stock"
+  },
+  "es": {
+   "t": "Inventario",
+   "p": "Se cuenta por sectores, varias personas a la vez, y se retoma donde quedó.",
+   "v": [
+    "Avance del conteo",
+    "Lo que dice el sistema",
+    "Revisar antes de aplicar"
+   ]
+  },
+  "en": {
+   "t": "Stock count",
+   "p": "Count by area, several people at once, and pick up where you left off.",
+   "v": [
+    "Count progress",
+    "What the system says",
+    "Review before applying"
+   ]
+  }
+ },
+ {
+  "id": "etiquetas",
+  "archivo": "13-etiquetas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Bodega",
+   "en": "Stock"
+  },
+  "es": {
+   "t": "Etiquetas",
+   "p": "Avisa qué etiquetas quedaron con el precio antiguo y las imprime con su código de barras.",
+   "v": [
+    "Precio impreso contra el de hoy",
+    "Copias por producto",
+    "Rollo o planilla"
+   ]
+  },
+  "en": {
+   "t": "Labels",
+   "p": "It flags labels still showing the old price and prints them with their barcode.",
+   "v": [
+    "Printed price against today's",
+    "Copies per product",
+    "Roll or sheet"
+   ]
+  }
+ },
+ {
+  "id": "produccion",
+  "archivo": "14-produccion.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Bodega",
+   "en": "Stock"
+  },
+  "es": {
+   "t": "Producción",
+   "p": "Lo que se arma en el vivero, con su receta. Descuenta los insumos y calcula el costo.",
+   "v": [
+    "Ficha de cada producto",
+    "Mano de obra incluida",
+    "Costo por unidad hoy"
+   ]
+  },
+  "en": {
+   "t": "Production",
+   "p": "What gets put together at the nursery, with its recipe. It uses up supplies and works out the cost.",
+   "v": [
+    "A sheet for each product",
+    "Labor included",
+    "Cost per unit today"
+   ]
+  }
+ },
+ {
+  "id": "factura",
+  "archivo": "15-factura.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Bodega",
+   "en": "Stock"
+  },
+  "es": {
+   "t": "Leer una factura",
+   "p": "Lee la factura y une cada línea con tu stock. Lo que ya conoce lo reconoce solo; tú confirmas.",
+   "v": [
+    "Cuatro pasos cortos",
+    "Al stock, gasto o fuera",
+    "Precio de la última compra"
+   ]
+  },
+  "en": {
+   "t": "Read an invoice",
+   "p": "It reads the invoice and matches each line with your stock. It recognizes what it knows; you confirm.",
+   "v": [
+    "Four short steps",
+    "To stock, expense or leave out",
+    "Price from the last purchase"
+   ]
+  }
+ },
+ {
+  "id": "compras",
+  "archivo": "16-compras.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Bodega",
+   "en": "Stock"
+  },
+  "es": {
+   "t": "Por pagar",
+   "p": "Las compras a crédito ordenadas por vencimiento, para pagar a tiempo.",
+   "v": [
+    "Total, vencido y esta semana",
+    "Pagar varias de un proveedor",
+    "Anticipos por descontar"
+   ]
+  },
+  "en": {
+   "t": "Bills to pay",
+   "p": "Purchases on credit sorted by due date, so you pay on time.",
+   "v": [
+    "Total, overdue and this week",
+    "Pay several from one supplier",
+    "Deposits to deduct"
+   ]
+  }
+ },
+ {
+  "id": "gastos",
+  "archivo": "17-gastos.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Administración",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Gastos",
+   "p": "En qué se va la plata del mes, con o sin documento.",
+   "v": [
+    "Total por categoría",
+    "IVA que se recupera",
+    "Gasto de cada negocio"
+   ]
+  },
+  "en": {
+   "t": "Expenses",
+   "p": "Where the month's money goes, with or without paperwork.",
+   "v": [
+    "Total by category",
+    "Tax you can recover",
+    "Expenses for each business"
+   ]
+  }
+ },
+ {
+  "id": "personal",
+  "archivo": "18-personal.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Administración",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Personal",
+   "p": "Asistencia, extras y adelantos de la semana. El pago se calcula solo.",
+   "v": [
+    "Días trabajados con un toque",
+    "Extras y descuentos",
+    "Cuánto pagar a cada uno"
+   ]
+  },
+  "en": {
+   "t": "Staff",
+   "p": "Attendance, extras and advances for the week. Pay is worked out for you.",
+   "v": [
+    "Days worked with one tap",
+    "Extras and deductions",
+    "How much to pay each person"
+   ]
+  }
+ },
+ {
+  "id": "comisiones",
+  "archivo": "19-comisiones.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Administración",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Comisiones",
+   "p": "Lo que corresponde a cada vendedor y a quien deja productos en consignación.",
+   "v": [
+    "Porcentaje por persona",
+    "Ventas que lo respaldan",
+    "Pagos ya hechos"
+   ]
+  },
+  "en": {
+   "t": "Commissions",
+   "p": "What is due to each salesperson and to those who leave goods on consignment.",
+   "v": [
+    "Percentage per person",
+    "The sales behind it",
+    "Payments already made"
+   ]
+  }
+ },
+ {
+  "id": "turno",
+  "archivo": "20-turno.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Administración",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Cierre de turno",
+   "p": "Quien cierra cuenta la plata sin ver lo esperado. Después aparece si cuadra.",
+   "v": [
+    "Efectivo y cada máquina",
+    "Diferencia exacta",
+    "Historial de cierres"
+   ]
+  },
+  "en": {
+   "t": "Shift close",
+   "p": "Whoever closes counts the cash without seeing the expected amount. Then it shows if it matches.",
+   "v": [
+    "Cash and each machine",
+    "Exact difference",
+    "History of closings"
+   ]
+  }
+ },
+ {
+  "id": "reportes",
+  "archivo": "21-reportes.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Administración",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Reportes",
+   "p": "Cuánto se vendió, cuánto costó y cuánto quedó, por producto, por línea o por medio de pago.",
+   "v": [
+    "Ganancia y margen",
+    "Comisión de las máquinas",
+    "IVA estimado del mes"
+   ]
+  },
+  "en": {
+   "t": "Reports",
+   "p": "How much sold, how much it cost and what was left, by product, line or payment method.",
+   "v": [
+    "Profit and margin",
+    "Card machine fees",
+    "Estimated tax for the month"
+   ]
+  }
+ },
+ {
+  "id": "finanzas",
+  "archivo": "22-finanzas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Administración",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Finanzas",
+   "p": "El saldo mes a mes: lo que entró, lo que salió y lo que hay.",
+   "v": [
+    "Flujo de caja por mes",
+    "Aportes y devoluciones",
+    "Por cobrar y por pagar"
+   ]
+  },
+  "en": {
+   "t": "Finances",
+   "p": "The balance month by month: what came in, what went out and what there is.",
+   "v": [
+    "Cash flow by month",
+    "Contributions and repayments",
+    "Receivable and payable"
+   ]
+  }
+ },
+ {
+  "id": "conciliacion",
+  "archivo": "23-conciliacion.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Administración",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Conciliación",
+   "p": "Compara lo que cobró cada máquina con lo que se registró y muestra solo lo que no calza.",
+   "v": [
+    "Diferencia por día",
+    "Operaciones por resolver",
+    "Se carga el archivo de la máquina"
+   ]
+  },
+  "en": {
+   "t": "Reconciliation",
+   "p": "It compares what each card machine charged with what was recorded and shows only what doesn't match.",
+   "v": [
+    "Difference by day",
+    "Transactions to resolve",
+    "Upload the machine's file"
+   ]
+  }
+ },
+ {
+  "id": "usuarios",
+  "archivo": "24-usuarios.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Administración",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Usuarios",
+   "p": "Quién entra y qué puede hacer. Se invita a alguien con un enlace.",
+   "v": [
+    "Rol de cada persona",
+    "En qué lugar trabaja",
+    "Roles propios del negocio"
+   ]
+  },
+  "en": {
+   "t": "Users",
+   "p": "Who gets in and what they can do. Invite someone with a link.",
+   "v": [
+    "Role for each person",
+    "Where they work",
+    "Roles made for the business"
+   ]
+  }
+ },
+ {
+  "id": "pantalla",
+  "archivo": "25-pantalla.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Administración",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Pantalla del local",
+   "p": "Para dejar en un televisor de la oficina: el día completo, sin tocar nada.",
+   "v": [
+    "Venta contra ayer a esta hora",
+    "Últimas ventas",
+    "Stock que se acaba"
+   ]
+  },
+  "en": {
+   "t": "Wall screen",
+   "p": "To leave on an office TV: the whole day, without touching anything.",
+   "v": [
+    "Sales against yesterday at this time",
+    "Latest sales",
+    "Stock running out"
+   ]
+  }
+ },
+ {
+  "id": "alertas",
+  "archivo": "26-alertas.webp",
+  "forma": "pc",
+  "ancho": 1800,
+  "alto": 1125,
+  "grupo": {
+   "es": "Administración",
+   "en": "Management"
+  },
+  "es": {
+   "t": "Alertas",
+   "p": "Lo que conviene mirar hoy, explicado en palabras y con el botón para arreglarlo.",
+   "v": [
+    "Precios que no calzan",
+    "Frutales bajo el mínimo",
+    "Pagos que vencen"
+   ]
+  },
+  "en": {
+   "t": "Alerts",
+   "p": "What is worth checking today, explained in plain words and with a button to fix it.",
+   "v": [
+    "Prices that don't match",
+    "Fruit trees below minimum",
+    "Payments coming due"
+   ]
+  }
+ },
+ {
+  "id": "cel-caja",
+  "archivo": "27-cel-caja.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Vender en el patio",
+   "p": "Se arma la venta caminando entre las plantas, con el total siempre a la vista.",
+   "v": [
+    "Fotos y precios grandes",
+    "Cuánto queda de cada uno",
+    "Cobrar con un botón"
+   ]
+  },
+  "en": {
+   "t": "Sell in the yard",
+   "p": "Build the sale while walking among the plants, with the total always in view.",
+   "v": [
+    "Large pictures and prices",
+    "How many are left",
+    "Charge with one button"
+   ]
+  }
+ },
+ {
+  "id": "cel-inventario",
+  "archivo": "28-cel-inventario.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Contar el stock",
+   "p": "Cada persona elige su sector y cuenta. Si un producto está en dos lados, se suma.",
+   "v": [
+    "Sectores del vivero",
+    "Cuánto lleva cada uno",
+    "Agregar un lugar nuevo"
+   ]
+  },
+  "en": {
+   "t": "Count stock",
+   "p": "Each person picks an area and counts. If a product is in two places, it adds up.",
+   "v": [
+    "Nursery areas",
+    "How far each one is",
+    "Add a new place"
+   ]
+  }
+ },
+ {
+  "id": "cel-terreno",
+  "archivo": "29-cel-terreno.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "Mis trabajos",
+   "p": "Quien va a terreno ve su día: a dónde ir, a quién llamar y qué hacer.",
+   "v": [
+    "Maps y Waze con un toque",
+    "Lista de tareas",
+    "Quiénes van a cada trabajo"
+   ]
+  },
+  "en": {
+   "t": "My jobs",
+   "p": "Field staff see their day: where to go, who to call and what to do.",
+   "v": [
+    "Maps and Waze with one tap",
+    "Task list",
+    "Who goes to each job"
+   ]
+  }
+ },
+ {
+  "id": "cel-inicio",
+  "archivo": "30-cel-inicio.webp",
+  "forma": "cel",
+  "ancho": 780,
+  "alto": 1688,
+  "grupo": {
+   "es": "En el celular",
+   "en": "On the phone"
+  },
+  "es": {
+   "t": "El día en la mano",
+   "p": "Lo mismo del computador, ordenado para el pulgar.",
+   "v": [
+    "Accesos grandes",
+    "Ventas de hoy",
+    "Quién abrió la caja"
+   ]
+  },
+  "en": {
+   "t": "The day in hand",
+   "p": "The same as on the computer, arranged for your thumb.",
+   "v": [
+    "Large shortcuts",
+    "Today's sales",
+    "Who opened the register"
+   ]
+  }
+ },
+ {
+  "id": "papel-cotizacion",
+  "archivo": "31-papel-cotizacion.webp",
+  "forma": "papel",
+  "ancho": 1500,
+  "alto": 1534,
+  "grupo": {
+   "es": "Lo que imprime",
+   "en": "What it prints"
+  },
+  "es": {
+   "t": "Cotización",
+   "p": "Con el logo del cliente, sus condiciones y los datos para pagar el anticipo.",
+   "v": [
+    "Detalle con neto e IVA",
+    "Condiciones y garantía",
+    "Datos para transferir"
+   ]
+  },
+  "en": {
+   "t": "Quote",
+   "p": "With the client's logo, their terms and the details to pay the deposit.",
+   "v": [
+    "Items with net and tax",
+    "Terms and warranty",
+    "Bank transfer details"
+   ]
+  }
+ },
+ {
+  "id": "papel-etiqueta",
+  "archivo": "32-papel-etiqueta.webp",
+  "forma": "papel",
+  "ancho": 914,
+  "alto": 1689,
+  "grupo": {
+   "es": "Lo que imprime",
+   "en": "What it prints"
+  },
+  "es": {
+   "t": "Etiquetas",
+   "p": "Nombre, precio y código de barras, listas para pegar en la maceta.",
+   "v": [
+    "Medida del rollo elegida",
+    "Código que lee la caja",
+    "Precio en grande"
+   ]
+  },
+  "en": {
+   "t": "Labels",
+   "p": "Name, price and barcode, ready to stick on the pot.",
+   "v": [
+    "Chosen roll size",
+    "Code the register reads",
+    "Price in large type"
+   ]
+  }
+ },
+ {
+  "id": "guia-cobrar",
+  "archivo": "33-guia-cobrar.webp",
+  "forma": "guia",
+  "ancho": 1061,
+  "alto": 1500,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "Cobrar, fiar y comprar",
+   "p": "Las tres situaciones de todos los días, con la pantalla de cada una.",
+   "v": [
+    "Efectivo con vuelto",
+    "Cuando no alcanza",
+    "Dejar una venta por cobrar"
+   ]
+  },
+  "en": {
+   "t": "Charge, credit and buy",
+   "p": "The three everyday situations, with the screen for each one.",
+   "v": [
+    "Cash with change",
+    "When the money falls short",
+    "Leave a sale on account"
+   ]
+  }
+ },
+ {
+  "id": "guia-panel",
+  "archivo": "34-guia-panel.webp",
+  "forma": "guia",
+  "ancho": 1061,
+  "alto": 1500,
+  "grupo": {
+   "es": "Cómo se enseña",
+   "en": "How we teach it"
+  },
+  "es": {
+   "t": "Guía dentro del sistema",
+   "p": "Una lista de pruebas para aprender haciendo: abre la pantalla, sigue los pasos y marca si funcionó.",
+   "v": [
+    "Pasos con el camino de clics",
+    "Lo que deberías ver",
+    "«Funcionó» o «Algo raro»"
+   ]
+  },
+  "en": {
+   "t": "Guide inside the system",
+   "p": "A list of exercises to learn by doing: open the screen, follow the steps and mark if it worked.",
+   "v": [
+    "Steps with the click path",
+    "What you should see",
+    "«It worked» or «Something's off»"
+   ]
+  }
+ }
+]
