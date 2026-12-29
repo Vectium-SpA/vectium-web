@@ -25,8 +25,8 @@
 
 ## Falta para publicar (parte 9)
 1. **Andrés:** verlo en su teléfono con la vista previa.
-2. **Equipos, decidido el 29-12:** el título dice «computador, tablet y celular» (`NOMBRES` en `src/sitio/equipos.ts`). Queda por decidir
-   si se vuelve a grabar `public/sitio/video/trio.mp4`: el celular muestra la isla negra del iPhone.
+2. ✅ **Equipos, resuelto el 29-12:** el título dice «computador, tablet y celular» (`NOMBRES` en `src/sitio/equipos.ts`) y el celular ya
+   no lleva la isla negra del iPhone (video grabado de nuevo con `scripts/revision/grabar_equipos.py`).
 3. **Andrés:** guardar el permiso escrito de Kiuw, Mercado Huerto y Jardín y Yoyo's Pizza.
 4. **Con su OK:** una solicitud real de punta a punta desde la vista previa (guarda y manda correo de verdad) y borrarla después.
 5. **OK escrito de Andrés** para el merge a `main`. Si algo falla: volver al despliegue anterior en Vercel y revertir el merge.

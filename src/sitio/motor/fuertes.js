@@ -225,7 +225,7 @@ const F = {
   chat: {
     T: 6,
     svg: [
-      ['s', 18, 14, 176, 'Tienen hora para hoy?', 'Any slot today?'],
+      ['s', 18, 14, 194, 'Tienen hora para hoy?', 'Any slot today?'],
       ['y', 128, 64, 214, 'Sí, a las 17:00 o 18:30', 'Yes, 5:00 or 6:30'],
       ['s', 18, 114, 142, 'A las 18:30', '6:30 please'],
       ['y', 150, 164, 192, 'Listo, quedó agendado', 'Done, it is booked'],

@@ -426,7 +426,7 @@ const V = {
       st(q(r, '.nv'), 'transform', `scale(${g ? O(4.5, 4.9, t) : 0})`);
     },
   },
-  /* iPad */
+  /* tablet */
   cajaPad: {
     T: 7,
     k: 'pad',
@@ -533,12 +533,12 @@ const V = {
       st(b, 'background', t > 3.4 ? 'var(--ok)' : 'var(--a)');
     },
   },
-  /* iPhone */
+  /* celular */
   pedido: {
     T: 7,
     k: 'tel',
     html: (d) =>
-      `<i class="isla"></i><div class="hora"><span>9:41</span><span>${ic('wifi')}</span></div><div style="padding:8px 18px;display:flex;flex-direction:column;height:calc(100% - 54px)"><b style="font-size:29px;letter-spacing:-.03em">${d.ped} 12</b><span class="s" style="margin-bottom:14px">Toca para agregar</span>${d.p
+      `<div class="hora"><span>9:41</span><span>${ic('wifi')}</span></div><div style="padding:8px 18px;display:flex;flex-direction:column;height:calc(100% - 54px)"><b style="font-size:29px;letter-spacing:-.03em">${d.ped} 12</b><span class="s" style="margin-bottom:14px">Toca para agregar</span>${d.p
         .slice(0, 5)
         .map(
           (p, i) =>
@@ -579,7 +579,7 @@ const V = {
     T: 7,
     k: 'tel',
     html: (d) =>
-      `<i class="isla"></i><div class="hora"><span>9:41</span><span>${ic('wifi')}</span></div><div style="padding:6px 18px;display:flex;flex-direction:column;gap:11px;height:calc(100% - 54px)"><div style="display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--li)"><span class="av" style="width:46px;height:46px;border-radius:23px">${ic(d.i)}</span><span><b style="font-size:18px">${d.n}</b><br><span class="s" style="font-size:14px">Responde al instante</span></span></div>${[
+      `<div class="hora"><span>9:41</span><span>${ic('wifi')}</span></div><div style="padding:6px 18px;display:flex;flex-direction:column;gap:11px;height:calc(100% - 54px)"><div style="display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--li)"><span class="av" style="width:46px;height:46px;border-radius:23px">${ic(d.i)}</span><span><b style="font-size:18px">${d.n}</b><br><span class="s" style="font-size:14px">Responde al instante</span></span></div>${[
         ['yo', `Hola, tienen ${d.p[0][0].toLowerCase()}?`],
         ['', `Sí, quedan ${d.p[0][2]}. Cuesta ${$(d.p[0][1])}. Te aparto uno?`],
         ['yo', 'Dale, lo paso a buscar hoy'],
@@ -611,7 +611,7 @@ const V = {
     T: 7,
     k: 'tel',
     html: (d) =>
-      `<i class="isla"></i><div class="hora"><span>9:41</span><span>${ic('wifi')}</span></div><div class="de" style="padding:8px 18px"><b style="font-size:31px;letter-spacing:-.035em;line-height:1.05;display:block">${d.sitio}</b><div class="pr" style="--c:${d.c[0]};margin-top:16px"><div class="fo" data-i style="height:230px"></div><b style="font-size:19px">${d.p[0][0]}</b><b style="color:var(--a);font-size:20px">${$(d.p[0][1])}</b></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">${[1, 2, 3, 4].map((i) => `<div class="pr" style="--c:${d.c[i]}"><div class="fo" data-i style="height:120px"></div><b>${d.p[i][0]}</b><span class="s">${$(d.p[i][1])}</span></div>`).join('')}</div></div><div class="bt2" style="position:absolute;left:18px;right:18px;bottom:26px;height:60px;border-radius:22px;font-size:19px"><span class="cb"></span></div>`,
+      `<div class="hora"><span>9:41</span><span>${ic('wifi')}</span></div><div class="de" style="padding:8px 18px"><b style="font-size:31px;letter-spacing:-.035em;line-height:1.05;display:block">${d.sitio}</b><div class="pr" style="--c:${d.c[0]};margin-top:16px"><div class="fo" data-i style="height:230px"></div><b style="font-size:19px">${d.p[0][0]}</b><b style="color:var(--a);font-size:20px">${$(d.p[0][1])}</b></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">${[1, 2, 3, 4].map((i) => `<div class="pr" style="--c:${d.c[i]}"><div class="fo" data-i style="height:120px"></div><b>${d.p[i][0]}</b><span class="s">${$(d.p[i][1])}</span></div>`).join('')}</div></div><div class="bt2" style="position:absolute;left:18px;right:18px;bottom:26px;height:60px;border-radius:22px;font-size:19px"><span class="cb"></span></div>`,
     paso: (r, t, d) => {
       st(q(r, '.de'), 'transform', `translateY(${-190 * (S(1.2, 2.8, t) - S(5.3, 6.5, t))}px)`);
       tx(q(r, '.cb'), t > 3.5 ? `Ver pedido · ${$(d.p[1][1])}` : 'Pedir ahora');

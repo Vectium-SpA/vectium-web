@@ -430,17 +430,6 @@
   align-self: flex-end;
   background: color-mix(in srgb, var(--ok) 34%, var(--b1));
 }
-.vx .ap .isla {
-  position: absolute;
-  left: 50%;
-  top: 11px;
-  width: 112px;
-  height: 32px;
-  margin-left: -56px;
-  border-radius: 16px;
-  background: #000;
-  z-index: 5;
-}
 .vx .ap .hora {
   display: flex;
   justify-content: space-between;
