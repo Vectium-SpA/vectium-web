@@ -24,8 +24,9 @@
 - En celular lento simulado: Inicio muestra lo principal en 1,4 s (antes 1,2 s); Soluciones en 1,5 s (antes 4,0 s).
 
 ## Visto bueno de Andrés (29-12)
-Aprobó en su teléfono los ajustes (vidrio, nitidez, fondo que se funde con las barras, pie, QR, FAQ), la entrada a cada cliente tocando su
-pantalla y **los paneles por dentro**: en Clientes, la tablet recorre ocho pestañas y «Ver el panel completo» abre un visor con todo.
+Vio la vista previa y respondió «se ven bien» por **los paneles por dentro**: en Clientes, la tablet recorre ocho pestañas y «Ver el panel
+completo» abre un visor con todo. En ese mismo enlace iban sus otros pedidos (vidrio, nitidez, fondo que se funde con las barras, pie, QR, FAQ
+y entrar a cada cliente tocando su pantalla); no pidió más cambios.
 - Láminas: Kiuw 41, Yoyo's 42, Huerto y Jardín 34 (computador, celular, impresos y guías). **Todo con datos inventados**; los tres clientes
   autorizan mostrar todo, salvo información real.
 - Se rehacen con `_entrada.local.paneles/LEEME.md`, en la carpeta principal (fuera de git). Las imágenes están solo en español.
