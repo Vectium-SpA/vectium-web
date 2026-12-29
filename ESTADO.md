@@ -5,7 +5,7 @@
 > 🔴 Repo **público** y `main` se despliega solo a producción, donde también corre Farmateca con usuarios reales.
 
 ## Dónde quedó
-**El sitio nuevo está construido en la rama `claude/sitio-nuevo-2f8499`, sin publicar.** Partes 0 a 8 del plan
+**El sitio nuevo está en la rama `claude/sitio-nuevo-publicar` (sale de `claude/sitio-nuevo-2f8499`), sin publicar.** Partes 0 a 8 del plan
 (`_entrada.local.design/PLAN-CODIGO.md`, fuera de git). `main` sigue con el sitio anterior.
 
 - Cuatro páginas: Inicio, Soluciones, Clientes y Cotizar, en español e inglés, de día y de noche.
@@ -19,7 +19,8 @@
   video en que cayó la foto y la foto fija del celular en Clientes, que el borrador no tenía.
 - 36 pruebas con clics reales en cada tamaño; Safari en iPhone simulado (Inicio, Clientes, Cotizar).
 - Farmateca: 20 rutas en dos tamaños, sin cambios de estructura, letra ni color. No se probó el ingreso con una cuenta.
-- Correos del formulario contra un servidor SMTP de mentira, en local. **Guardar en Firestore no se probó** con el formato nuevo.
+- Correos del formulario contra un servidor SMTP de mentira, en local. Después, una solicitud real desde la vista previa:
+  quedó en Firestore, el servidor aceptó el aviso y la respuesta automática, y el registro de prueba ya se borró.
 - Sin JavaScript, sin WebGL2 y con «reducir movimiento», la página se lee completa.
 - En celular lento simulado: Inicio muestra lo principal en 1,4 s (antes 1,2 s); Soluciones en 1,5 s (antes 4,0 s).
 
@@ -33,9 +34,8 @@ y entrar a cada cliente tocando su pantalla); no pidió más cambios.
 - El Mac tiene tope de 16 GB: compilar en Vercel (subir la rama) y probar contra la vista previa con `_entrada.local.paneles/pruebas/`.
 
 ## Falta para publicar (parte 9)
-1. **Con su OK:** una solicitud real de punta a punta desde la vista previa (guarda en Firestore y manda correo) y borrarla después.
-2. **Probar el ingreso a Farmateca** con una cuenta, en la vista previa y después de publicar.
-3. **OK escrito de Andrés** para el merge a `main`. Si algo falla: volver al despliegue anterior en Vercel y revertir el merge.
+1. **Probar el ingreso a Farmateca** con una cuenta, en la vista previa y después de publicar.
+2. **OK escrito de Andrés** para el merge a `main`. Si algo falla: volver al despliegue anterior en Vercel y revertir el merge.
 
 ## Después de publicar
 - Pasar las redirecciones a permanentes cuando lleve un tiempo estable (`next.config.js`).
