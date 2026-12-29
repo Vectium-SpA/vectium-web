@@ -24,6 +24,9 @@ export const marco: Diccionario = {
   "Empresa tecnológica chilena especializada en software a medida: plataformas, apps y sistemas de gestión hechos para cómo funciona cada negocio.":
     "Chilean technology company specializing in custom software: platforms, apps and management systems built around how each business works.",
   "Enlaces": "Links",
+  "El Trovador 4280, Of. 307, Las Condes, Región Metropolitana":
+    "El Trovador 4280, Office 307, Las Condes, Santiago Metropolitan Region, Chile",
+  "Operamos desde la Región de Atacama": "Operating from the Atacama Region",
   "Las Condes, Región Metropolitana · operamos desde la Región de Atacama":
     "Las Condes, Santiago Metropolitan Region, Chile · operating from the Atacama Region",
   "Suscríbete para recibir novedades sobre nuestros productos.": "Subscribe to get news about our products (sent in Spanish).",

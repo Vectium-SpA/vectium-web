@@ -30,6 +30,11 @@ export const vectiumTheme = {
     name: 'Vectium SpA',
     tagline: 'Software a la medida de tu negocio',
     email: 'contacto@vectium.cl',
+    legalName: 'VECTIUM SPA',
+    rut: '78.312.836-5',
+    address: 'El Trovador 4280, Of. 307, Las Condes, Región Metropolitana',
+    phone: '+56 9 9284 1001',
+    phoneHref: 'tel:+56992841001',
     location: 'Las Condes, Región Metropolitana · operamos desde la Región de Atacama',
   },
 } as const;

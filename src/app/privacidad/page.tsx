@@ -113,7 +113,8 @@ export default function PrivacidadPage() {
             <p className="text-lg text-site-ink leading-relaxed mt-4">
               <strong>No vendemos ni compartimos tus datos personales con terceros</strong> con fines
               comerciales. Solo compartimos información con proveedores de servicios (como Firebase/Google Cloud)
-              necesarios para el funcionamiento de nuestros servicios.
+              necesarios para el funcionamiento de nuestros servicios. Los proveedores del servicio de
+              WhatsApp para empresas están en la sección 8.
             </p>
           </section>
 
@@ -123,7 +124,8 @@ export default function PrivacidadPage() {
               4. Almacenamiento y Seguridad
             </h2>
             <p className="text-lg text-site-ink leading-relaxed mb-4">
-              Tus datos se almacenan de manera segura en:
+              Los datos del sitio web y de Farmateca se almacenan de manera segura como se indica aquí. Los del
+              servicio de WhatsApp para empresas se describen en la sección 8.
             </p>
             <ul className="list-disc pl-6 text-lg text-site-ink space-y-2">
               <li>
