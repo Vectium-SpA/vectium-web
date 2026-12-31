@@ -50,8 +50,10 @@ y entrar a cada cliente tocando su pantalla); no pidió más cambios.
 - El pie nuevo no enlaza la FAQ ni el boletín, como en el borrador: la FAQ queda en el mapa del sitio y el boletín, sin formulario.
 
 ## Otros pendientes
-- **WhatsApp, Vectium como Tech Provider de Meta:** privacidad, términos y `/eliminacion-de-datos` publicados. Falta que Andrés suba los
-  documentos de la verificación y cree la app; antes del primer cliente, el anexo de encargo de tratamiento de datos.
+- **WhatsApp:** privacidad, términos y `/eliminacion-de-datos` están publicados; no cambiarlos ni moverlos sin preguntar. El trámite lo lleva la
+  madre de Andrés, en su bóveda.
+- **Anuncio de Tech Provider en `/soluciones`** (30-12-2026, con el OK de Andrés): tramo `tech-provider`, entre «Todo lo que puede llevar» y el cierre.
+  Texto cerrado en `textos/techProvider.ts`; animación en `motor/escenas/tech-provider.ts`. El resto de la escena quedó igual, comparado punto por punto.
 - Volver privado el repo (Vercel ya es Pro): decide Andrés.
 - **Alertas de Dependabot: las 21 corregidas el 29-12-2026.** `firebase-admin` 14.7 y paquetes indirectos; `overrides` en `package.json` lleva
   `@grpc/grpc-js` a 1.14 dentro de `@firebase/firestore`, y se quita al pasar a `firebase` 13. El código que recibe el navegador no cambió;

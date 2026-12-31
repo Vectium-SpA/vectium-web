@@ -20,11 +20,11 @@ export function Isotipo() {
 }
 
 /** Un título que entra palabra por palabra. El espacio va fuera del recorte para que no se peguen. */
-export function Palabras({ children }: { children: string }) {
+export function Palabras({ children, desde = 0 }: { children: string; desde?: number }) {
   return children.split(' ').map((p, i) => (
     <Fragment key={i}>
       {i > 0 && ' '}
-      <span className="pal" style={{ '--i': i } as CSSProperties}>
+      <span className="pal" style={{ '--i': i + desde } as CSSProperties}>
         <span>{p}</span>
       </span>
     </Fragment>

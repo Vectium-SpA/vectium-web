@@ -3,6 +3,7 @@ import type { Escena } from '../Animacion';
 import { crear, paso } from '../paneles.js';
 import { crearPelicula, css, lerp, S, todos, type NodoDibujo } from '../pelicula';
 import { SUELTAS } from './sueltas.js';
+import { crearSello } from './tech-provider';
 
 /**
  * Soluciones. Seis cosas sueltas calzan en un solo equipo; después se separa por capas y cada
@@ -155,9 +156,16 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
   addEventListener('pointerup', suelta, { signal });
   addEventListener('pointercancel', suelta, { signal });
 
+  // «tech-provider» entra entre «todo» y «cierre» con su propia escena. La de siempre se queda quieta mientras
+  // pasa y sigue donde iba: por eso aquí abajo se cuentan los tramos como si ese no existiera.
+  const sello = crearSello(raiz, p.mov);
+  const sinSello = (v: number, desde: number) => (v < desde ? v : Math.max(desde, v - 1));
+
   let firma = '';
   p.rodar((z) => {
-    const { fo: f, e, movil: mv } = z;
+    const { movil: mv } = z;
+    const f = sinSello(z.fo, 8);
+    const e = sinSello(z.e, 9.05);
     const i = Math.min(TRAMOS.length - 2, Math.floor(f));
     const t = f - i;
     const a = TRAMOS[i];
@@ -201,8 +209,10 @@ export function iniciar(raiz: HTMLElement, idioma: Idioma): Escena {
     }
 
     const flota = pes * Math.sin(z.t * 0.8) * 8;
+    sello(z, { x: X, y: Y + flota, escala: E, giroX: giroX - z.my * 5, giroZ: giroZ + z.mx * 7, z: -3 * separa });
     const seVe = f < 7.8 || f > 8.35;
     pila.style.visibility = seVe ? 'visible' : 'hidden';
+    if (!seVe) pila.style.opacity = '0'; // al llegar de un salto las capas quedaban a medio borrar
     if (seVe) {
       pila.style.opacity = String(f > 7 && f < 8 ? 1 - S(7.35, 7.78, f) : f > 8.3 && f < 9 ? S(8.38, 8.85, f) : 1);
       const s = E.toFixed(4);

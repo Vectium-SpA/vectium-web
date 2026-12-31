@@ -3,6 +3,7 @@ import { ir } from '@/sitio/direcciones';
 import { Animacion } from '@/sitio/motor/Animacion';
 import { Boton, Dibujo, Icono, Titular } from '@/sitio/piezas/basicas';
 import { Pelicula, type Tramo } from '@/sitio/piezas/Pelicula';
+import { TechProvider } from '@/sitio/piezas/TechProvider';
 import type { NombreIcono } from '@/sitio/piezas/trazos';
 import { comun } from '@/sitio/textos/comun';
 import { fuertes } from '@/sitio/textos/fuertes';
@@ -103,6 +104,7 @@ export function PaginaSoluciones({ idioma }: { idioma: Idioma }) {
         </div>
       ),
     },
+    { id: 'tech-provider', clase: 'ancha tp', vh: 250, contenido: <TechProvider idioma={idioma} /> },
     {
       id: 'cierre',
       clase: 'solo fin',
@@ -136,6 +138,7 @@ export function PaginaSoluciones({ idioma }: { idioma: Idioma }) {
           ))}
         </div>
       </div>
+      <div className="tp-mesa" aria-hidden="true" />
       <Pelicula tramos={tramos} idioma={idioma} />
       <Animacion pagina="soluciones" idioma={idioma} />
     </>
